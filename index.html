@@ -820,8 +820,8 @@
             <input id="order-customer-email" type="email" autocomplete="off" required maxlength="254" placeholder="you@example.com" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
           </div>
           <div class="space-y-1.5">
-            <label for="order-customer-phone" class="block text-xs font-semibold text-oz-muted">Phone number</label>
-            <input id="order-customer-phone" type="tel" autocomplete="off" maxlength="40" placeholder="Your contact number" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            <label for="order-customer-phone" class="block text-xs font-semibold text-oz-muted">Phone number *</label>
+            <input id="order-customer-phone" type="tel" autocomplete="off" required maxlength="40" placeholder="Your contact number" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
           </div>
           <div id="order-address-wrap" class="space-y-1.5 hidden">
             <label for="order-customer-address" class="block text-xs font-semibold text-oz-muted">Shipping address *</label>
@@ -830,7 +830,7 @@
           <p class="text-[11px] leading-relaxed text-oz-muted">Your details are used to process this order request and contact you about it.</p>
         </div>
         <div class="space-y-1.5">
-          <label for="fulfilment-method" class="block text-xs font-semibold text-oz-muted">Pickup or shipping</label>
+          <label for="fulfilment-method" class="block text-xs font-semibold text-oz-muted">Pickup / shipping method *</label>
           <select id="fulfilment-method" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
             <option value="">Select pickup or shipping</option>
             <option value="pickup">Pickup - FREE</option>
@@ -838,8 +838,8 @@
           </select>
         </div>
         <div class="space-y-1.5">
-          <label for="payment-method" class="block text-xs font-semibold text-oz-muted">Payment method</label>
-          <select id="payment-method" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+          <label for="payment-method" class="block text-xs font-semibold text-oz-muted">Payment method *</label>
+          <select id="payment-method" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
             <option value="Cash on Pickup">Cash on Pickup</option>
             <option value="Bank Transfer">Bank Transfer (details provided after order confirmation)</option>
           </select>

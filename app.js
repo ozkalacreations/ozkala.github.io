@@ -8,7 +8,7 @@
   'use strict';
 
   // Google Apps Script web app endpoint for order submissions.
-  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyN9oy78iKQPhW6EqYpIMvq1pdj_QHpyWws1TX07TDnttymOHGiZop8jAoyr5HtPP9P/exec';
+  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxK9EanSeSaAv-A05GaCW8MDhUHb7YikqPtqoHkCHYLenC8SbyQn4AgKyuernzuORGf/exec';
   const PRODUCT_CODES = {
     'ankhi-jhyal-key-hanger': 'OZ-WD-001',
     'pagoda-desk-figurine': 'OZ-WD-002',
@@ -600,7 +600,7 @@
         finish: modalFinish,
         size: p.hasSizes ? modalSize : null,
         material: p.materials[0].name,
-        engravingText: val || 'Standard Engraving (No custom text)',
+        engravingText: val,
         occasion: '',
         qty: 1
       });
@@ -786,7 +786,7 @@
           finish: qvFinish,
           size: p.hasSizes ? qvSize : null,
           material: mat.name,
-          engravingText: qvText.slice(0, FREE_TEXT_CHAR_LIMIT).trim() || p.defaultPreviewText.slice(0, FREE_TEXT_CHAR_LIMIT),
+          engravingText: qvText.slice(0, FREE_TEXT_CHAR_LIMIT).trim(),
           occasion: qvOccasion,
           qty: qvQty
         });
@@ -1059,6 +1059,7 @@
         subtotalAUD += unitAUD * item.qty;
         const finishLabel = item.finish === 'dark' ? 'Dark Deep-Burn (+$5)' : 'Natural Engraving';
         const sizeObj = item.size ? PORTRAIT_SIZES.find(s => s.id === item.size) : null;
+        const engravingText = String(item.engravingText || '').trim();
 
         return `
           <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white border border-oz-border">
@@ -1068,7 +1069,7 @@
             <div class="flex-1 min-w-0">
               <h4 class="font-serif text-base font-semibold text-oz-walnut truncate">${p.title}</h4>
               <p class="text-[11px] text-oz-muted">${finishLabel}${sizeObj ? ` · ${sizeObj.label}` : ''}</p>
-              <p class="text-[11px] text-oz-copper font-medium truncate">Engraving: “${escapeHTML(item.engravingText)}”</p>
+              ${engravingText ? `<p class="text-[11px] text-oz-copper font-medium truncate">Engraving: “${escapeHTML(engravingText)}”</p>` : ''}
               ${item.occasion ? `<p class="text-[10px] text-oz-olive font-semibold">Gift Card: ${item.occasion}</p>` : ''}
               <div class="mt-2 flex items-center justify-between">
                 <div class="inline-flex items-center border border-oz-border rounded-lg bg-oz-cream">
@@ -1159,9 +1160,19 @@
       ( !name ? document.getElementById('order-customer-name') : document.getElementById('order-customer-email') )?.focus();
       return;
     }
+    if (!phone) {
+      showToast('Please enter your phone number.');
+      document.getElementById('order-customer-phone')?.focus();
+      return;
+    }
     if (!fulfilment) {
-      showToast('Please choose pickup or standard shipping.');
+      showToast('Please choose a shipping method.');
       document.getElementById('fulfilment-method')?.focus();
+      return;
+    }
+    if (!paymentMethod) {
+      showToast('Please choose a payment method.');
+      document.getElementById('payment-method')?.focus();
       return;
     }
     if (fulfilment === 'shipping' && !address) {
