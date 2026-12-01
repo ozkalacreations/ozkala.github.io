@@ -29,7 +29,7 @@ You can also open `index.html` directly, but a local server is more representati
 
 ## Important static-site limitations
 This package is front-end only. It has no server, payment processor, customer database, inventory service, or email/newsletter backend.
-- Checkout, contact, and newsletter forms POST to the OzKala Creations Google Apps Script web app. Orders, contact enquiries, and newsletter subscriptions are stored in separate tabs in the connected Google spreadsheet. The script emails the business and sends customer acknowledgements. Orders remain requests until OzKala Creations replies to confirm them.
+- Checkout, contact, and newsletter actions prepare an email using the visitor's configured email app. The visitor must send that email; this is not an automated order or payment. Orders remain requests until OzKala Creations replies to confirm them.
 - Customer accounts and live order tracking are not enabled.
 - Product/cart state is held in the page's JavaScript runtime and is not a persistent customer account or order record.
 - Tailwind CSS and Google Fonts are loaded from external CDNs, so visitors need an internet connection for those resources.
@@ -45,13 +45,8 @@ This package is front-end only. It has no server, payment processor, customer da
 An `images/` directory is included with category subfolders and a visible SVG placeholder for every catalogue product. See `images/README.md` for the exact image paths and instructions for replacing placeholders with JPG, PNG, or WebP product photos.
 
 
-## Google Sheets order, contact and newsletter submissions
+## Google Sheets order submission
 
-The website sends all three form types to the same Google Apps Script web app. The connected spreadsheet uses these tabs:
-- `Orders` — order requests.
-- `Customer Enquiries` — contact form submissions.
-- `Newsletter Subscribers` — opted-in email addresses and subscription status.
+The checkout is configured to POST order requests to the OzKala Creations Google Apps Script web app. Deploy the Apps Script as a Web app (execute as your account; access: Anyone) and keep the endpoint URL in `app.js` current.
 
-The script emails `ozkalacreations@gmail.com` for new orders, enquiries and subscribers. It sends acknowledgement emails to customers/subscribers. Newsletter subscribers can request removal by emailing `ozkalacreations@gmail.com` with `UNSUBSCRIBE` in the subject; the business should promptly change their row's Subscription Status to `Unsubscribed`.
-
-The forms send JSON as `text/plain` in `no-cors` mode to avoid a browser preflight. Browsers do not expose the Apps Script response to this static website, so a page message cannot independently verify that a submission was saved or that an email was delivered. The acknowledgement email is the confirmation to look for. Test all three flows before publishing.
+The checkout sends JSON as `text/plain` in `no-cors` mode to avoid a browser preflight. Browsers do not expose the Apps Script response to this static website, so the page cannot verify that the server saved the order. Customers should check for the acknowledgement email; if it does not arrive, they should contact the business. Test the complete flow before publishing.
