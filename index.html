@@ -807,9 +807,11 @@
         <p id="cart-shipping-text" class="text-xs font-medium text-oz-copper">Choose free pickup or standard Australia-wide shipping at checkout.</p>
       </div>
 
-      <div id="cart-items-container" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4"></div>
+      <!-- One scroll container for both the product list and checkout form. -->
+      <div id="cart-content-scroll" class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden overscroll-contain">
+        <div id="cart-items-container" class="px-4 sm:px-6 py-4 sm:py-5 space-y-4 overflow-visible"></div>
 
-      <div id="cart-footer" class="shrink-0 max-h-[68dvh] overflow-y-auto overscroll-contain border-t border-oz-border bg-oz-sand/75 px-4 sm:px-6 py-4 sm:py-5 space-y-3 sm:space-y-4">
+        <div id="cart-footer" class="border-t border-oz-border bg-oz-sand/75 px-4 sm:px-6 py-4 sm:py-5 space-y-3 sm:space-y-4 overflow-visible">
         <div>
           <label for="order-note" class="block text-xs font-semibold text-oz-muted mb-1">Order special instructions</label>
           <textarea id="order-note" rows="2" placeholder="Gift note, font preference, or urgency date..." class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2 text-xs text-oz-walnut focus:outline-none focus:border-oz-copper"></textarea>
@@ -818,19 +820,19 @@
           <p class="text-xs font-semibold uppercase tracking-wider text-oz-walnut">Your contact details</p>
           <div class="space-y-1.5">
             <label for="order-customer-name" class="block text-xs font-semibold text-oz-muted">Full name *</label>
-            <input id="order-customer-name" type="text" autocomplete="name" required maxlength="120" placeholder="Your full name" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            <input id="order-customer-name" type="text" autocomplete="off" required maxlength="120" placeholder="Your full name" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
           </div>
           <div class="space-y-1.5">
             <label for="order-customer-email" class="block text-xs font-semibold text-oz-muted">Email address *</label>
-            <input id="order-customer-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            <input id="order-customer-email" type="email" autocomplete="off" required maxlength="254" placeholder="you@example.com" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
           </div>
           <div class="space-y-1.5">
             <label for="order-customer-phone" class="block text-xs font-semibold text-oz-muted">Phone number</label>
-            <input id="order-customer-phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Your contact number" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            <input id="order-customer-phone" type="tel" autocomplete="off" maxlength="40" placeholder="Your contact number" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
           </div>
           <div id="order-address-wrap" class="space-y-1.5 hidden">
             <label for="order-customer-address" class="block text-xs font-semibold text-oz-muted">Shipping address *</label>
-            <textarea id="order-customer-address" rows="2" autocomplete="street-address" maxlength="500" placeholder="Street, suburb, state and postcode" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper"></textarea>
+            <textarea id="order-customer-address" rows="2" autocomplete="off" maxlength="500" placeholder="Street, suburb, state and postcode" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper"></textarea>
           </div>
           <p class="text-[11px] leading-relaxed text-oz-muted">Your details are used to process this order request and contact you about it.</p>
         </div>
@@ -851,13 +853,14 @@
           <p class="text-[11px] leading-relaxed text-oz-muted">Bank transfer details will be sent privately after we review and confirm your order. Please wait for our confirmation before paying.</p>
         </div>
         <div class="space-y-1.5 border-t border-oz-border pt-3">
-          <div class="flex items-center justify-between text-xs"><span class="text-oz-muted">Items subtotal</span><span id="cart-subtotal" class="font-semibold text-oz-walnut">$24.99 AUD</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="text-oz-muted">Items subtotal</span><span id="cart-subtotal" class="font-semibold text-oz-walnut">$0.00 AUD</span></div>
           <div class="flex items-center justify-between text-xs"><span class="text-oz-muted">Pickup / shipping</span><span id="cart-shipping-cost" class="font-semibold text-oz-walnut">Select an option</span></div>
           <div class="flex items-center justify-between pt-1"><span class="text-sm font-semibold text-oz-walnut">Estimated total</span><span id="cart-total" class="text-lg font-bold text-oz-walnut">Select an option</span></div>
         </div>
         <button type="button" id="checkout-btn" class="w-full py-3.5 px-6 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm sm:text-base transition shadow-sm">
           Submit Order Request
         </button>
+        </div>
       </div>
     </aside>
   </div>

@@ -1014,18 +1014,8 @@
   /* ------------------------------------------------------------------------
      Shopping Bag Drawer
      ------------------------------------------------------------------------ */
-  let cart = [
-    {
-      key: 'custom-photo-keychain|natural||3mm Basswood Plywood|KATHMANDU|',
-      productId: 'custom-photo-keychain',
-      finish: 'natural',
-      size: null,
-      material: '3mm Basswood Plywood',
-      engravingText: 'KATHMANDU',
-      occasion: '',
-      qty: 1
-    }
-  ];
+  // Always start with an empty bag on a fresh page load; do not restore demo or saved items.
+  let cart = [];
 
   function addToCart({ productId, finish = 'natural', size = null, material, engravingText, occasion = '', qty = 1 }) {
     const key = `${productId}|${finish}|${size || ''}|${material}|${engravingText}|${occasion}`;
@@ -1247,17 +1237,22 @@
       if (cashOption) cashOption.disabled = false;
       renderCart();
       closeCartDrawer();
+      refreshAfterOrderAcknowledgement = true;
       openModal(`
-        <div class="text-center py-8 sm:py-12 space-y-5">
+        <div class="text-center py-7 sm:py-10 space-y-5">
           <div class="mx-auto w-14 h-14 rounded-full bg-oz-sand flex items-center justify-center text-oz-olive">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
           </div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-oz-walnut">Thank you!</h2>
-          <p class="text-sm sm:text-base text-oz-walnut">Thank you for your order request. Your order reference is <strong class="block mt-2 text-oz-copper break-all">${escapeHTML(orderReference)}</strong></p>
-          <p class="text-xs leading-relaxed text-oz-muted">Your request has been submitted for review. We will contact you to confirm availability and the next steps.</p>
-          <button type="button" onclick="closeModal()" class="px-6 py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream text-sm font-semibold transition">Continue shopping</button>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-oz-walnut">Order request received</h2>
+          <p class="text-sm sm:text-base text-oz-walnut">Your order has been received. Your reference is <strong class="block mt-2 text-oz-copper break-all">${escapeHTML(orderReference)}</strong></p>
+          <p class="text-xs leading-relaxed text-oz-muted">This is an acknowledgement of your request, not an order confirmation. We will contact you to confirm availability and next steps.</p>
+          <div class="flex justify-center pt-2">
+            <button type="button" id="order-success-ok" class="px-8 py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream text-sm font-semibold transition">OK</button>
+          </div>
         </div>
       `);
+      const successOkButton = document.getElementById('order-success-ok');
+      if (successOkButton) successOkButton.addEventListener('click', closeModal);
     } catch (error) {
       console.error('OzKala order submission failed:', error);
       showToast('We could not send your request. Please try again or email ozkalacreations@gmail.com.');
@@ -1278,10 +1273,18 @@
     modal.classList.add('flex');
   }
 
+  let refreshAfterOrderAcknowledgement = false;
+
   function closeModal() {
     const modal = document.getElementById('universal-modal');
     modal.classList.add('hidden');
     modal.classList.remove('flex');
+
+    if (refreshAfterOrderAcknowledgement) {
+      refreshAfterOrderAcknowledgement = false;
+      // Reload after either acknowledgement button (or modal dismissal).
+      window.location.reload();
+    }
   }
 
   document.getElementById('modal-close-btn')?.addEventListener('click', closeModal);
