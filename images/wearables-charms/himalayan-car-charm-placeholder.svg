@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="900" viewBox="0 0 900 900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f2eae0"/><stop offset="1" stop-color="#faf6f0"/></linearGradient></defs>
+<rect width="900" height="900" fill="url(#bg)"/><rect x="54" y="54" width="792" height="792" rx="34" fill="none" stroke="#d5c7b6" stroke-width="5" stroke-dasharray="16 14"/>
+<g fill="#6b5c4f" text-anchor="middle" font-family="Arial,sans-serif"><text x="450" y="365" font-size="38" font-weight="700">PRODUCT IMAGE PLACEHOLDER</text><text x="450" y="445" font-size="34">Himalayan Car Charm &amp; Pendant</text><text x="450" y="530" font-size="25">Replace this SVG with your product photo</text><text x="450" y="580" font-size="22">See images/README.md for instructions</text></g></svg>

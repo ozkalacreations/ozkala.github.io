@@ -1,125 +1,886 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OzKalaCreations – Laser Engraving & Custom Printing</title>
-<meta name="description" content="Handcrafted 3D-printed décor inspired by the windows, lanterns and temples of the Himalayas. Demo clone for learning.">
-<link rel="icon" href="img/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="meta-title">OzKala Creations — Custom Laser Engraving &amp; Personalised Gifts Australia</title>
+  <meta id="meta-description" name="description" content="Shop custom laser-engraved 3mm basswood plywood portraits, key hangers, car charms, earrings, bookmarks, keychains, fridge magnets &amp; Nepali festival gifts (Dashain, Tihar, Bhaitika, Rakshya Bandhan) handcrafted in Sydney, Australia." />
+  <meta id="meta-keywords" name="keywords" content="custom laser engraving Australia, 3mm basswood plywood gifts Sydney, Dashain gifts Australia, Bhaitika gifts, Tihar laser engraved gifts, Rakshya Bandhan gifts, engraved photo portraits, custom keychains, car charms, wooden earrings" />
+  <link id="meta-canonical" rel="canonical" href="https://ozkalacreations.com.au/" />
+  <meta property="og:site_name" content="OzKala Creations" />
+  <meta property="og:type" content="website" />
+  <meta id="og-title" property="og:title" content="OzKala Creations — Custom Laser Engraving &amp; Gifts Australia" />
+  <meta id="og-description" property="og:description" content="Precision 0.05mm laser-engraved 3mm basswood plywood gifts, key hangers, portraits, earrings, charms &amp; keepsakes handcrafted in Sydney." />
+
+  <!-- JSON-LD Structured Data for LocalBusiness & Laser Engraved Products -->
+  <script id="json-ld-schema" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Store",
+        "@id": "https://ozkalacreations.com.au/#store",
+        "name": "OzKala Creations",
+        "alternateName": "Ozकला Creations",
+        "description": "Precision laser-engraved 3mm basswood plywood portraits, key hangers, car charms, earrings, bookmarks, keychains, fridge magnets and Nepali cultural gifts handcrafted in Sydney, Australia.",
+        "url": "https://ozkalacreations.com.au/",
+        "email": "hello@ozkalacreations.com.au",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Sydney",
+          "addressRegion": "NSW",
+          "addressCountry": "AU"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Australia"
+        }
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://ozkalacreations.com.au/#catalog",
+        "name": "OzKala Creations Laser-Engraved 3mm Basswood Plywood Catalog",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "Product",
+              "name": "Ankhi Jhyal Carved Key Hanger",
+              "material": "3mm Basswood Plywood",
+              "offers": { "@type": "Offer", "priceCurrency": "AUD", "price": "44.99", "availability": "https://schema.org/InStock" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "Product",
+              "name": "Himalayan Car Charm & Pendant",
+              "material": "3mm Basswood Plywood",
+              "offers": { "@type": "Offer", "priceCurrency": "AUD", "price": "22.99", "availability": "https://schema.org/InStock" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "Product",
+              "name": "Mandala 3mm Basswood Earrings",
+              "material": "3mm Basswood Plywood",
+              "offers": { "@type": "Offer", "priceCurrency": "AUD", "price": "26.99", "availability": "https://schema.org/InStock" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "Product",
+              "name": "Custom Engraved Photo Keychain",
+              "material": "3mm Basswood Plywood",
+              "offers": { "@type": "Offer", "priceCurrency": "AUD", "price": "24.99", "availability": "https://schema.org/InStock" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "Product",
+              "name": "Laser-Engraved Family Photo Portrait",
+              "material": "3mm Basswood Plywood",
+              "offers": { "@type": "Offer", "priceCurrency": "AUD", "price": "69.99", "availability": "https://schema.org/InStock" }
+            }
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is the difference between Natural Engraving and Dark Deep-Burn (+$5)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Natural Engraving etches cleanly into our 3mm basswood plywood for a warm, subtle wood-tone finish. Dark Deep-Burn (+$5 AUD) uses a slower, deeper dual-pass laser setting to produce a rich, high-contrast dark burn."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can you engrave Nepali (Devanagari) script as well as English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can add English, Nepali script, or dates when adding an item to your bag or inside Quick View."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google Fonts: Cormorant Garamond, Plus Jakarta Sans & Noto Sans Devanagari -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Devanagari:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oz: {
+              cream: '#FAF6F0',
+              sand: '#F2EAE0',
+              sandDark: '#E7DDD0',
+              walnut: '#1F1914',
+              bark: '#3C2D22',
+              muted: '#6B5C4F',
+              copper: '#B55D24',
+              amber: '#D4843E',
+              olive: '#4A5D3F',
+              border: '#E5DDD2',
+              glow: '#F7C873'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            devanagari: ['"Noto Sans Devanagari"', 'sans-serif']
+          },
+          boxShadow: {
+            'warm': '0 10px 30px -8px rgba(31, 25, 20, 0.08)',
+            'warm-lg': '0 22px 48px -12px rgba(31, 25, 20, 0.14)',
+            'laser': '0 0 36px rgba(181, 93, 36, 0.30)'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<div class="announce"><a href="#products">New: laser engraved earrings and custom bobbleheads · Ships Australia-wide</a></div>
+<body class="antialiased selection:bg-oz-copper/20 selection:text-oz-walnut">
 
-<header class="site-header">
-  <a class="logo" href="#top"><img src="img/logo.jpg" alt="OzKala Creations"></a>
-  <nav aria-label="Main">
-    <a href="#top">Home</a>
-    <a href="#products" data-filter="Portraits">Portraits</a>
-    <a href="#products" data-filter="Personalised Key Chains">Personalised Key Chains</a>
-    <a href="#products" data-filter="Personalised Bobbleheads">Personalised Bobbleheads</a>
-    <a href="#products" data-filter="Earrings">Earrings</a>
-    <a href="#products" data-filter="all">Catalog</a>
-    <a href="#contact">Contact</a>
-  </nav>
-  <button class="cart-btn" id="cartOpen" aria-label="Open cart">Cart (<span id="cartCount">0</span>)</button>
-</header>
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <div id="announcement-bar" class="bg-oz-walnut text-oz-cream text-xs sm:text-[13px] tracking-wide relative z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 sm:h-10 flex items-center justify-between sm:justify-center gap-4">
+      <button type="button" id="announce-prev" aria-label="Previous announcement" class="p-1.5 text-oz-cream/70 hover:text-oz-glow transition rounded-full">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+      </button>
 
-<main id="main">
-  <section class="hero" id="top">
-    <div class="hero-art" aria-hidden="true"></div>
-    <div class="hero-copy">
-      <h1>Your idea, engraved with precision</h1>
-      <p>Laser engraved portraits, personalised key chains, custom bobbleheads and earrings, made to order for you.</p>
-      <a class="btn" href="#products" data-filter="all">Shop the collection</a>
+      <button type="button" onclick="navigateTo('catalog')" id="announce-text" class="text-center font-medium truncate hover:text-oz-glow transition-colors inline-flex items-center gap-1.5">
+        <span>Custom Laser Engraving &amp; Gifts &nbsp;·&nbsp; Handcrafted in Sydney &nbsp;·&nbsp; Ships Australia-wide →</span>
+      </button>
+
+      <button type="button" id="announce-next" aria-label="Next announcement" class="p-1.5 text-oz-cream/70 hover:text-oz-glow transition rounded-full">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. HEADER & NAVIGATION -->
+  <header id="site-header" class="sticky top-0 z-30 bg-oz-cream/95 backdrop-blur-md border-b border-oz-border transition-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="pt-3.5 pb-2.5 sm:pt-5 sm:pb-3 grid grid-cols-3 items-center">
+
+        <div class="flex items-center gap-1 sm:gap-2">
+          <button type="button" id="mobile-menu-btn" aria-label="Open menu" class="lg:hidden p-2 -ml-2 rounded-xl text-oz-walnut hover:bg-oz-sand transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h12"/>
+            </svg>
+          </button>
+
+          <button type="button" id="search-open-btn" aria-label="Search store" class="p-2 rounded-xl text-oz-walnut hover:bg-oz-sand transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"/>
+              <path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex justify-center">
+          <button type="button" onclick="navigateTo('home')" aria-label="OzKala Creations Home" class="group focus:outline-none">
+            <div id="header-logo-slot" class="w-20 h-20 sm:w-24 sm:h-24 transition-transform duration-300 group-hover:scale-105"></div>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-end gap-1 sm:gap-2.5">
+          <div class="hidden sm:block relative">
+            <label for="header-currency" class="sr-only">Country / Currency</label>
+            <select id="header-currency" class="currency-select appearance-none bg-transparent text-xs sm:text-[13px] font-medium text-oz-walnut pr-5 py-1.5 cursor-pointer focus:outline-none">
+              <option value="AUD">Australia | AUD $</option>
+              <option value="CAD">Canada | CAD $</option>
+              <option value="NZD">New Zealand | NZD $</option>
+              <option value="GBP">United Kingdom | GBP £</option>
+              <option value="USD">United States | USD $</option>
+            </select>
+            <svg class="w-3.5 h-3.5 text-oz-walnut pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+
+          <button type="button" id="account-open-btn" aria-label="Account" class="p-2 rounded-xl text-oz-walnut hover:bg-oz-sand transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <circle cx="12" cy="8" r="3.5"/>
+              <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.2-4.8 7-4.8s5.4 1.6 7 4.8"/>
+            </svg>
+          </button>
+
+          <button type="button" id="cart-open-btn" aria-label="Shopping bag" class="relative p-2 rounded-xl text-oz-walnut hover:bg-oz-sand transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 12H5L6 8z"/>
+              <path stroke-linecap="round" d="M9 8V6a3 3 0 016 0v2"/>
+            </svg>
+            <span id="cart-badge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-oz-walnut text-oz-cream text-[10px] font-bold flex items-center justify-center">1</span>
+          </button>
+        </div>
+
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center justify-center gap-6 xl:gap-8 pb-3.5 text-[13.5px] xl:text-[14px] text-oz-walnut/85">
+        <button type="button" data-route="home" onclick="navigateTo('home')" class="main-nav-btn relative py-1 transition-colors hover:text-oz-walnut">Home</button>
+        <button type="button" data-route="wall-desk-decor" onclick="navigateTo('wall-desk-decor')" class="main-nav-btn relative py-1 transition-colors hover:text-oz-walnut">Wall &amp; Desk Decor</button>
+        <button type="button" data-route="wearables-charms" onclick="navigateTo('wearables-charms')" class="main-nav-btn relative py-1 transition-colors hover:text-oz-walnut">Wearables &amp; Charms</button>
+        <button type="button" data-route="keychains-magnets" onclick="navigateTo('keychains-magnets')" class="main-nav-btn relative py-1 transition-colors hover:text-oz-walnut">Keychains &amp; Magnets</button>
+        <button type="button" data-route="portraits-keepsakes" onclick="navigateTo('portraits-keepsakes')" class="main-nav-btn relative py-1 transition-colors hover:text-oz-walnut">Portraits &amp; Keepsakes</button>
+        <button type="button" data-route="catalog" onclick="navigateTo('catalog')" class="main-nav-btn relative py-1 transition-colors hover:text-oz-walnut">Catalog</button>
+        <button type="button" data-route="contact" onclick="navigateTo('contact')" class="main-nav-btn relative py-1 transition-colors hover:text-oz-walnut">Contact</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 3. DYNAMIC MAIN VIEWPORT -->
+  <main id="app-root" class="min-h-[65vh]">
+
+    <!-- VIEW A: HOME VIEW -->
+    <div id="view-home" class="page-view">
+
+      <!-- Lightweight Hero Carousel Slider -->
+      <section aria-label="Featured Laser Creations Carousel" class="relative bg-gradient-to-b from-oz-sand/65 via-oz-cream to-oz-cream border-b border-oz-border overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11">
+          <div class="relative bg-white/95 border border-oz-border rounded-3xl shadow-warm p-6 sm:p-8 lg:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+              <div class="lg:col-span-6">
+                <div class="relative aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#2B2119] via-[#1C1510] to-[#36281E] border border-oz-border overflow-hidden flex items-center justify-center p-6 sm:p-8">
+                  <div id="hero-visual-stage" class="relative z-10 w-full h-full flex items-center justify-center"></div>
+                  <div id="hero-slide-badge" class="absolute top-3.5 left-3.5 z-20 px-3 py-1 rounded-full bg-oz-amber text-oz-walnut text-[11px] font-bold">
+                    Featured Drop
+                  </div>
+                  <div id="hero-view-counter" class="absolute bottom-3.5 right-3.5 z-20 px-3 py-1 rounded-full bg-black/60 text-oz-cream text-xs font-medium border border-white/15">
+                    1 / 3
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 space-y-4">
+                <div class="flex items-center justify-between gap-3">
+                  <span id="hero-eyebrow" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-oz-sand text-oz-copper border border-oz-border">
+                    Ozकला Creations · Sydney
+                  </span>
+
+                  <div class="flex items-center gap-2">
+                    <button type="button" id="hero-prev-btn" aria-label="Previous slide" class="w-9 h-9 rounded-full border border-oz-border bg-oz-cream hover:bg-oz-sand text-oz-walnut flex items-center justify-center transition">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                    </button>
+                    <button type="button" id="hero-next-btn" aria-label="Next slide" class="w-9 h-9 rounded-full border border-oz-border bg-oz-cream hover:bg-oz-sand text-oz-walnut flex items-center justify-center transition">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                    </button>
+                  </div>
+                </div>
+
+                <h1 id="hero-title" class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.12] text-oz-walnut">
+                  Precision Laser-Engraved Gifts &amp; Keepsakes
+                </h1>
+                <p id="hero-subtitle" class="text-sm sm:text-base text-oz-muted leading-relaxed">
+                  Handcrafted in Sydney on 3mm basswood plywood with optional Dark Deep-Burn (+$5 AUD).
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <span id="hero-price" class="text-xl sm:text-2xl font-bold text-oz-walnut"></span>
+                  <span id="hero-compare-price" class="text-sm sm:text-base text-oz-muted line-through"></span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button type="button" id="hero-primary-cta" class="px-6 py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition shadow-xs">
+                    Explore Collection
+                  </button>
+                  <button type="button" id="hero-details-btn" class="px-5 py-3 rounded-xl border border-oz-border bg-oz-cream hover:bg-oz-sand text-oz-walnut font-semibold text-sm transition">
+                    Quick View
+                  </button>
+                </div>
+
+                <div id="hero-dots" class="flex items-center gap-2 pt-2"></div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Products Right Under Carousel -->
+      <section class="py-14 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-[0.18em] text-oz-copper">Handpicked in Sydney</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-oz-walnut mt-1">
+              Featured Products
+            </h2>
+          </div>
+          <button type="button" onclick="navigateTo('catalog')" class="text-sm font-semibold text-oz-walnut hover:text-oz-copper transition self-start sm:self-auto">
+            View full catalog →
+          </button>
+        </div>
+
+        <div id="home-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7"></div>
+      </section>
+
+      <!-- Atmospheric Craftsmanship Banner -->
+      <section aria-label="Precision Laser Craftsmanship" class="relative overflow-hidden bg-[#1B1510] text-oz-cream">
+        <div class="absolute inset-0 pointer-events-none">
+          <svg class="w-full h-full object-cover opacity-50" viewBox="0 0 1440 500" preserveAspectRatio="xMidYMid slice" fill="none">
+            <defs>
+              <radialGradient id="laserAura" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#D4843E" stop-opacity="0.38"/>
+                <stop offset="60%" stop-color="#6B3715" stop-opacity="0.16"/>
+                <stop offset="100%" stop-color="#1B1510" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="woodGrainGrid" width="90" height="90" patternUnits="userSpaceOnUse">
+                <path d="M45 0L90 45L45 90L0 45Z" stroke="#D4843E" stroke-opacity="0.12" stroke-width="1"/>
+                <circle cx="45" cy="45" r="8" stroke="#F7C873" stroke-opacity="0.12" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="1440" height="500" fill="url(#woodGrainGrid)"/>
+            <rect width="1440" height="500" fill="url(#laserAura)"/>
+          </svg>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 text-center">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.22em] text-oz-glow/90 mb-3">
+            Ozकला Creations · Sydney Laser Studio
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl lg:text-[52px] font-semibold leading-[1.1] text-oz-cream">
+            Where Nepali artistry meets pinpoint laser precision
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-oz-cream/80 max-w-2xl mx-auto leading-relaxed">
+            Bespoke laser-engraved timber portraits, personalised keychains, and sacred architectural wall art etched to 0.05mm accuracy.
+          </p>
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button type="button" id="open-video-btn" class="group inline-flex items-center gap-3 px-7 py-3.5 rounded-full bg-oz-amber hover:bg-oz-copper text-oz-walnut hover:text-white font-semibold text-sm sm:text-base transition-all shadow-laser">
+              <span class="w-7 h-7 rounded-full bg-oz-walnut/15 group-hover:bg-white/20 flex items-center justify-center transition">
+                <svg class="w-3.5 h-3.5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+              <span>Watch Laser Process</span>
+            </button>
+            <button type="button" onclick="navigateTo('catalog')" class="px-6 py-3.5 rounded-full border border-oz-cream/25 hover:border-oz-glow text-oz-cream hover:text-oz-glow text-sm font-medium transition">
+              Browse Full Catalog
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- About OzKala Creations Split Story -->
+      <section class="py-16 sm:py-24 bg-oz-sand border-y border-oz-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div class="lg:col-span-6">
+              <div class="relative rounded-3xl overflow-hidden bg-[#231912] border border-oz-border shadow-warm-lg p-6 sm:p-10 aspect-[4/3] flex items-center justify-center">
+                <div class="lantern-glow absolute w-64 h-64 rounded-full bg-oz-amber/30 blur-2xl"></div>
+                <div class="relative z-10 w-full max-w-[320px]">
+                  <svg viewBox="0 0 320 270" class="w-full h-auto drop-shadow-2xl" fill="none">
+                    <rect x="24" y="18" width="272" height="234" rx="16" fill="#462C1B" stroke="#B55D24" stroke-width="3"/>
+                    <rect x="38" y="32" width="244" height="206" rx="10" fill="#2A1A10" stroke="#D4843E" stroke-width="1.5"/>
+                    <circle cx="160" cy="135" r="78" stroke="#F7C873" stroke-width="2" stroke-dasharray="6 4"/>
+                    <circle cx="160" cy="135" r="56" stroke="#D4843E" stroke-width="2.5"/>
+                    <polygon points="160,65 220,135 160,205 100,135" stroke="#F7C873" stroke-width="2" fill="#B55D24" fill-opacity="0.22"/>
+                    <polygon points="160,82 204,135 160,188 116,135" stroke="#FFE29A" stroke-width="1.5"/>
+                    <rect x="224" y="24" width="22" height="18" rx="3" fill="#1F1914" stroke="#F7C873" stroke-width="1.5"/>
+                    <polygon points="229,42 241,42 235,54" fill="#F7C873"/>
+                    <line x1="235" y1="54" x2="188" y2="108" stroke="#FFE8A3" stroke-width="2" stroke-dasharray="3 2"/>
+                    <circle cx="188" cy="108" r="4" fill="#FFFFFF"/>
+                  </svg>
+                </div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-xs text-oz-cream/85 bg-black/50 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/10">
+                  <span>Oz = Australia · कला (Kala) = Art &amp; Craft</span>
+                  <span class="text-oz-glow font-semibold">0.05mm Laser Etch</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-5">
+              <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-oz-copper">About OzKala Creations</span>
+              <h2 class="font-serif text-3xl sm:text-4xl lg:text-[44px] font-semibold leading-[1.12] text-oz-walnut">
+                3mm basswood plywood meets Nepali ‘Kala’ artistry.
+              </h2>
+              <p class="text-base sm:text-lg text-oz-muted leading-relaxed">
+                “Kala” (कला) means art in Nepali. At OzKala Creations, we craft exclusively on smooth, fine-grained 3mm basswood plywood using high-precision laser engraving—turning your favourite photos, cultural motifs, and milestones into warm, lightweight keepsakes.
+              </p>
+              <div class="grid grid-cols-3 gap-3.5 pt-2">
+                <div class="p-3.5 rounded-2xl bg-oz-cream border border-oz-border">
+                  <p class="font-serif text-2xl font-bold text-oz-walnut">3mm</p>
+                  <p class="text-xs text-oz-muted mt-0.5">Basswood plywood</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-oz-cream border border-oz-border">
+                  <p class="font-serif text-2xl font-bold text-oz-walnut">0.05mm</p>
+                  <p class="text-xs text-oz-muted mt-0.5">Fine laser detail</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-oz-cream border border-oz-border">
+                  <p class="font-serif text-2xl font-bold text-oz-walnut">AU-Wide</p>
+                  <p class="text-xs text-oz-muted mt-0.5">Tracked dispatch</p>
+                </div>
+              </div>
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button type="button" onclick="navigateTo('catalog')" class="px-6 py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition">
+                  Explore Full Catalog
+                </button>
+                <button type="button" onclick="navigateTo('contact')" class="px-6 py-3 rounded-xl border border-oz-walnut text-oz-walnut hover:bg-oz-walnut hover:text-oz-cream font-semibold text-sm transition">
+                  Request Custom Order
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQs Accordion Section -->
+      <section aria-label="Frequently Asked Questions" class="py-16 sm:py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-oz-copper">Questions &amp; Craft Details</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-oz-walnut mt-1">Frequently Asked Questions</h2>
+        </div>
+        <div id="faq-accordion" class="space-y-3"></div>
+
+        <div class="mt-12 p-6 sm:p-7 rounded-2xl bg-oz-sand/75 border border-oz-border text-sm text-oz-muted leading-relaxed space-y-2.5">
+          <h3 class="font-serif text-xl font-semibold text-oz-walnut">Custom Laser-Engraved 3mm Basswood Plywood Gifts in Australia</h3>
+          <p>
+            <strong>OzKala Creations</strong> crafts custom laser-engraved 3mm basswood plywood gifts in Sydney with tracked shipping across Australia. Choose from <strong>key hangers</strong>, <strong>desk &amp; dashboard figurines</strong>, <strong>car charms</strong>, <strong>earrings</strong>, <strong>bookmarks</strong>, <strong>keychains</strong>, <strong>fridge magnets</strong>, and <strong>photo portraits</strong> in <strong>Natural Engraving</strong> or <strong>Dark Deep-Burn (+$5 AUD)</strong> for <strong>Dashain</strong>, <strong>Bhaitika</strong>, <strong>Tihar</strong>, <strong>Rakshya Bandhan</strong>, birthdays, anniversaries, graduations, and housewarmings.
+          </p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- VIEW B: COLLECTION & CATALOG VIEW -->
+    <div id="view-collection" class="page-view hidden">
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-12 pb-20">
+        <div class="mb-7 sm:mb-9">
+          <h1 id="collection-page-title" class="font-serif text-4xl sm:text-5xl lg:text-[52px] font-medium tracking-tight text-oz-walnut">
+            Catalog
+          </h1>
+          <p id="collection-page-desc" class="mt-2 text-sm sm:text-base text-oz-muted max-w-2xl"></p>
+          <div id="collection-subtype-pills" class="mt-4 flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="relative flex flex-wrap items-center justify-between gap-4 pb-5 mb-7 border-b border-oz-border text-sm text-oz-muted">
+          <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+            <span class="font-medium text-oz-walnut/80">Filter:</span>
+
+            <div class="relative" id="filter-occasion-wrap">
+              <button type="button" onclick="toggleFilterDropdown('occasion')" class="inline-flex items-center gap-1.5 py-1.5 text-oz-walnut hover:text-oz-copper font-medium transition">
+                <span>Occasion</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              <div id="dropdown-occasion" class="hidden absolute left-0 top-full mt-2 w-72 rounded-2xl bg-white border border-oz-border shadow-warm-lg p-4 z-30 text-oz-walnut max-h-80 overflow-y-auto">
+                <div class="flex items-center justify-between pb-2.5 mb-2 border-b border-oz-border text-xs">
+                  <span id="occasion-selected-label" class="text-oz-muted">None selected</span>
+                  <button type="button" onclick="resetOccasionFilter()" class="underline hover:text-oz-copper">Reset</button>
+                </div>
+                <div id="occasion-checkbox-list" class="space-y-1"></div>
+              </div>
+            </div>
+
+            <div class="relative" id="filter-availability-wrap">
+              <button type="button" onclick="toggleFilterDropdown('availability')" class="inline-flex items-center gap-1.5 py-1.5 text-oz-walnut hover:text-oz-copper font-medium transition">
+                <span>Availability</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              <div id="dropdown-availability" class="hidden absolute left-0 top-full mt-2 w-64 rounded-2xl bg-white border border-oz-border shadow-warm-lg p-4 z-30 text-oz-walnut">
+                <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b border-oz-border text-xs">
+                  <span id="avail-selected-count" class="text-oz-muted">0 selected</span>
+                  <button type="button" onclick="resetAvailabilityFilter()" class="underline hover:text-oz-copper">Reset</button>
+                </div>
+                <label class="flex items-center justify-between py-1.5 cursor-pointer text-sm">
+                  <span class="inline-flex items-center gap-2.5">
+                    <input type="checkbox" id="chk-in-stock" onchange="applyCollectionFilters()" class="rounded border-oz-border text-oz-walnut focus:ring-oz-copper" />
+                    <span>In stock</span>
+                  </span>
+                  <span id="count-in-stock" class="text-xs text-oz-muted">(0)</span>
+                </label>
+                <label class="flex items-center justify-between py-1.5 cursor-pointer text-sm">
+                  <span class="inline-flex items-center gap-2.5">
+                    <input type="checkbox" id="chk-out-stock" onchange="applyCollectionFilters()" class="rounded border-oz-border text-oz-walnut focus:ring-oz-copper" />
+                    <span>Out of stock</span>
+                  </span>
+                  <span id="count-out-stock" class="text-xs text-oz-muted">(0)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="relative" id="filter-price-wrap">
+              <button type="button" onclick="toggleFilterDropdown('price')" class="inline-flex items-center gap-1.5 py-1.5 text-oz-walnut hover:text-oz-copper font-medium transition">
+                <span>Price</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+
+              <div id="dropdown-price" class="hidden absolute left-0 top-full mt-2 w-72 rounded-2xl bg-white border border-oz-border shadow-warm-lg p-4 z-30 text-oz-walnut">
+                <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-oz-border text-xs">
+                  <span id="highest-price-label" class="text-oz-muted">The highest price is $104.99</span>
+                  <button type="button" onclick="resetPriceFilter()" class="underline hover:text-oz-copper">Reset</button>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label for="price-min-input" class="block text-[11px] text-oz-muted mb-1">From ($ AUD)</label>
+                    <input id="price-min-input" type="number" min="0" placeholder="0" oninput="applyCollectionFilters()" class="w-full px-3 py-2 rounded-xl border border-oz-border bg-oz-cream text-sm focus:outline-none focus:border-oz-copper" />
+                  </div>
+                  <div>
+                    <label for="price-max-input" class="block text-[11px] text-oz-muted mb-1">To ($ AUD)</label>
+                    <input id="price-max-input" type="number" min="0" placeholder="150" oninput="applyCollectionFilters()" class="w-full px-3 py-2 rounded-xl border border-oz-border bg-oz-cream text-sm focus:outline-none focus:border-oz-copper" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 sm:gap-6 ml-auto">
+            <div class="flex items-center gap-2">
+              <label for="collection-sort" class="font-medium text-oz-walnut/80 hidden sm:inline">Sort by:</label>
+              <div class="relative">
+                <select id="collection-sort" onchange="applyCollectionFilters()" class="appearance-none bg-transparent text-oz-walnut font-medium pr-6 py-1.5 cursor-pointer focus:outline-none">
+                  <option value="featured">Most relevant</option>
+                  <option value="best-selling">Best selling</option>
+                  <option value="price-asc">Price, low to high</option>
+                  <option value="price-desc">Price, high to low</option>
+                  <option value="alpha-asc">Alphabetically, A-Z</option>
+                </select>
+                <svg class="w-3.5 h-3.5 text-oz-walnut pointer-events-none absolute right-1 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </div>
+
+            <span id="collection-product-count" class="text-sm text-oz-muted font-medium">8 products</span>
+          </div>
+        </div>
+
+        <div id="active-filter-chips" class="hidden flex-wrap items-center gap-2 mb-6"></div>
+        <div id="collection-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7"></div>
+      </section>
+    </div>
+
+    <!-- VIEW C: CONTACT PAGE -->
+    <div id="view-contact" class="page-view hidden">
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 pb-20">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-semibold uppercase tracking-[0.2em] text-oz-copper">Sydney Laser Workshop</span>
+          <h1 class="font-serif text-4xl sm:text-5xl font-medium text-oz-walnut mt-1">Contact OzKala Creations</h1>
+          <p class="mt-3 text-base text-oz-muted leading-relaxed">
+            Have a custom photo portrait, bulk corporate/wedding gift order, or bespoke Nepali nameplate idea? Send us your details below and we’ll reply within 24 hours with a digital laser proof.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div class="lg:col-span-7 bg-white border border-oz-border rounded-3xl p-6 sm:p-8 shadow-warm">
+            <form id="contact-page-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-oz-muted mb-1.5">Your Name *</label>
+                  <input type="text" required placeholder="Aarav Shrestha" class="w-full px-4 py-3 rounded-xl bg-oz-cream border border-oz-border text-sm focus:outline-none focus:border-oz-copper" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-oz-muted mb-1.5">Email Address *</label>
+                  <input type="email" required placeholder="you@example.com.au" class="w-full px-4 py-3 rounded-xl bg-oz-cream border border-oz-border text-sm focus:outline-none focus:border-oz-copper" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-oz-muted mb-1.5">Project Category</label>
+                  <select class="w-full px-4 py-3 rounded-xl bg-oz-cream border border-oz-border text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+                    <option>Laser-Engraved Photo Portrait</option>
+                    <option>Custom Keychains / Bulk Event Favours</option>
+                    <option>Wall &amp; Desk Decor</option>
+                    <option>Wearables &amp; Charms</option>
+                    <option>General Order Inquiry</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-oz-muted mb-1.5">Material</label>
+                  <select class="w-full px-4 py-3 rounded-xl bg-oz-cream border border-oz-border text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+                    <option>3mm Basswood Plywood (Natural)</option>
+                    <option>3mm Basswood Plywood (Dark Deep-Burn +$5)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-oz-muted mb-1.5">Engraving Text &amp; Project Details *</label>
+                <textarea rows="5" required placeholder="Share the wording, dimensions, deadline, or photo ideas you'd like laser-engraved..." class="w-full px-4 py-3 rounded-xl bg-oz-cream border border-oz-border text-sm focus:outline-none focus:border-oz-copper"></textarea>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition shadow-sm">
+                Send Message &amp; Request Proof
+              </button>
+              <p id="contact-form-success" class="hidden text-sm font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-4 py-3">
+                Thank you! Your custom laser engraving inquiry has been received by our Sydney studio.
+              </p>
+            </form>
+          </div>
+
+          <div class="lg:col-span-5 space-y-5">
+            <div class="bg-oz-sand border border-oz-border rounded-3xl p-6 space-y-3">
+              <h3 class="font-serif text-2xl font-semibold text-oz-walnut">Sydney Studio Details</h3>
+              <p class="text-sm text-oz-muted leading-relaxed">
+                Every OzKala piece is designed, test-etched, and hand-finished in Sydney, NSW with tracked Australia Post delivery nationwide.
+              </p>
+              <ul class="space-y-2 text-sm text-oz-walnut pt-2">
+                <li><strong>Email:</strong> hello@ozkalacreations.com.au</li>
+                <li><strong>Location:</strong> Sydney, New South Wales, Australia</li>
+                <li><strong>Turnaround:</strong> 2–4 business days (digital proof included)</li>
+              </ul>
+            </div>
+
+            <div class="bg-white border border-oz-border rounded-3xl p-6 space-y-3">
+              <h3 class="font-serif text-2xl font-semibold text-oz-walnut">Bulk &amp; Event Gifting</h3>
+              <p class="text-sm text-oz-muted leading-relaxed">
+                Planning a Nepali wedding, Dashain/Tihar event, or housewarming gift set? Ask about volume pricing on 15+ custom 3mm basswood plywood pieces.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- 4. NEWSLETTER SIGNUP SECTION -->
+  <section aria-label="Newsletter Signup" class="py-16 sm:py-20 bg-oz-sand border-t border-oz-border">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-oz-cream border border-oz-border mx-auto mb-5 flex items-center justify-center text-oz-copper shadow-xs">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/>
+        </svg>
+      </div>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-oz-walnut">
+        Join the OzKala Studio List
+      </h2>
+      <p class="mt-2.5 text-sm sm:text-base text-oz-muted">
+        Receive 10% off your first custom laser-engraved gift plus early access to limited seasonal drops.
+      </p>
+
+      <form id="newsletter-form" class="mt-7 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+        <label for="newsletter-email" class="sr-only">Email address</label>
+        <input id="newsletter-email" type="email" required placeholder="Enter your email address" class="flex-1 px-4 py-3.5 rounded-xl bg-oz-cream border border-oz-border text-oz-walnut placeholder:text-oz-muted/70 text-sm focus:outline-none focus:border-oz-copper transition" />
+        <button type="submit" class="px-7 py-3.5 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition shadow-sm">
+          Subscribe
+        </button>
+      </form>
+      <p id="newsletter-feedback" class="hidden mt-3 text-sm font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-2.5 px-4 max-w-lg mx-auto"></p>
     </div>
   </section>
 
-  <section class="cats">
-    <h2>Shop by category</h2>
-    <ul class="cat-grid">
-      <li><a href="#products" data-filter="Portraits"><img src="img/products/portrait-family.svg" alt=""><span>Portraits</span></a></li>
-      <li><a href="#products" data-filter="Personalised Key Chains"><img src="img/products/keychain-name.svg" alt=""><span>Personalised Key Chains</span></a></li>
-      <li><a href="#products" data-filter="Personalised Bobbleheads"><img src="img/products/bobblehead-single.svg" alt=""><span>Personalised Bobbleheads</span></a></li>
-      <li><a href="#products" data-filter="Earrings"><img src="img/products/earrings-drop.svg" alt=""><span>Earrings</span></a></li>
-    </ul>
-  </section>
+  <!-- 5. FOOTER -->
+  <footer class="bg-oz-walnut text-oz-cream/85 pt-14 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
 
-  <section class="products" id="products">
-    <div class="section-head">
-      <h2>Featured Products</h2>
-      <div class="filters" id="filters" role="group" aria-label="Filter products"></div>
+        <div class="space-y-4">
+          <div id="footer-logo-slot" class="w-24 h-24"></div>
+          <p class="text-sm text-oz-cream/70 leading-relaxed">
+            Precision laser-engraved 3mm basswood plywood portraits, keychains, and Nepali-inspired home décor handcrafted in Sydney, Australia.
+          </p>
+          <div class="flex items-center gap-3 pt-1">
+            <a href="#facebook" onclick="event.preventDefault(); showToast('Opening OzKala Creations on Facebook')" aria-label="Facebook" class="w-9 h-9 rounded-full bg-white/10 hover:bg-oz-amber hover:text-oz-walnut flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H7.5v3h2.8v8h3.2z"/></svg>
+            </a>
+            <a href="#instagram" onclick="event.preventDefault(); showToast('Opening @ozkalacreations on Instagram')" aria-label="Instagram" class="w-9 h-9 rounded-full bg-white/10 hover:bg-oz-amber hover:text-oz-walnut flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            </a>
+            <a href="#tiktok" onclick="event.preventDefault(); showToast('Opening @ozkalacreations on TikTok')" aria-label="TikTok" class="w-9 h-9 rounded-full bg-white/10 hover:bg-oz-amber hover:text-oz-walnut flex items-center justify-center transition">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0115.54 3h-3.09v12.4a2.59 2.59 0 01-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 004.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-oz-glow mb-4">Collections</h3>
+          <ul class="space-y-2.5 text-sm text-oz-cream/75">
+            <li><button type="button" onclick="navigateTo('home')" class="hover:text-white transition">Home</button></li>
+            <li><button type="button" onclick="navigateTo('wall-desk-decor')" class="hover:text-white transition">Wall &amp; Desk Decor</button></li>
+            <li><button type="button" onclick="navigateTo('wearables-charms')" class="hover:text-white transition">Wearables &amp; Charms</button></li>
+            <li><button type="button" onclick="navigateTo('keychains-magnets')" class="hover:text-white transition">Keychains &amp; Magnets</button></li>
+            <li><button type="button" onclick="navigateTo('portraits-keepsakes')" class="hover:text-white transition">Portraits &amp; Keepsakes</button></li>
+            <li><button type="button" onclick="navigateTo('catalog')" class="hover:text-white transition">Catalog (All Products)</button></li>
+            <li><button type="button" onclick="navigateTo('contact')" class="hover:text-white transition">Contact</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-oz-glow mb-4">Customer Care</h3>
+          <ul class="space-y-2.5 text-sm text-oz-cream/75">
+            <li><button type="button" onclick="openSearchModal()" class="hover:text-white transition">Search</button></li>
+            <li><button type="button" onclick="openPolicyModal('shipping')" class="hover:text-white transition">Shipping Policy</button></li>
+            <li><button type="button" onclick="openPolicyModal('refund')" class="hover:text-white transition">Refund &amp; Proof Policy</button></li>
+            <li><button type="button" onclick="openPolicyModal('privacy')" class="hover:text-white transition">Privacy Policy</button></li>
+            <li><button type="button" onclick="openPolicyModal('terms')" class="hover:text-white transition">Terms of Service</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-[0.18em] text-oz-glow mb-4">Country / region</h3>
+          <div class="relative">
+            <label for="footer-currency" class="sr-only">Country / Region</label>
+            <select id="footer-currency" class="currency-select w-full appearance-none bg-white/10 hover:bg-white/15 text-white text-sm px-4 py-3 pr-10 rounded-xl border border-white/15 focus:outline-none focus:border-oz-glow cursor-pointer transition">
+              <option value="AUD" class="text-oz-walnut">Australia | AUD $</option>
+              <option value="CAD" class="text-oz-walnut">Canada | CAD $</option>
+              <option value="NZD" class="text-oz-walnut">New Zealand | NZD $</option>
+              <option value="GBP" class="text-oz-walnut">United Kingdom | GBP £</option>
+              <option value="USD" class="text-oz-walnut">United States | USD $</option>
+            </select>
+            <svg class="w-4 h-4 text-oz-cream/70 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+          <p class="mt-3 text-xs text-oz-cream/60">
+            All product prices convert live across every collection page and cart.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-oz-cream/65">
+        <p>© 2026 OzKala Creations Australia. All rights reserved.</p>
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="px-2.5 py-1 rounded bg-white text-[#1A1F71] font-extrabold text-[11px]">VISA</span>
+          <span class="px-2.5 py-1 rounded bg-white text-neutral-800 font-extrabold text-[11px]">Mastercard</span>
+          <span class="px-2.5 py-1 rounded bg-[#006FCF] text-white font-bold text-[11px]">AMEX</span>
+          <span class="px-2.5 py-1 rounded bg-white text-black font-semibold text-[11px]"> Pay</span>
+          <span class="px-2.5 py-1 rounded bg-white text-neutral-800 font-semibold text-[11px]">G Pay</span>
+          <span class="px-2.5 py-1 rounded bg-[#5A31F4] text-white font-bold text-[11px]">Shop Pay</span>
+        </div>
+      </div>
     </div>
-    <ul class="grid" id="grid"></ul>
-  </section>
+  </footer>
 
-  <section class="about">
-    <div class="about-art" aria-hidden="true"></div>
-    <div>
-      <h2>About OzKalaCreations</h2>
-      <p><strong>Made in Australia, with a story behind every piece.</strong></p>
-      <p>OzKalaCreations is a laser engraving and custom printing business. We turn your photos, names and ideas into keepsakes you can hold, gift and display.</p>
-      <p>Every piece is engraved or printed to order, so no two are exactly alike.</p>
-      <a class="btn" href="#products">Order yours now</a>
+  <!-- MOBILE DRAWER -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+    <aside id="mobile-drawer-panel" class="relative w-[84%] max-w-sm h-full bg-oz-cream text-oz-walnut shadow-2xl flex flex-col justify-between -translate-x-full transition-transform duration-300">
+      <div class="p-5 border-b border-oz-border flex items-center justify-between">
+        <span class="font-serif text-2xl font-semibold">OzKala Creations</span>
+        <button type="button" id="mobile-drawer-close" aria-label="Close menu" class="p-2 rounded-xl hover:bg-oz-sand">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="p-5 space-y-1.5 overflow-y-auto flex-1">
+        <button type="button" onclick="navigateTo('home'); closeMobileDrawer()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-medium hover:bg-oz-sand">Home</button>
+        <button type="button" onclick="navigateTo('wall-desk-decor'); closeMobileDrawer()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-medium hover:bg-oz-sand">Wall &amp; Desk Decor</button>
+        <button type="button" onclick="navigateTo('wearables-charms'); closeMobileDrawer()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-medium hover:bg-oz-sand">Wearables &amp; Charms</button>
+        <button type="button" onclick="navigateTo('keychains-magnets'); closeMobileDrawer()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-medium hover:bg-oz-sand">Keychains &amp; Magnets</button>
+        <button type="button" onclick="navigateTo('portraits-keepsakes'); closeMobileDrawer()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-medium hover:bg-oz-sand">Portraits &amp; Keepsakes</button>
+        <button type="button" onclick="navigateTo('catalog'); closeMobileDrawer()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-medium hover:bg-oz-sand">Catalog (All Products)</button>
+        <button type="button" onclick="navigateTo('contact'); closeMobileDrawer()" class="mobile-nav-btn w-full text-left px-4 py-3 rounded-xl font-medium hover:bg-oz-sand">Contact</button>
+      </nav>
+
+      <div class="p-5 bg-oz-sand border-t border-oz-border">
+        <label for="mobile-currency" class="block text-xs font-semibold uppercase tracking-wider text-oz-muted mb-1.5">Country / Currency</label>
+        <select id="mobile-currency" class="currency-select w-full bg-oz-cream border border-oz-border rounded-xl px-3.5 py-2.5 text-sm font-medium text-oz-walnut">
+          <option value="AUD">Australia | AUD $</option>
+          <option value="CAD">Canada | CAD $</option>
+          <option value="NZD">New Zealand | NZD $</option>
+          <option value="GBP">United Kingdom | GBP £</option>
+          <option value="USD">United States | USD $</option>
+        </select>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SHOPPING BAG DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div id="cart-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+    <aside id="cart-panel" class="fixed right-0 top-0 w-full max-w-md h-full bg-oz-cream text-oz-walnut shadow-2xl flex flex-col translate-x-full transition-transform duration-300">
+      <div class="px-6 py-5 border-b border-oz-border space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif text-2xl font-semibold text-oz-walnut">Your bag</h2>
+          <button type="button" id="cart-close-btn" aria-label="Close bag" class="p-2 rounded-xl hover:bg-oz-sand transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <p id="cart-shipping-text" class="text-xs font-medium text-oz-copper">Choose free pickup or standard Australia-wide shipping at checkout.</p>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+
+      <div id="cart-footer" class="border-t border-oz-border bg-oz-sand/75 px-6 py-5 space-y-4">
+        <div>
+          <label for="order-note" class="block text-xs font-semibold text-oz-muted mb-1">Order special instructions</label>
+          <textarea id="order-note" rows="2" placeholder="Gift note, font preference, or urgency date..." class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2 text-xs text-oz-walnut focus:outline-none focus:border-oz-copper"></textarea>
+        </div>
+        <div class="space-y-3 border-t border-oz-border pt-3">
+          <p class="text-xs font-semibold uppercase tracking-wider text-oz-walnut">Your contact details</p>
+          <div class="space-y-1.5">
+            <label for="order-customer-name" class="block text-xs font-semibold text-oz-muted">Full name *</label>
+            <input id="order-customer-name" type="text" autocomplete="name" required maxlength="120" placeholder="Your full name" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+          </div>
+          <div class="space-y-1.5">
+            <label for="order-customer-email" class="block text-xs font-semibold text-oz-muted">Email address *</label>
+            <input id="order-customer-email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+          </div>
+          <div class="space-y-1.5">
+            <label for="order-customer-phone" class="block text-xs font-semibold text-oz-muted">Phone number</label>
+            <input id="order-customer-phone" type="tel" autocomplete="tel" maxlength="40" placeholder="Your contact number" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+          </div>
+          <div id="order-address-wrap" class="space-y-1.5 hidden">
+            <label for="order-customer-address" class="block text-xs font-semibold text-oz-muted">Shipping address *</label>
+            <textarea id="order-customer-address" rows="2" autocomplete="street-address" maxlength="500" placeholder="Street, suburb, state and postcode" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper"></textarea>
+          </div>
+          <p class="text-[11px] leading-relaxed text-oz-muted">Your details are used to process this order request and contact you about it.</p>
+        </div>
+        <div class="space-y-1.5">
+          <label for="fulfilment-method" class="block text-xs font-semibold text-oz-muted">Pickup or shipping</label>
+          <select id="fulfilment-method" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            <option value="">Select pickup or shipping</option>
+            <option value="pickup">Cash on Pickup — Free</option>
+            <option value="shipping">Standard Shipping — $11.99 AUD</option>
+          </select>
+        </div>
+        <div class="space-y-1.5">
+          <label for="payment-method" class="block text-xs font-semibold text-oz-muted">Payment method</label>
+          <select id="payment-method" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            <option value="Cash on Pickup">Cash on Pickup</option>
+            <option value="Bank Transfer">Bank Transfer (details provided after order confirmation)</option>
+          </select>
+          <p class="text-[11px] leading-relaxed text-oz-muted">Bank transfer details will be sent privately after we review and confirm your order. Please wait for our confirmation before paying.</p>
+        </div>
+        <div class="space-y-1.5 border-t border-oz-border pt-3">
+          <div class="flex items-center justify-between text-xs"><span class="text-oz-muted">Items subtotal</span><span id="cart-subtotal" class="font-semibold text-oz-walnut">$24.99 AUD</span></div>
+          <div class="flex items-center justify-between text-xs"><span class="text-oz-muted">Pickup / shipping</span><span id="cart-shipping-cost" class="font-semibold text-oz-walnut">Select an option</span></div>
+          <div class="flex items-center justify-between pt-1"><span class="text-sm font-semibold text-oz-walnut">Estimated total</span><span id="cart-total" class="text-lg font-bold text-oz-walnut">Select an option</span></div>
+        </div>
+        <button type="button" id="checkout-btn" class="w-full py-3.5 px-6 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm sm:text-base transition shadow-sm">
+          Submit Order Request
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- UNIVERSAL MODAL -->
+  <div id="universal-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs"></div>
+    <div id="modal-card" class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-oz-cream border border-oz-border rounded-3xl shadow-2xl p-6 sm:p-8">
+      <button type="button" id="modal-close-btn" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-oz-sand hover:bg-oz-sandDark flex items-center justify-center text-oz-walnut transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="modal-body"></div>
     </div>
-  </section>
-
-  <section class="custom" id="contact">
-    <h2>Have a custom idea in mind?</h2>
-    <p>We'd love to hear it. Every OzKalaCreations piece starts with a conversation.</p>
-    <a class="btn" href="mailto:hello@example.com">Get in touch</a>
-  </section>
-
-  <section class="faq">
-    <h2>FAQs</h2>
-    <details><summary>How are your products made?</summary><p>Every piece is laser engraved or custom printed to order, so it is made fresh for you and never sits in a warehouse.</p></details>
-    <details><summary>What materials do you use?</summary><p>Common materials include wood, acrylic and coated metal. Available materials are shown on each product page. (Dummy text: replace with your own.)</p></details>
-    <details><summary>How do I send my photo or text?</summary><p>Upload your photo or type your text at checkout, or email it to us after ordering. We send a preview for approval before engraving.</p></details>
-    <details><summary>How long does an order take?</summary><p>Most orders are produced within 3 to 5 business days, plus shipping. (Dummy text: replace with your own.)</p></details>
-    <details><summary>How do I clean my piece?</summary><p>A soft dry cloth is all you need. Avoid harsh chemicals and don't submerge in water.</p></details>
-    <details><summary>Do you ship internationally?</summary><p>Within Australia as standard. International shipping is available on request.</p></details>
-    <details><summary>What if my order arrives damaged?</summary><p>Get in touch within 7 days with a photo of the damage and we'll make it right.</p></details>
-    <details><summary>Can I return a personalised item?</summary><p>Personalised items can't be returned for change of mind. If there's a quality issue, we'll find a solution.</p></details>
-  </section>
-
-  <section class="news">
-    <h2>Light up your inbox</h2>
-    <p>Be the first to know about new designs, limited drops, and the stories behind each piece.</p>
-    <form id="newsForm">
-      <label for="email" class="sr">Email</label>
-      <input id="email" type="email" placeholder="Email" required>
-      <button class="btn" type="submit">Subscribe</button>
-    </form>
-    <p id="newsMsg" role="status"></p>
-  </section>
-</main>
-
-<footer>
-  <div>
-    <strong>Quick links</strong>
-    <a href="#top">Home</a><a href="#products">Catalog</a><a href="#contact">Contact</a>
   </div>
-  <div>
-    <strong>Useful links</strong>
-    <a href="#">Privacy Policy</a><a href="#">Refund Policy</a><a href="#">Shipping Policy</a><a href="#">Terms of Service</a>
-  </div>
-  <p class="legal">© 2026 OzKalaCreations. All rights reserved.</p>
-</footer>
 
-<aside class="drawer" id="drawer" aria-hidden="true" aria-label="Cart">
-  <div class="drawer-head"><h2>Your cart</h2><button id="cartClose" aria-label="Close cart">✕</button></div>
-  <ul id="cartItems"></ul>
-  <p class="empty" id="cartEmpty">Your cart is empty. <a href="#products" id="shopMore">Continue shopping</a></p>
-  <div class="drawer-foot">
-    <p>Estimated total <strong id="cartTotal">$0.00 AUD</strong></p>
-    <p class="small">Taxes included. Shipping calculated at checkout.</p>
-    <button class="btn" id="checkout">Check out</button>
+  <!-- TOAST BANNER -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-oz-walnut text-oz-cream px-4 py-3 rounded-2xl shadow-warm-lg border border-white/10 flex items-center gap-2.5 text-sm font-medium">
+      <span class="w-2 h-2 rounded-full bg-oz-glow"></span>
+      <span id="toast-message">Updated</span>
+    </div>
   </div>
-</aside>
-<div class="scrim" id="scrim" hidden></div>
-<script src="script.js"></script>
+
+  <script src="app.js"></script>
 </body>
 </html>

@@ -1,98 +1,87 @@
-/* OzKalaCreations palette: ink black from the logo, laser ember red, birch wood, warm paper */
-:root{
-  --ink:#14110f; --paper:#ffffff; --soft:#f7f2ea; --ember:#e8431f; --ember-dark:#c23415; --birch:#d9a868; --line:#e6ddd0;
-  --font:"Poppins","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+/* ==========================================================================
+   OzKala Creations — Custom Stylesheet
+   Pairs with Tailwind CSS utility classes used across index.html.
+   ========================================================================== */
+
+@layer base {
+  body {
+    background-color: #FAF6F0;
+    color: #1F1914;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    overflow-x: hidden;
+  }
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.65 var(--font)}
-a{color:inherit}
-img{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--ember);outline-offset:3px}
-.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--ember);color:#fff;padding:.5rem 1rem;z-index:99}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-h1,h2,h3{font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 .6em}
-h1{font-size:clamp(2.4rem,6vw,4.4rem)}
-h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}
 
-.announce{background:var(--ember);color:#fff;text-align:center;font-size:.88rem;font-weight:500;padding:.55rem 1rem}
-.announce a{text-decoration:none}
-.site-header{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.6rem 5vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:10;flex-wrap:wrap}
-.logo{display:block;line-height:0}
-.logo img{height:72px;width:72px}
-nav{display:flex;gap:1.5rem;flex-wrap:wrap;font-weight:500;font-size:.95rem}
-nav a{text-decoration:none;padding:.3rem 0;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--ember)}
-.cart-btn{background:var(--ink);border:0;color:#fff;padding:.5rem 1.1rem;border-radius:2rem;cursor:pointer;font:600 .9rem var(--font)}
-.cart-btn:hover{background:var(--ember)}
+/* Laser spark animation in the OzKala logo */
+@keyframes laserSpark {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
 
-.hero{padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:78vh;align-items:stretch}
-.hero-copy{padding:6vw 5vw;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.hero-copy::before{content:"";width:84px;height:6px;border-radius:3px;background:var(--ember);box-shadow:0 0 14px var(--ember);margin-bottom:1.4rem}
-.hero-copy p{max-width:38ch;font-size:1.15rem;margin:0 0 1.8rem}
-.hero-art{background:#14110f url(img/hero.svg) center/cover no-repeat;min-height:380px;order:2}
+.laser-spark {
+  animation: laserSpark 2.4s ease-in-out infinite;
+  transform-origin: 222px 76px;
+}
 
-.btn{display:inline-block;background:var(--ember);color:#fff;border:0;padding:.85rem 1.8rem;border-radius:2rem;text-decoration:none;font:600 1rem var(--font);cursor:pointer;transition:background .15s}
-.btn:hover{background:var(--ink);color:#fff}
+/* Warm amber glow breathing effect on the story artwork */
+@keyframes lanternBreathe {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
 
-section{padding:4.5rem 5vw;scroll-margin-top:100px}
-.cats{background:var(--soft)}
-.cat-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.4rem}
-.cat-grid a{display:block;text-decoration:none;background:#fff;border-radius:1rem;overflow:hidden;border:1px solid var(--line);transition:border-color .15s}
-.cat-grid a:hover{border-color:var(--ember)}
-.cat-grid img{aspect-ratio:1;width:100%;object-fit:cover}
-.cat-grid span{display:block;padding:.9rem 1rem;font-weight:700}
+.lantern-glow {
+  animation: lanternBreathe 4s ease-in-out infinite;
+  transform-origin: center;
+}
 
-.section-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1rem;margin-bottom:1.6rem}
-.section-head h2{margin:0}
-.filters{display:flex;gap:.5rem;flex-wrap:wrap}
-.filters button{border:1.5px solid var(--ink);background:none;color:inherit;border-radius:2rem;padding:.35rem 1rem;cursor:pointer;font:500 .9rem var(--font)}
-.filters button:hover{border-color:var(--ember);color:var(--ember)}
-.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.8rem 1.4rem}
-.card .thumb{aspect-ratio:1;border-radius:1rem;overflow:hidden;background:var(--soft)}
-.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
-.card:hover .thumb img{transform:scale(1.04)}
-.card h3{font-size:1.02rem;font-weight:600;letter-spacing:0;margin:.9rem 0 .15rem}
-.card .price{margin:0 0 .7rem;font-weight:700}
-.card .add{width:100%;background:var(--ink);border:0;color:#fff;border-radius:2rem;padding:.6rem;cursor:pointer;font:600 .95rem var(--font)}
-.card .add:hover{background:var(--ember)}
-.card .add:disabled{background:#cfc8bf;cursor:not-allowed}
-.soldout{font-size:.82rem;font-weight:500;color:var(--ember-dark)}
+/* Frequently Asked Questions accordion transitions */
+.faq-content {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
 
-.about{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center;background:var(--ink);color:#fff}
-.about-art{aspect-ratio:4/3;border-radius:1rem;background:#14110f url(img/hero.svg) 50% 80%/cover no-repeat}
-.about p{max-width:52ch}
-.custom{background:var(--soft);text-align:center}
-.news{text-align:center}
-.custom p,.news p{max-width:50ch;margin:0 auto 1.5rem}
-.faq{max-width:760px;margin:0 auto}
-details{border-bottom:1px solid var(--line);padding:1.05rem 0}
-summary{cursor:pointer;font-weight:600}
-summary:hover{color:var(--ember)}
-details p{margin:.6rem 0 0}
-.news form{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
-.news input{padding:.85rem 1.3rem;border-radius:2rem;border:1.5px solid var(--ink);background:#fff;color:var(--ink);min-width:270px;font:400 1rem var(--font)}
+.faq-item[data-open="true"] .faq-content {
+  max-height: 420px;
+  opacity: 1;
+}
 
-footer{display:flex;gap:4rem;flex-wrap:wrap;padding:3rem 5vw;background:var(--ink);color:#eee}
-footer div{display:flex;flex-direction:column;gap:.3rem}
-footer a{text-decoration:none;color:#cfc8bf}footer a:hover{color:var(--ember)}
-footer .legal{flex-basis:100%;font-size:.85rem;opacity:.7;margin:0}
+.faq-icon {
+  transition: transform 0.25s ease;
+}
 
-.drawer{position:fixed;top:0;right:0;height:100%;width:min(420px,100%);background:var(--paper);transform:translateX(100%);visibility:hidden;transition:transform .25s;z-index:30;display:flex;flex-direction:column;padding:1.3rem}
-.drawer.open{transform:none;visibility:visible;box-shadow:-8px 0 30px rgba(0,0,0,.25)}
-.drawer-head{display:flex;justify-content:space-between;align-items:center}
-.drawer-head h2{margin:0;font-size:1.5rem}
-.drawer-head button{background:none;border:0;font-size:1.3rem;cursor:pointer;color:inherit}
-#cartItems{list-style:none;padding:0;margin:1rem 0;flex:1;overflow:auto}
-#cartItems li{display:flex;justify-content:space-between;gap:.5rem;padding:.8rem 0;border-bottom:1px solid var(--line)}
-#cartItems button{border:1.5px solid var(--ink);background:none;color:inherit;width:1.9rem;height:1.9rem;border-radius:50%;cursor:pointer}
-.drawer-foot .btn{width:100%}.small{font-size:.8rem;opacity:.7}
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:20}
+.faq-item[data-open="true"] .faq-icon {
+  transform: rotate(45deg);
+}
 
-@media (max-width:800px){
-  .hero,.about{grid-template-columns:1fr}
-  .hero-art{min-height:300px;order:0}
-  footer{gap:2rem}
+/* Subtle warm scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF6F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5C7B6;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B55D24;
 }

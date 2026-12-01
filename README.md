@@ -1,51 +1,52 @@
-# OzKalaCreations website
+# OzKala Creations — GitHub Pages
 
-Static website (HTML, CSS, JavaScript) for OzKalaCreations, a laser engraving and custom printing business. No build step and no dependencies.
+A static storefront built from the supplied HTML, JavaScript, and stylesheet.
 
-**Sections:** announcement bar, header nav, hero, product grid with category filter, cart drawer, about, custom order call-out, FAQ, newsletter, footer.
+## Files
+- `index.html` — storefront markup and page metadata
+- `styles.css` — custom styling and animations
+- `app.js` — product catalogue, navigation, cart, search, filters, and UI behaviour
+- `.nojekyll` — tells GitHub Pages not to run Jekyll processing
 
-**Categories:** Portraits, Personalised Key Chains, Personalised Bobbleheads, Earrings, and Catalog (all products).
+## Preview locally
+From this directory, run a local static server (recommended):
 
-All products, prices, FAQ answers and the contact email are dummy data. Product images in `img/products/` are illustrated placeholders (SVG) to be replaced with real or AI-generated product photos later.
-
-## Open in VS Code
-1. Unzip, then **File → Open Folder…** and choose `ozkala-creations`.
-2. Install the **Live Server** extension, right-click `index.html` and choose **Open with Live Server**. Or just open `index.html` in a browser.
-
-## Project structure
-```
-index.html   page markup and copy
-styles.css   colours (CSS variables at top), layout, responsive rules
-script.js    product data, filters, cart, newsletter demo
-img/         logo.jpg, hero.svg and products/ (placeholder product images)
+```bash
+python3 -m http.server 8000
 ```
 
-## Replace placeholders with real images
-1. Put product photos in `img/products/` (e.g. `family-portrait.jpg`, square images look best).
-2. In `script.js`, change the product's `image:` value in the `PRODUCTS` array to the new path.
-3. The category tiles near the top of `index.html` use the same files, so update those `<img src>` paths too.
+Then open http://localhost:8000.
 
-## Colours and font
-Palette variables are at the top of `styles.css` (ink black from the logo, laser ember red, birch wood, warm paper). The font is Poppins, loaded from Google Fonts.
+You can also open `index.html` directly, but a local server is more representative of GitHub Pages.
 
-## Replace dummy data
-- Products and prices: `PRODUCTS` array in `script.js`.
-- Contact email: the `mailto:` link in the "Have a custom idea in mind?" section of `index.html`.
-- FAQ and about text: `index.html`.
+## Publish with GitHub Pages
+1. Create a GitHub repository.
+2. Upload the contents of this ZIP to the repository root (so `index.html` is at the root).
+3. In the repository, open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select your publishing branch (usually `main`) and folder `/ (root)`, then save.
+6. Wait for the Pages deployment to finish and open the URL shown in Settings → Pages.
 
-## Host on GitHub Pages
-1. Create a repository on GitHub, e.g. `ozkala-creations`.
-2. In the project folder:
-   ```bash
-   git init
-   git add .
-   git commit -m "Initial commit"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/ozkala-creations.git
-   git push -u origin main
-   ```
-3. **Settings → Pages → Deploy from a branch → `main` / root → Save.**
-4. Live at `https://<your-username>.github.io/ozkala-creations/`.
+## Important static-site limitations
+This package is front-end only. It has no server, payment processor, customer database, inventory service, or email/newsletter backend.
+- Checkout, contact, and newsletter actions prepare an email using the visitor's configured email app. The visitor must send that email; this is not an automated order or payment. Orders remain requests until OzKala Creations replies to confirm them.
+- Customer accounts and live order tracking are not enabled.
+- Product/cart state is held in the page's JavaScript runtime and is not a persistent customer account or order record.
+- Tailwind CSS and Google Fonts are loaded from external CDNs, so visitors need an internet connection for those resources.
+- Checkout offers free pickup or standard Australia-wide shipping for $11.99 AUD. Payment options are Cash on Pickup (pickup orders only) or Bank Transfer (details sent privately after order confirmation). The checkout email includes the selected fulfilment method and calculated total.
 
-## Note on checkout
-The cart is front-end only and "Check out" shows a demo message. For real payments, add Stripe Payment Links, Snipcart or a similar service. The newsletter form also needs a form service (e.g. Formspree) to store emails.
+## Validation performed
+- JavaScript syntax checked with `node --check`.
+- HTML parsed and checked for duplicate IDs and missing local script/stylesheet references.
+- Source-to-output file references checked.
+
+
+## Product images
+An `images/` directory is included with category subfolders and a visible SVG placeholder for every catalogue product. See `images/README.md` for the exact image paths and instructions for replacing placeholders with JPG, PNG, or WebP product photos.
+
+
+## Google Sheets order submission
+
+The checkout is configured to POST order requests to the OzKala Creations Google Apps Script web app. Deploy the Apps Script as a Web app (execute as your account; access: Anyone) and keep the endpoint URL in `app.js` current.
+
+The checkout sends JSON as `text/plain` in `no-cors` mode to avoid a browser preflight. Browsers do not expose the Apps Script response to this static website, so the page cannot verify that the server saved the order. Customers should check for the acknowledgement email; if it does not arrive, they should contact the business. Test the complete flow before publishing.
