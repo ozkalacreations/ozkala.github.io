@@ -8,7 +8,7 @@
   'use strict';
 
   // Google Apps Script web app endpoint for order submissions.
-  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxK9EanSeSaAv-A05GaCW8MDhUHb7YikqPtqoHkCHYLenC8SbyQn4AgKyuernzuORGf/exec';
+  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyxrcUd5j7cwAdDW1-eSVr75PQztQYSQd9E53zCdrPqkKoRy7_M178QbdsfWsSmMBHV/exec';
   const PRODUCT_CODES = {
     'ankhi-jhyal-key-hanger': 'OZ-WD-001',
     'pagoda-desk-figurine': 'OZ-WD-002',
@@ -600,7 +600,7 @@
         finish: modalFinish,
         size: p.hasSizes ? modalSize : null,
         material: p.materials[0].name,
-        engravingText: val,
+        engravingText: val || 'Standard Engraving (No custom text)',
         occasion: '',
         qty: 1
       });
@@ -786,7 +786,7 @@
           finish: qvFinish,
           size: p.hasSizes ? qvSize : null,
           material: mat.name,
-          engravingText: qvText.slice(0, FREE_TEXT_CHAR_LIMIT).trim(),
+          engravingText: qvText.slice(0, FREE_TEXT_CHAR_LIMIT).trim() || p.defaultPreviewText.slice(0, FREE_TEXT_CHAR_LIMIT),
           occasion: qvOccasion,
           qty: qvQty
         });
@@ -1059,7 +1059,6 @@
         subtotalAUD += unitAUD * item.qty;
         const finishLabel = item.finish === 'dark' ? 'Dark Deep-Burn (+$5)' : 'Natural Engraving';
         const sizeObj = item.size ? PORTRAIT_SIZES.find(s => s.id === item.size) : null;
-        const engravingText = String(item.engravingText || '').trim();
 
         return `
           <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white border border-oz-border">
@@ -1069,7 +1068,7 @@
             <div class="flex-1 min-w-0">
               <h4 class="font-serif text-base font-semibold text-oz-walnut truncate">${p.title}</h4>
               <p class="text-[11px] text-oz-muted">${finishLabel}${sizeObj ? ` · ${sizeObj.label}` : ''}</p>
-              ${engravingText ? `<p class="text-[11px] text-oz-copper font-medium truncate">Engraving: “${escapeHTML(engravingText)}”</p>` : ''}
+              <p class="text-[11px] text-oz-copper font-medium truncate">Engraving: “${escapeHTML(item.engravingText)}”</p>
               ${item.occasion ? `<p class="text-[10px] text-oz-olive font-semibold">Gift Card: ${item.occasion}</p>` : ''}
               <div class="mt-2 flex items-center justify-between">
                 <div class="inline-flex items-center border border-oz-border rounded-lg bg-oz-cream">
@@ -1160,19 +1159,9 @@
       ( !name ? document.getElementById('order-customer-name') : document.getElementById('order-customer-email') )?.focus();
       return;
     }
-    if (!phone) {
-      showToast('Please enter your phone number.');
-      document.getElementById('order-customer-phone')?.focus();
-      return;
-    }
     if (!fulfilment) {
-      showToast('Please choose a shipping method.');
+      showToast('Please choose pickup or standard shipping.');
       document.getElementById('fulfilment-method')?.focus();
-      return;
-    }
-    if (!paymentMethod) {
-      showToast('Please choose a payment method.');
-      document.getElementById('payment-method')?.focus();
       return;
     }
     if (fulfilment === 'shipping' && !address) {
@@ -1256,7 +1245,7 @@
           </div>
           <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-oz-walnut">Order request received</h2>
           <p class="text-sm sm:text-base text-oz-walnut">Your order has been received. Your reference is <strong class="block mt-2 text-oz-copper break-all">${escapeHTML(orderReference)}</strong></p>
-          <p class="text-xs leading-relaxed text-oz-muted">This is an acknowledgement of your request, not an order confirmation. Our team will contact you to confirm the order and next steps.</p>
+          <p class="text-xs leading-relaxed text-oz-muted">This is an acknowledgement of your request, not an order confirmation. We will contact you to confirm availability and next steps.</p>
           <div class="flex justify-center pt-2">
             <button type="button" id="order-success-ok" class="px-8 py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream text-sm font-semibold transition">OK</button>
           </div>
@@ -1347,7 +1336,7 @@
         <span class="text-xs font-semibold uppercase tracking-widest text-oz-copper">Customer Portal</span>
         <h3 class="font-serif text-3xl font-semibold text-oz-walnut">Sign in to OzKala Creations</h3>
         <p class="text-sm text-oz-muted">Customer accounts and order tracking are not connected on this static website yet. For order updates, email our studio and include your order details.</p>
-        <a href="mailto:hello@ozkalacreations.com.au?subject=Order%20status%20enquiry" class="block text-center w-full py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition">
+        <a href="mailto:ozkalacreations@gmail.com?subject=Order%20status%20enquiry" class="block text-center w-full py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition">
           Email the Studio
         </a>
       </div>
@@ -1483,31 +1472,74 @@
   document.getElementById('mobile-drawer-close')?.addEventListener('click', closeMobileDrawer);
   document.getElementById('mobile-drawer-backdrop')?.addEventListener('click', closeMobileDrawer);
 
-  document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
+  async function postWebsiteForm(payload) {
+    // text/plain avoids a CORS preflight. no-cors means the browser cannot read
+    // the Apps Script response; the acknowledgement email is the confirmation.
+    await fetch(ORDER_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+  }
+
+  document.getElementById('newsletter-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    if (!form.reportValidity()) return;
     const input = document.getElementById('newsletter-email');
-    const subject = encodeURIComponent('OzKala Creations newsletter subscription');
-    const body = encodeURIComponent(`Please add this email address to the OzKala Creations mailing list: ${input.value}`);
-    window.location.href = `mailto:hello@ozkalacreations.com.au?subject=${subject}&body=${body}`;
+    const consent = document.getElementById('newsletter-consent');
+    const button = form.querySelector('button[type="submit"]');
     const fb = document.getElementById('newsletter-feedback');
-    if (fb) {
-      fb.textContent = 'Your email app should open with a subscription request. Send the email to complete your request.';
+    const originalButtonText = button.textContent;
+    if (!consent?.checked) {
+      fb.textContent = 'Please tick the consent box to join the mailing list.';
       fb.classList.remove('hidden');
+      return;
+    }
+    button.disabled = true;
+    button.textContent = 'Submitting…';
+    fb.classList.add('hidden');
+    try {
+      await postWebsiteForm({ action: 'newsletter', email: input.value.trim(), consent: true, website: '' });
+      fb.textContent = 'Thanks for submitting your signup. Please check your inbox for an acknowledgement; that email confirms the subscription was recorded. If it does not arrive, contact ozkalacreations@gmail.com. To unsubscribe, email us with “UNSUBSCRIBE” in the subject line.';
+      fb.classList.remove('hidden');
+      form.reset();
+    } catch (error) {
+      fb.textContent = 'We could not send your signup just now. Please try again, or email ozkalacreations@gmail.com.';
+      fb.classList.remove('hidden');
+    } finally {
+      button.disabled = false;
+      button.textContent = originalButtonText;
     }
   });
 
-  document.getElementById('contact-page-form')?.addEventListener('submit', (e) => {
+  document.getElementById('contact-page-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
-    const fields = [...form.querySelectorAll('input, select, textarea')];
-    const [name, email, category, material, details] = fields.map((field) => field.value.trim());
-    const subject = encodeURIComponent(`Website enquiry — ${category || 'Custom engraving'}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nProject category: ${category}\nMaterial: ${material}\n\nProject details:\n${details}`);
-    window.location.href = `mailto:hello@ozkalacreations.com.au?subject=${subject}&body=${body}`;
+    if (!form.reportValidity()) return;
+    const values = Object.fromEntries(new FormData(form).entries());
+    const button = form.querySelector('button[type="submit"]');
     const success = document.getElementById('contact-form-success');
-    if (success) {
-      success.textContent = 'Your email app should open with your enquiry. Send the email to complete your request.';
+    const originalButtonText = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    success.classList.add('hidden');
+    try {
+      await postWebsiteForm({
+        action: 'contact', name: String(values.name || '').trim(),
+        email: String(values.email || '').trim(), category: String(values.category || '').trim(),
+        material: String(values.material || '').trim(), details: String(values.details || '').trim(), website: ''
+      });
+      success.textContent = 'Thank you. Your enquiry has been sent to OzKala Creations. Please check your inbox for an acknowledgement; if it does not arrive, email ozkalacreations@gmail.com.';
       success.classList.remove('hidden');
+      form.reset();
+    } catch (error) {
+      success.textContent = 'We could not send your enquiry just now. Please try again, or email ozkalacreations@gmail.com.';
+      success.classList.remove('hidden');
+    } finally {
+      button.disabled = false;
+      button.textContent = originalButtonText;
     }
   });
 
