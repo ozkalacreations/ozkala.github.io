@@ -796,8 +796,8 @@
   <!-- SHOPPING BAG DRAWER -->
   <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
     <div id="cart-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
-    <aside id="cart-panel" class="fixed right-0 top-0 w-full max-w-md h-full bg-oz-cream text-oz-walnut shadow-2xl flex flex-col translate-x-full transition-transform duration-300">
-      <div class="px-6 py-5 border-b border-oz-border space-y-2.5">
+    <aside id="cart-panel" class="fixed right-0 top-0 w-full max-w-md h-[100dvh] max-h-[100dvh] bg-oz-cream text-oz-walnut shadow-2xl flex flex-col overflow-hidden translate-x-full transition-transform duration-300">
+      <div class="shrink-0 px-4 sm:px-6 py-4 sm:py-5 border-b border-oz-border space-y-2.5">
         <div class="flex items-center justify-between">
           <h2 class="font-serif text-2xl font-semibold text-oz-walnut">Your bag</h2>
           <button type="button" id="cart-close-btn" aria-label="Close bag" class="p-2 rounded-xl hover:bg-oz-sand transition">
@@ -807,9 +807,9 @@
         <p id="cart-shipping-text" class="text-xs font-medium text-oz-copper">Choose free pickup or standard Australia-wide shipping at checkout.</p>
       </div>
 
-      <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+      <div id="cart-items-container" class="flex-1 min-h-0 overflow-y-auto px-4 sm:px-6 py-4 sm:py-5 space-y-4"></div>
 
-      <div id="cart-footer" class="border-t border-oz-border bg-oz-sand/75 px-6 py-5 space-y-4">
+      <div id="cart-footer" class="shrink-0 max-h-[68dvh] overflow-y-auto overscroll-contain border-t border-oz-border bg-oz-sand/75 px-4 sm:px-6 py-4 sm:py-5 space-y-3 sm:space-y-4">
         <div>
           <label for="order-note" class="block text-xs font-semibold text-oz-muted mb-1">Order special instructions</label>
           <textarea id="order-note" rows="2" placeholder="Gift note, font preference, or urgency date..." class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2 text-xs text-oz-walnut focus:outline-none focus:border-oz-copper"></textarea>
@@ -838,7 +838,7 @@
           <label for="fulfilment-method" class="block text-xs font-semibold text-oz-muted">Pickup or shipping</label>
           <select id="fulfilment-method" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
             <option value="">Select pickup or shipping</option>
-            <option value="pickup">Cash on Pickup — Free</option>
+            <option value="pickup">Pickup - FREE</option>
             <option value="shipping">Standard Shipping — $11.99 AUD</option>
           </select>
         </div>

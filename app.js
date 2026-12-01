@@ -1135,6 +1135,19 @@
     renderCart();
   });
 
+  function generateOrderReference() {
+    const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    let randomPart;
+    if (window.crypto && window.crypto.getRandomValues) {
+      const bytes = new Uint8Array(4);
+      window.crypto.getRandomValues(bytes);
+      randomPart = Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('').toUpperCase();
+    } else {
+      randomPart = Math.floor(Math.random() * 0x100000000).toString(16).padStart(8, '0').toUpperCase();
+    }
+    return `OZK-${datePart}-${randomPart}`;
+  }
+
   document.getElementById('checkout-btn')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
     if (!cart.length) {
@@ -1187,7 +1200,9 @@
       };
     });
 
+    const orderReference = generateOrderReference();
     const payload = {
+      orderReference,
       customer: { name, email, phone, address },
       items,
       fulfilment,
@@ -1212,8 +1227,37 @@
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
-      showToast('Submission sent. Please check your email for the acknowledgement.');
+
+      // Clear the bag and checkout fields after the request has been dispatched.
+      cart.length = 0;
+      ['order-note', 'order-customer-name', 'order-customer-email',
+       'order-customer-phone', 'order-customer-address'].forEach((id) => {
+        const field = document.getElementById(id);
+        if (field) field.value = '';
+      });
+      const fulfilmentSelect = document.getElementById('fulfilment-method');
+      if (fulfilmentSelect) fulfilmentSelect.value = '';
+      const paymentSelect = document.getElementById('payment-method');
+      if (paymentSelect) paymentSelect.value = 'Cash on Pickup';
+      const addressWrap = document.getElementById('order-address-wrap');
+      const addressInput = document.getElementById('order-customer-address');
+      if (addressWrap) addressWrap.classList.add('hidden');
+      if (addressInput) addressInput.required = false;
+      const cashOption = paymentSelect?.querySelector('option[value="Cash on Pickup"]');
+      if (cashOption) cashOption.disabled = false;
+      renderCart();
       closeCartDrawer();
+      openModal(`
+        <div class="text-center py-8 sm:py-12 space-y-5">
+          <div class="mx-auto w-14 h-14 rounded-full bg-oz-sand flex items-center justify-center text-oz-olive">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-oz-walnut">Thank you!</h2>
+          <p class="text-sm sm:text-base text-oz-walnut">Thank you for your order request. Your order reference is <strong class="block mt-2 text-oz-copper break-all">${escapeHTML(orderReference)}</strong></p>
+          <p class="text-xs leading-relaxed text-oz-muted">Your request has been submitted for review. We will contact you to confirm availability and the next steps.</p>
+          <button type="button" onclick="closeModal()" class="px-6 py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream text-sm font-semibold transition">Continue shopping</button>
+        </div>
+      `);
     } catch (error) {
       console.error('OzKala order submission failed:', error);
       showToast('We could not send your request. Please try again or email ozkalacreations@gmail.com.');
