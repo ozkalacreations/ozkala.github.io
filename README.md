@@ -93,3 +93,8 @@ Both collection cards and product detail pages support touch-swipe galleries. Th
 `gallery: ['images/key-hangers/product-front.jpg', 'images/key-hangers/product-lifestyle.jpg', 'images/key-hangers/product-detail.jpg', 'images/key-hangers/product-dark-finish.jpg', 'images/key-hangers/product-dimensions.jpg']`
 
 Place those actual product photographs at the matching paths inside the `images/` folder. Do not use reference-store screenshots as product photos.
+
+
+## Google Apps Script deployment
+
+The storefront order endpoint is configured to use the latest deployment URL supplied by OzKala. If a new Apps Script deployment is created later, update `ORDER_ENDPOINT` near the top of `app.js` to the new `/exec` URL.
