@@ -382,3 +382,33 @@ body.filters-open { overflow: hidden !important; touch-action: none; }
   .collection-filter-header { padding-top: max(18px, env(safe-area-inset-top)); }
   .collection-filter-footer { padding-bottom: max(18px, env(safe-area-inset-bottom)); }
 }
+
+
+/* Responsive collection toolbar: desktop inline controls, mobile/tablet slide-in drawer */
+.collection-desktop-filterbar,.collection-desktop-sort{display:none}
+.collection-mobile-filter-trigger{display:inline-flex}
+.collection-desktop-filterbar{align-items:center;gap:24px;color:#6B5138;font-family:Georgia,'Times New Roman',serif;font-size:clamp(14px,1.25vw,18px)}
+.collection-desktop-filter-prefix{white-space:nowrap}
+.collection-desktop-filter-wrap{position:relative}
+.collection-desktop-filter-trigger{display:inline-flex;align-items:center;gap:8px;padding:9px 2px;color:#6B5138;font:inherit;white-space:nowrap}
+.collection-desktop-filter-trigger span{font-family:Arial,sans-serif;font-size:17px}
+.collection-desktop-popover{position:absolute;top:calc(100% + 12px);left:0;z-index:40;min-width:210px;padding:16px 18px;border:1px solid #E5DCCE;border-radius:3px;background:#FAF6F0;box-shadow:0 12px 30px rgba(35,27,20,.14);color:#5A3A1B;font-family:Georgia,'Times New Roman',serif;font-size:15px}
+.collection-desktop-popover label{display:flex;align-items:center;gap:10px;padding:8px 0;white-space:nowrap}
+.collection-desktop-popover input[type=checkbox]{accent-color:#603A18}
+.collection-desktop-price-popover{min-width:230px}
+.collection-desktop-price-popover label{display:block;font-size:12px;color:#806C58}
+.collection-desktop-price-popover input{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid #DCCFBE;border-radius:4px;background:#FFFCF7;color:#4A321C;font-family:inherit;font-size:14px}
+.collection-desktop-reset{margin-top:10px;text-decoration:underline;font-size:13px}
+.collection-desktop-sort{align-items:center;gap:12px;margin-left:auto;color:#6B5138;font-family:Georgia,'Times New Roman',serif;font-size:clamp(14px,1.2vw,18px);white-space:nowrap}
+.collection-desktop-sort select{max-width:190px;padding:8px 20px 8px 2px;appearance:none;background:transparent;color:#6B5138;font:inherit;cursor:pointer}
+@media (min-width: 1025px){
+  .collection-desktop-filterbar,.collection-desktop-sort{display:flex}
+  .collection-mobile-filter-trigger{display:none}
+  .collection-toolbar{justify-content:space-between;gap:22px}
+  .collection-filter-backdrop,.collection-filter-drawer{display:none!important}
+}
+@media (max-width: 1024px){
+  .collection-desktop-filterbar,.collection-desktop-sort{display:none}
+  .collection-mobile-filter-trigger{display:inline-flex}
+  .collection-toolbar{justify-content:space-between;gap:12px}
+}

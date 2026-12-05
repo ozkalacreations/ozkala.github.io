@@ -724,9 +724,8 @@
             </div>
             ${p.hasSizes?`<div class="product-option-group"><label class="product-option-label" for="detail-size">Portrait size</label><select id="detail-size" class="product-detail-select">${PORTRAIT_SIZES.map(s=>`<option value="${s.id}" ${size===s.id?'selected':''}>${s.label}${s.deltaAUD?` (+${formatPrice(s.deltaAUD)})`:''}</option>`).join('')}</select></div>`:''}
             ${p.materials.length>1?`<div class="product-option-group"><span class="product-option-label">Material: ${material().name}</span><div class="product-option-buttons">${p.materials.map((m,i)=>`<button type="button" data-detail-material="${i}" class="${i===materialIndex?'is-selected':''}"><i style="background:${m.hex}"></i>${m.name}</button>`).join('')}</div></div>`:`<p class="product-detail-material">Material: ${material().name}</p>`}
-            <div class="product-option-group"><label class="product-option-label" for="detail-engraving">Engraving text <span class="product-option-note">(optional · max ${FREE_TEXT_CHAR_LIMIT} characters)</span></label><input id="detail-engraving" class="product-detail-input" maxlength="${FREE_TEXT_CHAR_LIMIT}" value="${escapeHTML(engraving)}" placeholder="Add a name, date or short message" /></div>
+            ${p.artType !== 'portrait' ? `<div class="product-option-group"><label class="product-option-label" for="detail-engraving">Engraving text <span class="product-option-note">(optional · max ${FREE_TEXT_CHAR_LIMIT} characters)</span></label><input id="detail-engraving" class="product-detail-input" maxlength="${FREE_TEXT_CHAR_LIMIT}" value="${escapeHTML(engraving)}" placeholder="Add a name, date or short message" /></div>` : ''}
             ${p.artType === 'portrait' ? `<div class="product-option-group portrait-upload-detail"><label class="product-option-label" for="detail-portrait-photo">Upload portrait photograph <span class="product-option-note">(required · JPG, PNG or WebP · up to 8 MB)</span></label><input id="detail-portrait-photo" type="file" accept="image/jpeg,image/png,image/webp" class="product-detail-input" /><p id="detail-portrait-photo-status" class="product-option-note" aria-live="polite">${selectedPortraitPhoto ? `Selected: ${escapeHTML(selectedPortraitPhoto.name)}` : 'Choose the photo you would like OzKala to engrave. It will be uploaded to OzKala’s private Google Drive when you submit your order.'}</p></div>` : ''}
-            <div class="product-option-group"><label class="product-option-label" for="detail-occasion">Gift occasion <span class="product-option-note">(optional)</span></label><select id="detail-occasion" class="product-detail-select"><option value="">No occasion card</option>${OCCASIONS.filter(Boolean).map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div>
             <div class="product-purchase-row">
               <div class="product-quantity-control"><button type="button" id="detail-qty-minus" aria-label="Decrease quantity">−</button><span id="detail-qty">${quantity}</span><button type="button" id="detail-qty-plus" aria-label="Increase quantity">+</button></div>
               <button type="button" id="detail-add" class="product-add-button" ${p.inStock?'':'disabled'}>Add to bag · ${formatPrice(price()*quantity)}</button>
@@ -761,13 +760,12 @@
         selectedPortraitPhoto=file;
         if(status) status.textContent=`Selected: ${file.name} (${(file.size/1024/1024).toFixed(1)} MB)`;
       });
-      host.querySelector('#detail-occasion')?.addEventListener('change',e=>{occasion=e.target.value;});
       host.querySelector('#detail-qty-minus')?.addEventListener('click',()=>{quantity=Math.max(1,quantity-1);updatePrice();});
       host.querySelector('#detail-qty-plus')?.addEventListener('click',()=>{quantity=Math.min(20,quantity+1);updatePrice();});
       host.querySelector('#detail-add')?.addEventListener('click',async()=>{
         if(p.artType==='portrait'){
           if(!selectedPortraitPhoto){showToast('Please upload the portrait photograph before adding this item to your bag.');host.querySelector('#detail-portrait-photo')?.focus();return;}
-          await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:engraving.trim(),occasion,qty:quantity,portraitPhoto:selectedPortraitPhoto});
+          await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:'',occasion:'',qty:quantity,portraitPhoto:selectedPortraitPhoto});
           return;
         }
         await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:engraving.trim(),occasion,qty:quantity});
@@ -929,6 +927,63 @@
     closeCollectionFilters();
   }
 
+  function toggleDesktopCollectionPopover(name) {
+    const target = document.getElementById(`desktop-${name}-popover`);
+    const wasOpen = target && !target.classList.contains('hidden');
+    document.querySelectorAll('.collection-desktop-popover').forEach(el => el.classList.add('hidden'));
+    document.querySelectorAll('.collection-desktop-filter-trigger').forEach(el => el.setAttribute('aria-expanded', 'false'));
+    if (target && !wasOpen) {
+      target.classList.remove('hidden');
+      const trigger = target.parentElement?.querySelector('.collection-desktop-filter-trigger');
+      trigger?.setAttribute('aria-expanded', 'true');
+    }
+  }
+
+  function syncDesktopCollectionFilters() {
+    const pairs = [
+      ['desktop-chk-in-stock', 'chk-in-stock'],
+      ['desktop-chk-out-stock', 'chk-out-stock'],
+      ['desktop-price-min', 'price-min-input'],
+      ['desktop-price-max', 'price-max-input'],
+      ['desktop-collection-sort', 'collection-sort']
+    ];
+    pairs.forEach(([sourceId, targetId]) => {
+      const source = document.getElementById(sourceId);
+      const target = document.getElementById(targetId);
+      if (source && target) target.value = source.value;
+      if (source && target && source.type === 'checkbox') target.checked = source.checked;
+    });
+    updateAvailabilitySelection();
+    updatePriceSelection();
+    applyCollectionFilters();
+  }
+
+  function resetDesktopCollectionPrice() {
+    const min = document.getElementById('desktop-price-min');
+    const max = document.getElementById('desktop-price-max');
+    if (min) min.value = '';
+    if (max) max.value = '';
+    syncDesktopCollectionFilters();
+  }
+
+  function syncDesktopControlsFromDrawer() {
+    const pairs = [
+      ['chk-in-stock', 'desktop-chk-in-stock'],
+      ['chk-out-stock', 'desktop-chk-out-stock'],
+      ['price-min-input', 'desktop-price-min'],
+      ['price-max-input', 'desktop-price-max'],
+      ['collection-sort', 'desktop-collection-sort']
+    ];
+    pairs.forEach(([sourceId, targetId]) => {
+      const source = document.getElementById(sourceId);
+      const target = document.getElementById(targetId);
+      if (source && target) {
+        if (source.type === 'checkbox') target.checked = source.checked;
+        else target.value = source.value;
+      }
+    });
+  }
+
   function toggleDrawerFilterSection(name) {
     const content = document.getElementById(`drawer-${name}-content`);
     const button = content?.previousElementSibling;
@@ -970,9 +1025,17 @@
     if (min) min.value = '';
     if (max) max.value = '';
     if (sort) sort.value = 'featured';
+    ['desktop-chk-in-stock','desktop-chk-out-stock'].forEach(id => { const el=document.getElementById(id); if(el) el.checked=false; });
+    ['desktop-price-min','desktop-price-max'].forEach(id => { const el=document.getElementById(id); if(el) el.value=''; });
+    const desktopSort = document.getElementById('desktop-collection-sort'); if (desktopSort) desktopSort.value='featured';
+
     setupCollectionView(currentRoute);
     updateAvailabilitySelection();
     updatePriceSelection();
+    const occasionLabel = document.getElementById('occasion-selected-label');
+    if (occasionLabel) occasionLabel.textContent = 'None selected';
+    const chips = document.getElementById('active-filter-chips');
+    if (chips) { chips.innerHTML = ''; chips.classList.add('hidden'); chips.classList.remove('flex'); }
   }
 
   document.addEventListener('keydown', (event) => {
@@ -1023,6 +1086,7 @@
   }
 
   function applyCollectionFilters() {
+    syncDesktopControlsFromDrawer();
     const baseList = currentRoute === 'catalog'
       ? PRODUCTS
       : PRODUCTS.filter(p => p.category === currentRoute);
@@ -1038,7 +1102,7 @@
     const sortBy = document.getElementById('collection-sort')?.value || 'featured';
 
     let filtered = baseList.filter(p => {
-      if (filterState.occasions.size > 0 && Array.isArray(p.occasions) && !p.occasions.some(o => filterState.occasions.has(o))) return false;
+      if (filterState.occasions.size > 0 && (!Array.isArray(p.occasions) || !p.occasions.some(o => filterState.occasions.has(o)))) return false;
       if (filterState.types.size > 0 && !filterState.types.has(p.productType)) return false;
       if (inStockOnly && !outStockOnly && !p.inStock) return false;
       if (outStockOnly && !inStockOnly && p.inStock) return false;
@@ -1703,7 +1767,7 @@
     },
     {
       q: 'Do you offer Dashain, Bhaitika, Tihar, and Rakshya Bandhan gift cards?',
-      a: 'Yes—select your festival or milestone occasion from the Gift Occasion Card dropdown in Quick View and we will include a themed keepsake gift card at no extra cost.'
+      a: 'We can discuss suitable festival or milestone presentation options when you place your order.'
     }
   ];
 
@@ -1816,6 +1880,12 @@
   window.openQuickViewModal = openQuickViewModal;
   window.openProductPage = openProductPage;
   window.openCollectionFilters = openCollectionFilters;
+  window.toggleDrawerFilterSection = toggleDrawerFilterSection;
+  window.updateAvailabilitySelection = updateAvailabilitySelection;
+  window.updatePriceSelection = updatePriceSelection;
+  window.updateSortSelection = updateSortSelection;
+  window.removeAllCollectionFilters = removeAllCollectionFilters;
+  window.applyAndCloseCollectionFilters = applyAndCloseCollectionFilters;
   window.closeCollectionFilters = closeCollectionFilters;
   window.toggleFilterDropdown = toggleFilterDropdown;
   window.toggleOccasionCheck = toggleOccasionCheck;

@@ -472,10 +472,38 @@
         </div>
 
         <div class="collection-toolbar flex items-center justify-between gap-4 pb-5 mb-7 border-b border-oz-border text-sm text-oz-muted">
-          <button type="button" onclick="openCollectionFilters()" aria-haspopup="dialog" aria-controls="collection-filter-drawer" class="inline-flex items-center gap-3 py-2 text-oz-walnut hover:text-oz-copper font-medium transition">
+          <div class="collection-desktop-filterbar" aria-label="Product filters">
+            <span class="collection-desktop-filter-prefix">Filter:</span>
+            <div class="collection-desktop-filter-wrap">
+              <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-availability-popover" onclick="toggleDesktopCollectionPopover('availability')">Availability <span aria-hidden="true">⌄</span></button>
+              <div id="desktop-availability-popover" class="collection-desktop-popover hidden">
+                <label><input type="checkbox" id="desktop-chk-in-stock" onchange="syncDesktopCollectionFilters()" /> In stock</label>
+                <label><input type="checkbox" id="desktop-chk-out-stock" onchange="syncDesktopCollectionFilters()" /> Out of stock</label>
+              </div>
+            </div>
+            <div class="collection-desktop-filter-wrap">
+              <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-price-popover" onclick="toggleDesktopCollectionPopover('price')">Price <span aria-hidden="true">⌄</span></button>
+              <div id="desktop-price-popover" class="collection-desktop-popover collection-desktop-price-popover hidden">
+                <label>From ($ AUD)<input id="desktop-price-min" type="number" min="0" placeholder="0" oninput="syncDesktopCollectionFilters()" /></label>
+                <label>To ($ AUD)<input id="desktop-price-max" type="number" min="0" placeholder="Any" oninput="syncDesktopCollectionFilters()" /></label>
+                <button type="button" class="collection-desktop-reset" onclick="resetDesktopCollectionPrice()">Reset price</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="openCollectionFilters()" aria-haspopup="dialog" aria-controls="collection-filter-drawer" class="collection-mobile-filter-trigger inline-flex items-center gap-3 py-2 text-oz-walnut hover:text-oz-copper font-medium transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="#FAF6F0"/><circle cx="16" cy="12" r="2" fill="#FAF6F0"/><circle cx="10" cy="18" r="2" fill="#FAF6F0"/></svg>
             <span>Filter and sort</span>
           </button>
+          <div class="collection-desktop-sort">
+            <label for="desktop-collection-sort">Sort by:</label>
+            <select id="desktop-collection-sort" onchange="syncDesktopCollectionFilters()">
+              <option value="featured">Most relevant</option>
+              <option value="best-selling">Best selling</option>
+              <option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option>
+              <option value="alpha-asc">Alphabetically, A-Z</option>
+            </select><span aria-hidden="true">⌄</span>
+          </div>
           <span id="collection-product-count" class="text-sm text-oz-muted font-medium">8 products</span>
         </div>
 
