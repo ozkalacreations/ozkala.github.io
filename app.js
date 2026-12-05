@@ -8,7 +8,7 @@
   'use strict';
 
   // Google Apps Script web app endpoint for order submissions.
-  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwxq2nGQcw3Gl0JtezDYukun-kf2a_MC_H2h2ihft8THOGXWYEnVA1_-r54hvyaDGsl/exec';
+  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz_F3d-NR7Fy87IPp-HEzNqaZEX2ptohvTgIgX_4cnkc8ipnnbyli-thF0RcGfpZQ9B/exec';
   const PRODUCT_CODES = {
     'ankhi-jhyal-key-hanger': 'OZ-WD-001',
     'pagoda-desk-figurine': 'OZ-WD-002',
@@ -26,36 +26,8 @@
    * @returns {string}
    */
   function getOzKalaLogoSVG(theme = 'dark') {
-    const strokeColor = theme === 'light' ? '#FAF6F0' : '#1F1914';
-    const accentColor = theme === 'light' ? '#F7C873' : '#1F1914';
-    return `
-      <svg viewBox="0 0 280 280" class="w-full h-full" fill="none" role="img" aria-label="OzKala Creations Logo">
-        <path d="M 228 72 A 104 104 0 1 0 238 178" stroke="${strokeColor}" stroke-width="6.5" stroke-linecap="round"/>
-        <path d="M 224 65 A 104 104 0 0 0 176 38" stroke="${strokeColor}" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
-        <path d="M 241 168 A 104 104 0 0 1 215 214" stroke="${strokeColor}" stroke-width="3.5" stroke-linecap="round" opacity="0.7"/>
-
-        <g class="laser-spark">
-          <rect x="206" y="42" width="32" height="14" rx="3" fill="${strokeColor}"/>
-          <path d="M 212 56 L 232 56 L 226 76 L 218 76 Z" fill="${strokeColor}"/>
-          <line x1="222" y1="76" x2="222" y2="96" stroke="${accentColor}" stroke-width="2.5"/>
-          <line x1="222" y1="96" x2="206" y2="85" stroke="${accentColor}" stroke-width="2" stroke-linecap="round"/>
-          <line x1="222" y1="96" x2="238" y2="85" stroke="${accentColor}" stroke-width="2" stroke-linecap="round"/>
-          <line x1="222" y1="96" x2="210" y2="94" stroke="${accentColor}" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="222" y1="96" x2="234" y2="94" stroke="${accentColor}" stroke-width="1.8" stroke-linecap="round"/>
-        </g>
-
-        <text x="105" y="154" text-anchor="end" fill="${strokeColor}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="56" letter-spacing="-1.5">Oz</text>
-        <text x="112" y="155" text-anchor="start" fill="${strokeColor}" font-family="'Noto Sans Devanagari', sans-serif" font-weight="800" font-size="54">कला</text>
-        <line x1="86" y1="102" x2="246" y2="102" stroke="${strokeColor}" stroke-width="5" stroke-linecap="round"/>
-
-        <defs>
-          <path id="ozkala-bottom-arc" d="M 62 195 A 102 102 0 0 0 218 195"/>
-        </defs>
-        <text fill="${strokeColor}" font-family="'Plus Jakarta Sans', sans-serif" font-weight="600" font-size="25" letter-spacing="2">
-          <textPath href="#ozkala-bottom-arc" startOffset="50%" text-anchor="middle">Creations</textPath>
-        </text>
-      </svg>
-    `;
+    const lightLogo = theme === 'light' ? ' ozkala-logo-light' : '';
+    return `<img src="images/ozkala-creations-logo.png" alt="OzKala Creations" class="ozkala-brand-logo${lightLogo}" />`;
   }
 
   /* ------------------------------------------------------------------------
@@ -491,9 +463,8 @@
   function addCardToCart(productId) {
     const p = PRODUCTS.find(x => x.id === productId);
     if (!p) return;
-    // Portrait products must pass through their detail view so a photo is attached.
-    if (p.hasSizes) {
-      openQuickViewModal(productId);
+    if (p.artType === 'portrait') {
+      openProductPage(productId);
       return;
     }
     const st = getCardState(productId);
@@ -545,6 +516,8 @@
           <input id="order-engraving-input" type="text" maxlength="${FREE_TEXT_CHAR_LIMIT}" value="${escapeHTML(noteText)}" placeholder="e.g. शुभ दशैं · Name" class="w-full px-4 py-3 rounded-xl bg-white border border-oz-border text-sm text-oz-walnut focus:outline-none focus:border-oz-copper" />
         </div>
 
+
+
         <div class="flex items-center justify-end gap-2.5 pt-2">
           <button type="button" onclick="closeModal()" class="px-4 py-2.5 rounded-xl border border-oz-border bg-white text-xs font-semibold text-oz-walnut">Cancel</button>
           <button type="button" id="confirm-order-text-btn" class="px-6 py-2.5 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream text-xs sm:text-sm font-semibold transition">
@@ -558,7 +531,7 @@
     const counterEl = document.getElementById('order-char-counter');
     const confirmBtn = document.getElementById('confirm-order-text-btn');
     const sizeEl = document.getElementById('modal-portrait-size');
-
+    
     function syncModalSummary() {
       if (inputEl && inputEl.value.length > FREE_TEXT_CHAR_LIMIT) {
         inputEl.value = inputEl.value.slice(0, FREE_TEXT_CHAR_LIMIT);
@@ -593,295 +566,226 @@
 
     inputEl?.addEventListener('input', syncModalSummary);
 
-    confirmBtn?.addEventListener('click', () => {
+    confirmBtn?.addEventListener('click', async () => {
       const val = (inputEl?.value || '').slice(0, FREE_TEXT_CHAR_LIMIT).trim();
+      if (p.artType === 'portrait' && !selectedPortraitPhoto) {
+        showToast('Please upload the portrait photograph before adding this item.');
+        photoInput?.focus();
+        return;
+      }
       st.finish = modalFinish;
       if (p.hasSizes) st.size = modalSize;
       st.text = val;
       refreshSingleCard(p.id);
       closeModal();
-      addToCart({
+      await addToCart({
         productId: p.id,
         finish: modalFinish,
         size: p.hasSizes ? modalSize : null,
         material: p.materials[0].name,
         engravingText: val,
         occasion: '',
-        qty: 1
+        qty: Number(st.qty) || 1,
       });
     });
   }
 
-  function renderProductCardHTML(p, options = {}) {
-    const showSizeOnCard = Boolean(p.hasSizes && options.showPortraitSize);
-    const st = getCardState(p.id);
-    const unitPrice = getUnitPriceAUD(p, st.finish, showSizeOnCard ? st.size : 'small');
+  function getProductGallery(product, finish = 'natural') {
+    const photos = Array.isArray(product.gallery) && product.gallery.length ? product.gallery.filter(Boolean) : [product.image].filter(Boolean);
+    if (finish === 'dark' && product.darkImage) photos[0] = product.darkImage;
+    return [...new Set(photos)];
+  }
+
+  function renderProductCardHTML(p) {
+    const photos = getProductGallery(p);
+    const code = PRODUCT_CODES[p.id] || p.id;
     return `
-      <article class="group bg-white border border-oz-border rounded-2xl overflow-hidden shadow-2xs hover:shadow-warm transition-all flex flex-col justify-between">
-        <div>
-          <div onclick="openQuickViewModal('${p.id}')" class="relative aspect-[4/3] bg-gradient-to-br from-[#EFE6DA] to-[#E4D7C6] p-4 flex items-center justify-center cursor-pointer overflow-hidden">
-            <div data-card-art="${p.id}" class="w-full h-full flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              ${renderProductVisual(p, st.finish, '')}
-            </div>
-            ${p.sale ? `<span class="absolute bottom-3 left-3 px-3 py-0.5 rounded-full bg-oz-olive text-white text-xs font-semibold">Sale</span>` : ''}
-            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-white/85 text-oz-walnut text-[10px] font-semibold border border-oz-border">
-              ${p.productType}
-            </span>
-          </div>
-
-          <div class="p-4 space-y-2.5">
-            <div>
-              <h3 onclick="openQuickViewModal('${p.id}')" class="font-serif text-xl font-semibold text-oz-walnut leading-snug hover:text-oz-copper cursor-pointer transition">
-                ${p.title}
-              </h3>
-              <div class="mt-1 flex items-center gap-2">
-                ${p.compareAtAUD ? `<span class="text-xs text-oz-muted line-through">${formatPrice(p.compareAtAUD)}</span>` : ''}
-                <span data-card-price="${p.id}" class="text-sm font-bold text-oz-walnut">${formatPrice(unitPrice)}</span>
-              </div>
-            </div>
-
-            ${showSizeOnCard ? `
-              <div>
-                <label class="sr-only">Portrait Size</label>
-                <select onchange="updateCardSize('${p.id}', this.value)" class="w-full px-2.5 py-1.5 rounded-lg bg-oz-cream border border-oz-border text-xs font-medium text-oz-walnut">
-                  ${PORTRAIT_SIZES.map(sz => `<option value="${sz.id}" ${st.size === sz.id ? 'selected' : ''}>${sz.label}${sz.deltaAUD ? ' (+$' + sz.deltaAUD + ')' : ''}</option>`).join('')}
-                </select>
-              </div>
-            ` : ''}
+      <article class="product-discovery-card group">
+        <div class="product-card-image-wrap" data-open-product="${p.id}" role="link" tabindex="0" aria-label="View ${escapeHTML(p.title)}">
+          <div class="product-card-gallery" data-product-gallery="${p.id}" data-gallery-index="0">
+            <img class="product-card-image" src="${escapeHTML(photos[0] || '')}" alt="${escapeHTML(p.title)}" loading="lazy" />
+            ${photos.length > 1 ? `<span class="product-card-dots">${photos.map((_,i)=>`<i class="${i===0?'is-active':''}"></i>`).join('')}</span><button type="button" data-gallery-prev class="product-gallery-arrow product-gallery-prev" aria-label="Previous photo">‹</button><button type="button" data-gallery-next class="product-gallery-arrow product-gallery-next" aria-label="Next photo">›</button>` : ''}
           </div>
         </div>
-
-        <div class="px-4 pb-4 pt-1 flex items-center gap-2">
-          <button type="button" onclick="addCardToCart('${p.id}')" class="w-full py-2.5 px-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream text-xs font-semibold transition">
-            Add to bag
-          </button>
+        <div class="product-card-copy">
+          <button type="button" class="product-card-title" data-open-product="${p.id}">${p.title}</button>
+          <p class="product-card-code">Product code: ${code}</p>
+          <p class="product-card-price">${formatPrice(p.priceAUD)}</p>
         </div>
-      </article>
-    `;
+      </article>`;
   }
 
-  // Compress customer portrait uploads before keeping them in this browser.
-  // This avoids localStorage quota failures while retaining enough detail for engraving.
-  function optimisePortraitPhoto(file) {
-    return new Promise((resolve, reject) => {
-      if (!file || !/^image\/(jpeg|png|webp)$/i.test(file.type)) {
-        reject(new Error('Please choose a JPG, PNG or WebP image.'));
-        return;
-      }
-      const reader = new FileReader();
-      reader.onerror = () => reject(new Error('The selected photo could not be read.'));
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error('The selected photo could not be opened.'));
-        img.onload = () => {
-          const maxSide = 1400;
-          const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
-          const canvas = document.createElement('canvas');
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          const ctx = canvas.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          let dataUrl = canvas.toDataURL('image/jpeg', 0.68);
-          const base64 = dataUrl.split(',')[1] || '';
-          const bytes = Math.floor(base64.length * 3 / 4);
-          if (bytes > 900 * 1024) {
-            dataUrl = canvas.toDataURL('image/jpeg', 0.52);
-            const compactBase64 = dataUrl.split(',')[1] || '';
-            const compactBytes = Math.floor(compactBase64.length * 3 / 4);
-            if (compactBytes <= 900 * 1024) {
-              resolve({ name: (file.name || 'portrait-photo').replace(/[^\w.-]/g, '_').slice(0, 120),
-                mimeType: 'image/jpeg', data: compactBase64, preview: dataUrl });
-              return;
-            }
-            reject(new Error('This photo is too large to save on this device. Please choose a smaller image.'));
-            return;
-          }
-          if (!base64) {
-            reject(new Error('The selected photo could not be compressed.'));
-            return;
-          }
-          resolve({ name: (file.name || 'portrait-photo').replace(/[^\w.-]/g, '_').slice(0, 120),
-            mimeType: 'image/jpeg', data: base64, preview: dataUrl });
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
-  }
-
-  function openQuickViewModal(productId) {
+  function changeProductCardImage(productId, nextIndex) {
     const p = PRODUCTS.find(x => x.id === productId);
     if (!p) return;
-    const st = getCardState(p.id);
-    let qvFinish = st.finish;
-    let qvSize = st.size;
-    let qvMatIdx = 0;
-    let qvText = (st.text || p.defaultPreviewText || '').slice(0, FREE_TEXT_CHAR_LIMIT);
-    let qvOccasion = '';
-    let qvQty = 1;
-    let qvPhoto = null;
+    const photos = getProductGallery(p);
+    if (photos.length < 2) return;
+    const index = (nextIndex + photos.length) % photos.length;
+    document.querySelectorAll(`[data-product-gallery="${productId}"]`).forEach(el => {
+      el.dataset.galleryIndex = index;
+      const img = el.querySelector('img');
+      if (img) img.src = photos[index];
+      el.querySelectorAll('.product-card-dots i').forEach((dot,i)=>dot.classList.toggle('is-active',i===index));
+    });
+  }
 
-    function renderQV() {
-      const mat = p.materials[qvMatIdx] || p.materials[0];
-      const unitPrice = getUnitPriceAUD(p, qvFinish, qvSize);
-
-      openModal(`
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
-          <div class="md:col-span-5">
-            <div class="aspect-square rounded-2xl bg-[#261D16] p-5 flex items-center justify-center border border-oz-border">
-              ${renderProductVisual(p, qvFinish, qvText)}
-            </div>
-            <div class="mt-3 flex flex-wrap gap-1.5">
-              ${p.occasions.map(o => `<span class="px-2.5 py-0.5 rounded-full bg-oz-sand text-[11px] font-medium text-oz-muted">${o}</span>`).join('')}
-            </div>
-          </div>
-
-          <div class="md:col-span-7 space-y-3.5">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-wider text-oz-copper">${p.productType}</span>
-              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-oz-walnut mt-0.5">${p.title}</h3>
-              <p class="text-lg font-bold text-oz-walnut mt-1">${formatPrice(unitPrice)}</p>
-              <p class="text-xs sm:text-sm text-oz-muted mt-1.5 leading-relaxed">${p.description}</p>
-            </div>
-
-            <div>
-              <span class="block text-xs font-semibold uppercase tracking-wider text-oz-muted mb-1.5">Engraving Finish</span>
-              <div class="grid grid-cols-2 gap-2">
-                ${ENGRAVING_FINISHES.map(f => `
-                  <button type="button" data-qv-finish="${f.id}" class="py-2 px-3 rounded-xl border text-xs font-semibold transition ${qvFinish === f.id ? 'bg-oz-walnut text-oz-cream border-oz-walnut' : 'bg-white text-oz-walnut border-oz-border'}">
-                    ${f.label} (${f.badge})
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            ${p.hasSizes ? `
-              <div>
-                <span class="block text-xs font-semibold uppercase tracking-wider text-oz-muted mb-1.5">Portrait Size</span>
-                <div class="grid grid-cols-3 gap-2">
-                  ${PORTRAIT_SIZES.map(sz => `
-                    <button type="button" data-qv-size="${sz.id}" class="py-2 px-2 rounded-xl border text-xs font-semibold transition ${qvSize === sz.id ? 'bg-oz-sand border-oz-copper text-oz-walnut' : 'bg-white border-oz-border text-oz-muted'}">
-                      ${sz.label}
-                    </button>
-                  `).join('')}
-                </div>
-              </div>
-            ` : ''}
-
-            ${p.hasSizes ? `
-              <div class="rounded-xl border border-oz-border bg-oz-cream p-3">
-                <label for="qv-portrait-photo" class="block text-xs font-semibold uppercase tracking-wider text-oz-walnut mb-2">Upload your portrait photo <span class="text-oz-copper">*</span></label>
-                <input id="qv-portrait-photo" type="file" accept="image/jpeg,image/png,image/webp" class="block w-full text-xs text-oz-muted file:mr-3 file:rounded-lg file:border-0 file:bg-oz-walnut file:px-3 file:py-2 file:text-white" />
-                <p class="mt-1.5 text-[11px] text-oz-muted">JPG, PNG or WebP. Your photo is attached to this product and saved with your order.</p>
-                <div id="qv-photo-status" class="mt-2 text-xs text-oz-olive">${qvPhoto ? 'Photo ready: ' + escapeHTML(qvPhoto.name) : 'No photo selected yet.'}</div>
-                ${qvPhoto ? `<img src="${qvPhoto.preview}" alt="Selected portrait preview" class="mt-2 max-h-28 rounded-lg object-contain" />` : ''}
-              </div>
-            ` : ''}
-
-            <div>
-              <span class="block text-xs font-semibold uppercase tracking-wider text-oz-muted mb-1.5">Material: <strong>${mat.name}</strong></span>
-              <div class="flex flex-wrap gap-2">
-                ${p.materials.map((m, idx) => `
-                  <button type="button" data-qv-mat="${idx}" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs ${qvMatIdx === idx ? 'border-oz-walnut bg-oz-sand font-semibold' : 'border-oz-border bg-white'}">
-                    <span class="w-3 h-3 rounded-full" style="background:${m.hex}"></span>
-                    <span>${m.name}</span>
-                  </button>
-                `).join('')}
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-oz-copper mb-1">Engraving Text (Max ${FREE_TEXT_CHAR_LIMIT} chars)</label>
-                <input id="qv-text-input" type="text" maxlength="${FREE_TEXT_CHAR_LIMIT}" value="${escapeHTML(qvText)}" class="w-full px-3 py-2 rounded-xl bg-white border border-oz-border text-xs text-oz-walnut" />
-              </div>
-              <div>
-                <label class="block text-[11px] font-semibold uppercase tracking-wider text-oz-muted mb-1">Gift Occasion Card</label>
-                <select id="qv-occ-select" class="w-full px-3 py-2 rounded-xl bg-white border border-oz-border text-xs text-oz-walnut">
-                  <option value="">None</option>
-                  ${OCCASIONS.map(o => `<option value="${o}" ${qvOccasion === o ? 'selected' : ''}>${o}</option>`).join('')}
-                </select>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 pt-1">
-              <div class="inline-flex items-center border border-oz-border rounded-xl bg-white px-2 py-1">
-                <button type="button" id="qv-minus" class="w-8 h-8 font-bold">−</button>
-                <span class="w-8 text-center text-sm font-semibold">${qvQty}</span>
-                <button type="button" id="qv-plus" class="w-8 h-8 font-bold">+</button>
-              </div>
-              <button type="button" id="qv-add-btn" class="flex-1 py-3 px-5 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition">
-                Add to bag · ${formatPrice(unitPrice * qvQty)}
-              </button>
-            </div>
-          </div>
-        </div>
-      `);
-
-      document.querySelectorAll('[data-qv-finish]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          qvFinish = btn.dataset.qvFinish;
-          renderQV();
-        });
-      });
-      document.querySelectorAll('[data-qv-size]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          qvSize = btn.dataset.qvSize;
-          renderQV();
-        });
-      });
-      document.querySelectorAll('[data-qv-mat]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          qvMatIdx = Number(btn.dataset.qvMat) || 0;
-          renderQV();
-        });
-      });
-      document.getElementById('qv-text-input')?.addEventListener('input', (e) => {
-        if (e.target.value.length > FREE_TEXT_CHAR_LIMIT) {
-          e.target.value = e.target.value.slice(0, FREE_TEXT_CHAR_LIMIT);
+  function wireProductCardGalleries(container) {
+    if (!container) return;
+    container.querySelectorAll('[data-product-gallery]').forEach(el => {
+      if (el.dataset.wired) return;
+      el.dataset.wired = '1';
+      let x = 0;
+      el.addEventListener('touchstart', e => { x = e.changedTouches[0].clientX; }, {passive:true});
+      el.addEventListener('touchend', e => {
+        const dx = e.changedTouches[0].clientX - x;
+        if (Math.abs(dx) > 35) {
+          el.dataset.swipedAt = Date.now();
+          changeProductCardImage(el.dataset.productGallery, Number(el.dataset.galleryIndex || 0) + (dx < 0 ? 1 : -1));
         }
-        qvText = e.target.value;
+      }, {passive:true});
+      el.querySelector('[data-gallery-prev]')?.addEventListener('click', e => { e.stopPropagation(); changeProductCardImage(el.dataset.productGallery, Number(el.dataset.galleryIndex || 0)-1); });
+      el.querySelector('[data-gallery-next]')?.addEventListener('click', e => { e.stopPropagation(); changeProductCardImage(el.dataset.productGallery, Number(el.dataset.galleryIndex || 0)+1); });
+    });
+    container.querySelectorAll('[data-open-product]').forEach(el => {
+      if (el.dataset.openWired) return;
+      el.dataset.openWired = '1';
+      el.addEventListener('click', e => {
+        const gallery = el.closest('[data-product-gallery]') || el.querySelector('[data-product-gallery]');
+        if (gallery?.dataset.swipedAt && Date.now()-Number(gallery.dataset.swipedAt)<500) { e.preventDefault(); return; }
+        openProductPage(el.dataset.openProduct);
       });
-      document.getElementById('qv-portrait-photo')?.addEventListener('change', async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const status = document.getElementById('qv-photo-status');
-        if (status) status.textContent = 'Preparing photo…';
-        try {
-          qvPhoto = await optimisePortraitPhoto(file);
-          if (status) status.textContent = 'Photo ready: ' + qvPhoto.name;
-        } catch (error) {
-          qvPhoto = null;
-          if (status) status.textContent = error.message;
-          showToast(error.message);
+      if (el.tagName !== 'BUTTON') {
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProductPage(el.dataset.openProduct); }
+        });
+      }
+    });
+  }
+
+  function wireHomeCardGalleries() { wireProductCardGalleries(document.getElementById('home-products-grid')); }
+  function wireCollectionCardGalleries() { wireProductCardGalleries(document.getElementById('collection-products-grid')); }
+
+  let productPageReturnRoute = 'catalog';
+
+  function openQuickViewModal(productId) { openProductPage(productId); }
+
+  function returnFromProductPage() { navigateTo(productPageReturnRoute || 'catalog'); }
+
+  function openProductPage(productId) {
+    const p = PRODUCTS.find(item => item.id === productId);
+    if (!p) return;
+    productPageReturnRoute = currentRoute || 'catalog';
+    document.querySelectorAll('.page-view').forEach(view => view.classList.add('hidden'));
+    document.getElementById('view-product').classList.remove('hidden');
+    renderProductDetailPage(p);
+    document.title = `${p.title} | OzKala Creations`;
+    document.getElementById('product-breadcrumb-name').textContent = p.title;
+    document.getElementById('product-back-link').onclick = returnFromProductPage;
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function renderProductDetailPage(p) {
+    const host = document.getElementById('product-detail-content');
+    const state = getCardState(p.id);
+    let finish = state.finish || 'natural', size = state.size || 'small';
+    let engraving = (state.text || '').slice(0, FREE_TEXT_CHAR_LIMIT);
+    let occasion = '', quantity = 1, materialIndex = 0, photoIndex = 0;
+    let selectedPortraitPhoto = null;
+
+    const price = () => getUnitPriceAUD(p, finish, size);
+    const photos = () => getProductGallery(p, finish);
+    const material = () => p.materials[materialIndex] || p.materials[0];
+
+    function paint() {
+      const gallery = photos();
+      photoIndex = Math.min(photoIndex, gallery.length-1);
+      const code = PRODUCT_CODES[p.id] || p.id;
+      host.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start">
+          <div class="product-detail-gallery">
+            <div class="product-detail-main-image" id="product-detail-gallery">
+              <img id="product-detail-main-img" src="${escapeHTML(gallery[photoIndex] || p.image)}" alt="${escapeHTML(p.title)} — photo ${photoIndex+1}" />
+              ${gallery.length>1?`<button id="detail-prev" class="product-detail-arrow product-detail-prev" aria-label="Previous photo">‹</button><button id="detail-next" class="product-detail-arrow product-detail-next" aria-label="Next photo">›</button><span class="product-detail-counter">${photoIndex+1} / ${gallery.length}</span>`:''}
+            </div>
+            ${gallery.length>1?`<div class="product-detail-thumbnails">${gallery.map((src,i)=>`<button data-detail-thumb="${i}" class="${i===photoIndex?'is-active':''}" aria-label="Show photo ${i+1}"><img src="${escapeHTML(src)}" alt="" /></button>`).join('')}</div>`:''}
+            <p class="product-gallery-hint">${gallery.length>1?'Swipe to explore · Tap a thumbnail to view':'Additional gallery images can be added to this product listing'}</p>
+          </div>
+          <div class="product-detail-info">
+            <p class="product-detail-brand">OzKala Creations</p>
+            <p class="product-detail-type">${p.productType}</p>
+            <h1 class="product-detail-title">${p.title}</h1>
+            <p class="product-detail-code">Product code: ${code}</p>
+            <p id="detail-price" class="product-detail-price">${formatPrice(price())}</p>
+            <p class="product-detail-stock">${p.inStock?'Available to order':'Currently unavailable'}</p>
+            <p class="product-detail-description">${p.description}</p>
+            <div class="product-option-group">
+              <span class="product-option-label">Engraving finish</span>
+              <div class="product-option-buttons">${ENGRAVING_FINISHES.map(f=>`<button type="button" data-detail-finish="${f.id}" class="${finish===f.id?'is-selected':''}">${f.label} <small>${f.badge}</small></button>`).join('')}</div>
+            </div>
+            ${p.hasSizes?`<div class="product-option-group"><label class="product-option-label" for="detail-size">Portrait size</label><select id="detail-size" class="product-detail-select">${PORTRAIT_SIZES.map(s=>`<option value="${s.id}" ${size===s.id?'selected':''}>${s.label}${s.deltaAUD?` (+${formatPrice(s.deltaAUD)})`:''}</option>`).join('')}</select></div>`:''}
+            ${p.materials.length>1?`<div class="product-option-group"><span class="product-option-label">Material: ${material().name}</span><div class="product-option-buttons">${p.materials.map((m,i)=>`<button type="button" data-detail-material="${i}" class="${i===materialIndex?'is-selected':''}"><i style="background:${m.hex}"></i>${m.name}</button>`).join('')}</div></div>`:`<p class="product-detail-material">Material: ${material().name}</p>`}
+            <div class="product-option-group"><label class="product-option-label" for="detail-engraving">Engraving text <span class="product-option-note">(optional · max ${FREE_TEXT_CHAR_LIMIT} characters)</span></label><input id="detail-engraving" class="product-detail-input" maxlength="${FREE_TEXT_CHAR_LIMIT}" value="${escapeHTML(engraving)}" placeholder="Add a name, date or short message" /></div>
+            ${p.artType === 'portrait' ? `<div class="product-option-group portrait-upload-detail"><label class="product-option-label" for="detail-portrait-photo">Upload portrait photograph <span class="product-option-note">(required · JPG, PNG or WebP · up to 8 MB)</span></label><input id="detail-portrait-photo" type="file" accept="image/jpeg,image/png,image/webp" class="product-detail-input" /><p id="detail-portrait-photo-status" class="product-option-note" aria-live="polite">${selectedPortraitPhoto ? `Selected: ${escapeHTML(selectedPortraitPhoto.name)}` : 'Choose the photo you would like OzKala to engrave. It will be uploaded to OzKala’s private Google Drive when you submit your order.'}</p></div>` : ''}
+            <div class="product-option-group"><label class="product-option-label" for="detail-occasion">Gift occasion <span class="product-option-note">(optional)</span></label><select id="detail-occasion" class="product-detail-select"><option value="">No occasion card</option>${OCCASIONS.filter(Boolean).map(o=>`<option value="${o}">${o}</option>`).join('')}</select></div>
+            <div class="product-purchase-row">
+              <div class="product-quantity-control"><button type="button" id="detail-qty-minus" aria-label="Decrease quantity">−</button><span id="detail-qty">${quantity}</span><button type="button" id="detail-qty-plus" aria-label="Increase quantity">+</button></div>
+              <button type="button" id="detail-add" class="product-add-button" ${p.inStock?'':'disabled'}>Add to bag · ${formatPrice(price()*quantity)}</button>
+            </div>
+            <div class="product-detail-features"><h2>Product details</h2><p>${p.description}</p><p><strong>Material:</strong> ${material().name}</p><p><strong>Product code:</strong> ${code}</p><p><strong>Suggested occasions:</strong> ${p.occasions.join(' · ')}</p></div>
+          </div>
+        </div>`;
+
+      const updatePrice = () => {
+        host.querySelector('#detail-price').textContent = formatPrice(price());
+        host.querySelector('#detail-add').textContent = `Add to bag · ${formatPrice(price()*quantity)}`;
+        host.querySelector('#detail-qty').textContent = quantity;
+      };
+      host.querySelectorAll('[data-detail-finish]').forEach(b=>b.addEventListener('click',()=>{finish=b.dataset.detailFinish;state.finish=finish;paint();}));
+      host.querySelectorAll('[data-detail-material]').forEach(b=>b.addEventListener('click',()=>{materialIndex=Number(b.dataset.detailMaterial)||0;paint();}));
+      host.querySelectorAll('[data-detail-thumb]').forEach(b=>b.addEventListener('click',()=>{photoIndex=Number(b.dataset.detailThumb)||0;paint();}));
+      host.querySelector('#detail-prev')?.addEventListener('click',()=>{photoIndex=(photoIndex-1+gallery.length)%gallery.length;paint();});
+      host.querySelector('#detail-next')?.addEventListener('click',()=>{photoIndex=(photoIndex+1)%gallery.length;paint();});
+      host.querySelector('#detail-size')?.addEventListener('change',e=>{size=e.target.value;state.size=size;updatePrice();});
+      host.querySelector('#detail-engraving')?.addEventListener('input',e=>{engraving=e.target.value.slice(0,FREE_TEXT_CHAR_LIMIT);state.text=engraving;});
+      host.querySelector('#detail-portrait-photo')?.addEventListener('change',e=>{
+        const file=e.target.files?.[0]||null;
+        selectedPortraitPhoto=null;
+        const status=host.querySelector('#detail-portrait-photo-status');
+        if(!file){ if(status) status.textContent='Choose the photo you would like OzKala to engrave.'; return; }
+        if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+          e.target.value=''; if(status) status.textContent='Please choose a JPG, PNG or WebP image.'; showToast('Unsupported photo format.'); return;
         }
+        if(file.size>8*1024*1024){
+          e.target.value=''; if(status) status.textContent='Photo must be 8 MB or smaller.'; showToast('Please choose an image smaller than 8 MB.'); return;
+        }
+        selectedPortraitPhoto=file;
+        if(status) status.textContent=`Selected: ${file.name} (${(file.size/1024/1024).toFixed(1)} MB)`;
       });
-      document.getElementById('qv-occ-select')?.addEventListener('change', (e) => { qvOccasion = e.target.value; });
-      document.getElementById('qv-minus')?.addEventListener('click', () => { qvQty = Math.max(1, qvQty - 1); renderQV(); });
-      document.getElementById('qv-plus')?.addEventListener('click', () => { qvQty += 1; renderQV(); });
-      document.getElementById('qv-add-btn')?.addEventListener('click', () => {
-        if (p.hasSizes && !qvPhoto) {
-          showToast('Please upload the portrait photo before adding this product to your bag.');
-          document.getElementById('qv-portrait-photo')?.focus();
+      host.querySelector('#detail-occasion')?.addEventListener('change',e=>{occasion=e.target.value;});
+      host.querySelector('#detail-qty-minus')?.addEventListener('click',()=>{quantity=Math.max(1,quantity-1);updatePrice();});
+      host.querySelector('#detail-qty-plus')?.addEventListener('click',()=>{quantity=Math.min(20,quantity+1);updatePrice();});
+      host.querySelector('#detail-add')?.addEventListener('click',async()=>{
+        if(p.artType==='portrait'){
+          if(!selectedPortraitPhoto){showToast('Please upload the portrait photograph before adding this item to your bag.');host.querySelector('#detail-portrait-photo')?.focus();return;}
+          await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:engraving.trim(),occasion,qty:quantity,portraitPhoto:selectedPortraitPhoto});
           return;
         }
-        addToCart({
-          productId: p.id,
-          finish: qvFinish,
-          size: p.hasSizes ? qvSize : null,
-          material: mat.name,
-          engravingText: qvText.slice(0, FREE_TEXT_CHAR_LIMIT).trim(),
-          occasion: qvOccasion,
-          photo: qvPhoto ? { name: qvPhoto.name, mimeType: qvPhoto.mimeType, data: qvPhoto.data } : null,
-          qty: qvQty
-        });
-        closeModal();
+        await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:engraving.trim(),occasion,qty:quantity});
+      });
+
+      const galleryNode=host.querySelector('#product-detail-gallery');
+      let touchX=0,touchY=0;
+      galleryNode?.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});
+      galleryNode?.addEventListener('touchend',e=>{
+        const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
+        if(gallery.length>1&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){photoIndex=(photoIndex+(dx<0?1:-1)+gallery.length)%gallery.length;paint();}
+      },{passive:true});
+      host.querySelector('#product-detail-main-img')?.addEventListener('click',()=>{
+        const src=gallery[photoIndex];
+        openModal(`<div class="product-image-lightbox"><img src="${escapeHTML(src)}" alt="${escapeHTML(p.title)}" /></div>`);
       });
     }
-
-    renderQV();
+    paint();
   }
 
   /* ------------------------------------------------------------------------
@@ -996,11 +900,83 @@
     applyCollectionFilters();
   }
 
-  document.getElementById('mobile-filter-sort-toggle')?.addEventListener('click', () => {
-    document.getElementById('collection-filter-sort-panel')?.classList.add('is-open');
-  });
-  document.getElementById('mobile-filter-sort-close')?.addEventListener('click', () => {
-    document.getElementById('collection-filter-sort-panel')?.classList.remove('is-open');
+  function openCollectionFilters() {
+    const drawer = document.getElementById('collection-filter-drawer');
+    const backdrop = document.getElementById('collection-filter-backdrop');
+    if (!drawer || !backdrop) return;
+    drawer.classList.add('is-open');
+    backdrop.classList.add('is-visible');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('filters-open');
+    updateAvailabilitySelection();
+    updatePriceSelection();
+    const closeButton = drawer.querySelector('.collection-filter-close');
+    closeButton?.focus();
+  }
+
+  function closeCollectionFilters() {
+    const drawer = document.getElementById('collection-filter-drawer');
+    const backdrop = document.getElementById('collection-filter-backdrop');
+    if (!drawer || !backdrop) return;
+    drawer.classList.remove('is-open');
+    backdrop.classList.remove('is-visible');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('filters-open');
+  }
+
+  function applyAndCloseCollectionFilters() {
+    applyCollectionFilters();
+    closeCollectionFilters();
+  }
+
+  function toggleDrawerFilterSection(name) {
+    const content = document.getElementById(`drawer-${name}-content`);
+    const button = content?.previousElementSibling;
+    if (!content || !button) return;
+    const expanded = button.getAttribute('aria-expanded') === 'true';
+    button.setAttribute('aria-expanded', String(!expanded));
+    content.classList.toggle('hidden', expanded);
+  }
+
+  function updateAvailabilitySelection() {
+    const selected = Number(!!document.getElementById('chk-in-stock')?.checked) +
+      Number(!!document.getElementById('chk-out-stock')?.checked);
+    const label = document.getElementById('avail-selected-count');
+    if (label) label.textContent = `${selected} selected`;
+  }
+
+  function updatePriceSelection() {
+    const min = document.getElementById('price-min-input')?.value;
+    const max = document.getElementById('price-max-input')?.value;
+    const label = document.getElementById('highest-price-label');
+    if (label) label.textContent = min || max ? `Price: ${min || '0'} – ${max || 'Any'}` : 'Set a price range';
+  }
+
+  function updateSortSelection() {
+    // Sorting is applied immediately so the selected order is reflected in the list.
+    applyCollectionFilters();
+  }
+
+  function removeAllCollectionFilters() {
+    filterState.occasions.clear();
+    filterState.types.clear();
+    const inStock = document.getElementById('chk-in-stock');
+    const outStock = document.getElementById('chk-out-stock');
+    const min = document.getElementById('price-min-input');
+    const max = document.getElementById('price-max-input');
+    const sort = document.getElementById('collection-sort');
+    if (inStock) inStock.checked = false;
+    if (outStock) outStock.checked = false;
+    if (min) min.value = '';
+    if (max) max.value = '';
+    if (sort) sort.value = 'featured';
+    setupCollectionView(currentRoute);
+    updateAvailabilitySelection();
+    updatePriceSelection();
+  }
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeCollectionFilters();
   });
 
   function toggleFilterDropdown(name) {
@@ -1011,14 +987,6 @@
       else el.classList.add('hidden');
     });
   }
-
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest('[id^="filter-"]')) {
-      ['occasion', 'availability', 'price'].forEach(key => {
-        document.getElementById(`dropdown-${key}`)?.classList.add('hidden');
-      });
-    }
-  });
 
   function toggleOccasionCheck(occ) {
     if (filterState.occasions.has(occ)) filterState.occasions.delete(occ);
@@ -1044,11 +1012,13 @@
   function resetAvailabilityFilter() {
     document.getElementById('chk-in-stock').checked = false;
     document.getElementById('chk-out-stock').checked = false;
+    updateAvailabilitySelection();
     applyCollectionFilters();
   }
   function resetPriceFilter() {
     document.getElementById('price-min-input').value = '';
     document.getElementById('price-max-input').value = '';
+    updatePriceSelection();
     applyCollectionFilters();
   }
 
@@ -1060,14 +1030,6 @@
     document.getElementById('count-in-stock').textContent = `(${baseList.filter(p => p.inStock).length})`;
     document.getElementById('count-out-stock').textContent = `(${baseList.filter(p => !p.inStock).length})`;
     document.getElementById('occasion-selected-label').textContent = filterState.occasions.size ? `${filterState.occasions.size} selected` : 'None selected';
-    const availabilityCount = Number(Boolean(document.getElementById('chk-in-stock')?.checked)) + Number(Boolean(document.getElementById('chk-out-stock')?.checked));
-    const availabilityLabel = document.getElementById('avail-selected-count');
-    if (availabilityLabel) availabilityLabel.textContent = `${availabilityCount} selected`;
-    const activeFilterCount = filterState.occasions.size + filterState.types.size + availabilityCount +
-      Number(Boolean(document.getElementById('price-min-input')?.value)) +
-      Number(Boolean(document.getElementById('price-max-input')?.value));
-    const mobileCount = document.getElementById('mobile-active-filter-count');
-    if (mobileCount) mobileCount.textContent = activeFilterCount ? `(${activeFilterCount})` : '';
 
     const inStockOnly = document.getElementById('chk-in-stock')?.checked;
     const outStockOnly = document.getElementById('chk-out-stock')?.checked;
@@ -1086,17 +1048,15 @@
     });
 
     if (sortBy === 'price-asc') filtered.sort((a, b) => a.priceAUD - b.priceAUD);
-    else if (sortBy === 'price-desc') filtered.sort((a, b) => b.priceAUD - a.priceAUD);
-    else if (sortBy === 'alpha-asc') filtered.sort((a, b) => a.title.localeCompare(b.title));
-    else if (sortBy === 'best-selling') {
-      // Use real sales metadata when supplied; otherwise preserve the curated order.
-      filtered = filtered.map((product, index) => ({ product, index }))
-        .sort((a, b) => (Number(b.product.salesCount ?? b.product.bestSellingRank ?? 0) -
-                         Number(a.product.salesCount ?? a.product.bestSellingRank ?? 0)) || a.index - b.index)
-        .map(entry => entry.product);
-    }
+    if (sortBy === 'price-desc') filtered.sort((a, b) => b.priceAUD - a.priceAUD);
+    if (sortBy === 'alpha-asc') filtered.sort((a, b) => a.title.localeCompare(b.title));
 
-    document.getElementById('collection-product-count').textContent = `${filtered.length} product${filtered.length === 1 ? '' : 's'}`;
+    const productCountText = `${filtered.length} product${filtered.length === 1 ? '' : 's'}`;
+    document.getElementById('collection-product-count').textContent = productCountText;
+    const drawerCount = document.getElementById('drawer-product-count');
+    if (drawerCount) drawerCount.textContent = productCountText;
+    updateAvailabilitySelection();
+    updatePriceSelection();
 
     const chips = [];
     filterState.occasions.forEach(o => chips.push(`<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-oz-sand border border-oz-border text-xs font-medium text-oz-walnut">${o} <button type="button" onclick="toggleOccasionCheck('${o.replace(/'/g, "\\'")}')">×</button></span>`));
@@ -1118,6 +1078,7 @@
            <p class="font-serif text-2xl text-oz-walnut">No laser-engraved creations match those filters</p>
            <button type="button" onclick="resetOccasionFilter(); resetTypeFilter(); resetPriceFilter(); resetAvailabilityFilter();" class="mt-4 px-5 py-2.5 rounded-xl bg-oz-walnut text-oz-cream text-xs font-semibold">Reset all filters</button>
          </div>`;
+    wireCollectionCardGalleries();
   }
 
   /* ------------------------------------------------------------------------
@@ -1150,8 +1111,9 @@
         material: item.material || '',
         engravingText: String(item.engravingText || ''),
         occasion: String(item.occasion || ''),
-        photo: item.photo && item.photo.data ? item.photo : null,
-        qty: Math.min(20, Number(item.qty))
+        qty: Math.min(20, Number(item.qty)),
+        photoKey: String(item.photoKey || ''),
+        photoName: String(item.photoName || '')
       }))
     : [];
 
@@ -1171,11 +1133,9 @@
         paymentMethod: fieldValue('payment-method')
       };
       localStorage.setItem(CHECKOUT_STORAGE_KEY, JSON.stringify(state));
-      return true;
     } catch (error) {
-      // Keep checkout usable, but do not pretend an uploaded photo was saved.
+      // The checkout remains usable if browser storage is unavailable/full.
       console.warn('Could not save OzKala checkout state:', error);
-      return false;
     }
   }
 
@@ -1214,21 +1174,99 @@
     catch (error) { console.warn('Could not clear saved checkout state:', error); }
   }
 
-  function addToCart({ productId, finish = 'natural', size = null, material, engravingText, occasion = '', photo = null, qty = 1 }) {
+  const PHOTO_DB_NAME = 'ozkala_customer_photos';
+  const PHOTO_DB_STORE = 'portrait_uploads';
+  const portraitPhotoMemoryFallback = new Map();
+
+  function openPhotoDatabase() {
+    return new Promise((resolve, reject) => {
+      if (!('indexedDB' in window)) return reject(new Error('Browser photo storage is unavailable.'));
+      const request = indexedDB.open(PHOTO_DB_NAME, 1);
+      request.onupgradeneeded = () => {
+        const db = request.result;
+        if (!db.objectStoreNames.contains(PHOTO_DB_STORE)) db.createObjectStore(PHOTO_DB_STORE);
+      };
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error || new Error('Could not open photo storage.'));
+    });
+  }
+
+  async function savePortraitPhoto(photoKey, file) {
+    let db = null;
+    try {
+      db = await openPhotoDatabase();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(PHOTO_DB_STORE, 'readwrite');
+        tx.objectStore(PHOTO_DB_STORE).put(file, photoKey);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error || new Error('Could not save portrait photo.'));
+        tx.onabort = () => reject(tx.error || new Error('Portrait photo storage was blocked by the browser.'));
+      });
+    } catch (error) {
+      // Safari private browsing and some embedded browsers restrict IndexedDB.
+      // Keep the File in memory so the customer can still submit the order.
+      console.warn('IndexedDB unavailable; keeping portrait photo in memory until order submission:', error);
+      portraitPhotoMemoryFallback.set(photoKey, file);
+    } finally {
+      if (db) db.close();
+    }
+  }
+
+  async function getPortraitPhoto(photoKey) {
+    if (!photoKey) return null;
+    if (portraitPhotoMemoryFallback.has(photoKey)) return portraitPhotoMemoryFallback.get(photoKey);
+    const db = await openPhotoDatabase();
+    return new Promise((resolve, reject) => {
+      const tx = db.transaction(PHOTO_DB_STORE, 'readonly');
+      const request = tx.objectStore(PHOTO_DB_STORE).get(photoKey);
+      request.onsuccess = () => { const result = request.result || null; db.close(); resolve(result); };
+      request.onerror = () => { db.close(); resolve(portraitPhotoMemoryFallback.get(photoKey) || null); };
+    });
+  }
+
+  async function deletePortraitPhoto(photoKey) {
+    if (!photoKey) return;
+    portraitPhotoMemoryFallback.delete(photoKey);
+    try {
+      const db = await openPhotoDatabase();
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction(PHOTO_DB_STORE, 'readwrite');
+        tx.objectStore(PHOTO_DB_STORE).delete(photoKey);
+        tx.oncomplete = resolve;
+        tx.onerror = () => reject(tx.error);
+      });
+      db.close();
+    } catch (error) { console.warn('Could not delete locally stored portrait photo:', error); }
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+      reader.onerror = () => reject(reader.error || new Error('Could not read portrait photo.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function addToCart({ productId, finish = 'natural', size = null, material, engravingText, occasion = '', qty = 1, portraitPhoto = null }) {
     const baseKey = `${productId}|${finish}|${size || ''}|${material}|${engravingText}|${occasion}`;
-    const key = photo ? `${baseKey}|photo-${Date.now()}-${Math.random().toString(36).slice(2,7)}` : baseKey;
-    const existing = photo ? null : cart.find(item => item.key === key);
+    const photoKey = portraitPhoto ? `portrait-${Date.now()}-${Math.random().toString(36).slice(2, 10)}` : '';
+    const key = portraitPhoto ? `${baseKey}|${photoKey}` : baseKey;
+    if (portraitPhoto) {
+      try { await savePortraitPhoto(photoKey, portraitPhoto); }
+      catch (error) { showToast('Could not save the photo on this device. Please try again.'); return; }
+    }
+    const existing = !portraitPhoto && cart.find(item => item.key === key);
     if (existing) {
       existing.qty += qty;
     } else {
-      cart.push({ key, productId, finish, size, material, engravingText, occasion, photo, qty });
+      cart.push({
+        key, productId, finish, size, material, engravingText, occasion, qty,
+        photoKey,
+        photoName: portraitPhoto ? portraitPhoto.name : ''
+      });
     }
-    const saved = saveCheckoutState();
-    if (!saved && photo) {
-      cart.pop();
-      showToast('Could not save photo on this device. Please choose a smaller photo or free up browser storage and try again.');
-      return;
-    }
+    saveCheckoutState();
     renderCart();
     openCartDrawer();
     showToast('Added custom item to your bag');
@@ -1237,7 +1275,10 @@
   function updateCartQty(idx, delta) {
     if (!cart[idx]) return;
     cart[idx].qty += delta;
-    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    if (cart[idx].qty <= 0) {
+      const removed = cart.splice(idx, 1)[0];
+      if (removed?.photoKey) deletePortraitPhoto(removed.photoKey);
+    }
     saveCheckoutState();
     renderCart();
   }
@@ -1275,7 +1316,7 @@
               <h4 class="font-serif text-base font-semibold text-oz-walnut truncate">${p.title}</h4>
               <p class="text-[11px] text-oz-muted">${finishLabel}${sizeObj ? ` · ${sizeObj.label}` : ''}</p>
               ${engravingText ? `<p class="text-[11px] text-oz-copper font-medium truncate">Engraving: “${escapeHTML(engravingText)}”</p>` : ''}
-              ${item.photo ? `<p class="text-[11px] text-oz-olive font-medium truncate">Portrait photo: ${escapeHTML(item.photo.name)}</p>` : ''}\n              ${item.photo ? `<p class="text-[11px] text-oz-olive font-medium truncate">Portrait photo: ${escapeHTML(item.photo.name)}</p>` : ''}
+              ${item.photoKey ? `<p class="text-[11px] text-oz-olive font-medium truncate">Portrait photo: ${escapeHTML(item.photoName || 'Uploaded')}</p>` : (p.artType === 'portrait' ? '<p class="text-[11px] text-oz-copper font-medium">Portrait photo required</p>' : '')}
               ${item.occasion ? `<p class="text-[10px] text-oz-olive font-semibold">Gift Card: ${item.occasion}</p>` : ''}
               <div class="mt-2 flex items-center justify-between">
                 <div class="inline-flex items-center border border-oz-border rounded-lg bg-oz-cream">
@@ -1404,10 +1445,28 @@
       return;
     }
 
-    const items = cart.map((item) => {
+    let items;
+    try {
+      const portraitLines = cart.filter(item => PRODUCTS.find(p => p.id === item.productId)?.artType === 'portrait');
+      if (portraitLines.length > 4) {
+        throw new Error('A maximum of four portrait photos can be submitted in one order. Please contact us for larger orders.');
+      }
+      items = await Promise.all(cart.map(async (item) => {
       const product = PRODUCTS.find((p) => p.id === item.productId);
       if (!product) throw new Error('A product in your bag could not be found.');
       const size = item.size ? PORTRAIT_SIZES.find((s) => s.id === item.size) : null;
+      let photo = null;
+      if (product.artType === 'portrait') {
+        if (!item.photoKey) throw new Error(`Please add a portrait photo for ${product.title}.`);
+        const blob = await getPortraitPhoto(item.photoKey);
+        if (!blob) throw new Error(`The saved portrait photo for ${product.title} is missing. Please remove and re-add this item with its photo.`);
+        if (blob.size > 8 * 1024 * 1024) throw new Error(`The portrait photo for ${product.title} exceeds the 8 MB limit.`);
+        photo = {
+          name: item.photoName || 'portrait-photo',
+          mimeType: blob.type || 'image/jpeg',
+          data: await fileToBase64(blob)
+        };
+      }
       return {
         productCode: PRODUCT_CODES[product.id] || product.id,
         title: product.title,
@@ -1417,9 +1476,14 @@
         size: size ? size.label : '',
         engravingText: item.engravingText || '',
         occasion: item.occasion || '',
-        photo: item.photo ? { name: item.photo.name, mimeType: item.photo.mimeType, data: item.photo.data } : null
+        photo
       };
-    });
+      }));
+    } catch (photoError) {
+      console.error('OzKala portrait upload preparation failed:', photoError);
+      showToast(photoError.message || 'Could not prepare portrait photo. Please try again.');
+      return;
+    }
 
     const orderReference = generateOrderReference();
     const payload = {
@@ -1452,6 +1516,7 @@
       // The customer has clicked Submit Order Request and the request has
       // been dispatched. Clear the saved copy and in-memory checkout now.
       clearSavedCheckoutState();
+      await Promise.all(cart.map(item => deletePortraitPhoto(item.photoKey)));
       cart.length = 0;
       ['order-note', 'order-customer-name', 'order-customer-email',
        'order-customer-phone', 'order-customer-address'].forEach((id) => {
@@ -1680,6 +1745,7 @@
       document.querySelectorAll('.currency-select').forEach(o => o.value = currentCurrency);
       renderHero();
       document.getElementById('home-products-grid').innerHTML = PRODUCTS.map(p => renderProductCardHTML(p)).join('');
+      wireHomeCardGalleries();
       if (Object.keys(COLLECTION_META).includes(currentRoute)) {
         applyCollectionFilters();
       }
@@ -1748,6 +1814,9 @@
   window.updateCardSize = updateCardSize;
   window.addCardToCart = addCardToCart;
   window.openQuickViewModal = openQuickViewModal;
+  window.openProductPage = openProductPage;
+  window.openCollectionFilters = openCollectionFilters;
+  window.closeCollectionFilters = closeCollectionFilters;
   window.toggleFilterDropdown = toggleFilterDropdown;
   window.toggleOccasionCheck = toggleOccasionCheck;
   window.toggleTypePill = toggleTypePill;
@@ -1770,7 +1839,8 @@
       document.getElementById('header-logo-slot').innerHTML = getOzKalaLogoSVG('dark');
       document.getElementById('footer-logo-slot').innerHTML = getOzKalaLogoSVG('light');
       renderHero();
-      document.getElementById('home-products-grid').innerHTML = PRODUCTS.map(p => renderProductCardHTML(p, { showPortraitSize: false })).join('');
+      document.getElementById('home-products-grid').innerHTML = PRODUCTS.map(p => renderProductCardHTML(p)).join('');
+      wireHomeCardGalleries();
       renderFAQs();
       restoreCheckoutFields();
       renderCart();
