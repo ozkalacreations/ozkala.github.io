@@ -7,8 +7,12 @@
 (function () {
   'use strict';
 
+  // Geoapify address autocomplete. Create a free key at https://myprojects.geoapify.com/
+  // Replace the placeholder, then restrict the key to your storefront's HTTP referrer(s).
+  const GEOAPIFY_API_KEY = '0a257e06de04562b0bda8ab4d821079';
+
   // Google Apps Script web app endpoint for order submissions.
-  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx9_nYqtMTDee6Aab2F2J9fwLsSQMHbhknSh2gXDuGWQhBm4fdjONbZ7WRN4r9gDSji/exec';
+  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyfP809l2Q3yVHODWF_Q9mU6zy4GbyWL-zOfoVYATDqZ3AVGxZC43E67Hh-daDtNemm/exec';
   const PRODUCT_CODES = {
     'ankhi-jhyal-key-hanger': 'OZ-WD-001',
     'pagoda-desk-figurine': 'OZ-WD-002',
@@ -1466,8 +1470,117 @@
   ['order-customer-name', 'order-customer-email', 'order-customer-phone',
    'order-customer-address', 'order-note', 'payment-method'].forEach(id => {
     const field = document.getElementById(id);
-    field?.addEventListener('input', saveCheckoutState);
+    field?.addEventListener('input', () => { field.setCustomValidity(''); saveCheckoutState(); });
     field?.addEventListener('change', saveCheckoutState);
+  });
+
+  // Australian mobile validation: accept 04XXXXXXXX, +614XXXXXXXX, or 614XXXXXXXX.
+  function normaliseAustralianMobile(value) {
+    const cleaned = String(value || '').replace(/[\s().-]/g, '');
+    if (/^04\d{8}$/.test(cleaned)) return cleaned;
+    if (/^\+614\d{8}$/.test(cleaned)) return cleaned;
+    if (/^614\d{8}$/.test(cleaned)) return `+${cleaned}`;
+    return '';
+  }
+
+  // Geoapify address autocomplete. Manual entry remains available if the service
+  // is unavailable or the desired rural/new address is not indexed yet.
+  const addressField = document.getElementById('order-customer-address');
+  const addressSuggestions = document.getElementById('address-suggestions');
+  let addressLookupTimer = null;
+  let addressLookupController = null;
+  let selectedGeoapifyAddress = '';
+
+  function hideAddressSuggestions() {
+    if (!addressSuggestions || !addressField) return;
+    addressSuggestions.classList.add('hidden');
+    addressSuggestions.replaceChildren();
+    addressField.setAttribute('aria-expanded', 'false');
+  }
+
+  function formatGeoapifyAddress(properties) {
+    if (properties.formatted) return properties.formatted;
+    const streetLine = [properties.housenumber, properties.street || properties.name]
+      .filter(Boolean).filter((value, index, values) => values.indexOf(value) === index).join(' ');
+    const locality = properties.suburb || properties.district || properties.city || properties.town || properties.village;
+    return [streetLine, locality, properties.state, properties.postcode, properties.country]
+      .filter(Boolean).filter((value, index, values) => values.indexOf(value) === index).join(', ');
+  }
+
+  function chooseGeoapifyAddress(value) {
+    if (!addressField) return;
+    addressField.value = value;
+    selectedGeoapifyAddress = value;
+    hideAddressSuggestions();
+    addressField.dispatchEvent(new Event('input', { bubbles: true }));
+    addressField.focus();
+  }
+
+  addressField?.addEventListener('input', () => {
+    const query = addressField.value.trim();
+    if (query === selectedGeoapifyAddress) { saveCheckoutState(); hideAddressSuggestions(); return; }
+    selectedGeoapifyAddress = '';
+    saveCheckoutState();
+    hideAddressSuggestions();
+    if (addressLookupTimer) clearTimeout(addressLookupTimer);
+    if (addressLookupController) addressLookupController.abort();
+    if (query.length < 4 || !addressSuggestions) return;
+    if (!GEOAPIFY_API_KEY || GEOAPIFY_API_KEY === 'YOUR_GEOAPIFY_API_KEY') {
+      console.info('Add a Geoapify API key to enable address suggestions. Manual address entry remains available.');
+      return;
+    }
+
+    addressLookupTimer = setTimeout(async () => {
+      addressLookupController = new AbortController();
+      try {
+        const params = new URLSearchParams({
+          text: query,
+          filter: 'countrycode:au',
+          limit: '6',
+          lang: 'en',
+          format: 'json',
+          apiKey: GEOAPIFY_API_KEY
+        });
+        const url = `https://api.geoapify.com/v1/geocode/autocomplete?${params.toString()}`;
+        const response = await fetch(url, {
+          signal: addressLookupController.signal,
+          headers: { Accept: 'application/json' }
+        });
+        if (!response.ok) throw new Error(`Geoapify returned ${response.status}`);
+        const data = await response.json();
+        const features = data.features || data.results || [];
+        const matches = features
+          .filter(feature => {
+            const props = feature.properties || feature;
+            return String(props.country_code || props.countrycode || '').toLowerCase() === 'au';
+          })
+          .map(feature => formatGeoapifyAddress(feature.properties || feature))
+          .filter(Boolean);
+        const uniqueMatches = [...new Set(matches)].slice(0, 6);
+        if (!uniqueMatches.length || addressField.value.trim() !== query) return;
+        addressSuggestions.replaceChildren();
+        uniqueMatches.forEach(value => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'address-suggestion';
+          option.setAttribute('role', 'option');
+          option.textContent = value;
+          option.addEventListener('click', () => chooseGeoapifyAddress(value));
+          addressSuggestions.appendChild(option);
+        });
+        addressSuggestions.classList.remove('hidden');
+        addressField.setAttribute('aria-expanded', 'true');
+      } catch (error) {
+        if (error.name !== 'AbortError') console.warn('Geoapify address lookup unavailable; manual address entry remains enabled.', error);
+      }
+    }, 350);
+  });
+
+  addressField?.addEventListener('keydown', event => {
+    if (event.key === 'Escape') hideAddressSuggestions();
+  });
+  document.addEventListener('click', event => {
+    if (!event.target.closest('#order-address-wrap')) hideAddressSuggestions();
   });
 
   function generateOrderReference() {
@@ -1504,11 +1617,16 @@
       ( !name ? document.getElementById('order-customer-name') : document.getElementById('order-customer-email') )?.focus();
       return;
     }
-    if (!phone) {
-      showToast('Please enter your phone number.');
-      document.getElementById('order-customer-phone')?.focus();
+    const normalisedPhone = normaliseAustralianMobile(phone);
+    if (!normalisedPhone) {
+      showToast('Enter a valid Australian mobile: 04XXXXXXXX or +614XXXXXXXX.');
+      const phoneField = document.getElementById('order-customer-phone');
+      phoneField?.setCustomValidity('Enter 10 digits starting with 04, or +614 followed by 8 digits.');
+      phoneField?.reportValidity();
+      phoneField?.focus();
       return;
     }
+    document.getElementById('order-customer-phone')?.setCustomValidity('');
     if (!fulfilment) {
       showToast('Please choose a shipping method.');
       document.getElementById('fulfilment-method')?.focus();
@@ -1519,10 +1637,17 @@
       document.getElementById('payment-method')?.focus();
       return;
     }
-    if (fulfilment === 'shipping' && !address) {
-      showToast('Please enter your shipping address.');
-      document.getElementById('order-customer-address')?.focus();
-      return;
+    if (fulfilment === 'shipping') {
+      const addressParts = address.split(/[\s,]+/).filter(Boolean);
+      if (address.length < 8 || addressParts.length < 2) {
+        showToast('Please enter a complete shipping address (street and suburb).');
+        const addressField = document.getElementById('order-customer-address');
+        addressField?.setCustomValidity('Enter a complete address with at least 8 characters and two words.');
+        addressField?.reportValidity();
+        addressField?.focus();
+        return;
+      }
+      document.getElementById('order-customer-address')?.setCustomValidity('');
     }
     if (fulfilment === 'shipping' && paymentMethod === 'Cash on Pickup') {
       showToast('Cash on Pickup is only available for pickup orders.');
@@ -1572,7 +1697,7 @@
     const orderReference = generateOrderReference();
     const payload = {
       orderReference,
-      customer: { name, email, phone, address },
+      customer: { name, email, phone: normalisedPhone, address },
       items,
       fulfilment,
       paymentMethod,
