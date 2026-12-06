@@ -8,7 +8,7 @@
   'use strict';
 
   // Google Apps Script web app endpoint for order submissions.
-  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwgZhnoclYhtP9a0H90AITECEkKzqqcK3KFfYH7SHXz84K5taw7lF5ZsPuObPuNbvbl/exec';
+  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz4LV3fRmJEu632eZMpdD8huTqbM-XqJsKkZ-paOIeOSKXqHEbV_MqYh10couex8_9q/exec';
   const PRODUCT_CODES = {
     'ankhi-jhyal-key-hanger': 'OZ-WD-001',
     'pagoda-desk-figurine': 'OZ-WD-002',
