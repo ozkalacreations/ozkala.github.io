@@ -113,9 +113,14 @@ The storefront order endpoint is configured to use the latest deployment URL sup
 
 1. Open the Apps Script project attached to the OzKala Orders spreadsheet.
 2. Replace the existing script with the included `apps-script/Code.gs`.
-3. Run `authorizeOzKalaOrderServices()` once and approve the requested Google permissions.
-4. Optionally run `sendOzKalaTestOrderEmail()` to verify the sender can deliver to `ozkalacreations@gmail.com`.
-5. Deploy > Manage deployments > Edit the existing web app deployment > select **New version** > Deploy. Keep **Execute as: Me** and **Who has access: Anyone**.
+3. Run `authorizeOzKalaOrderServices()` once and approve the requested Google permissions. Make sure you are signed in as the Google account that owns the Orders spreadsheet and should send the business emails.
+4. Run `sendOzKalaEmailDiagnostic()` from the Apps Script editor. It sends a delivery test to `ozkalacreations@gmail.com`. To test customer delivery too, enter your own email address in `TEST_CUSTOMER_EMAIL` inside that function before running it. Check Inbox, Spam and Promotions.
+5. Deploy > Manage deployments > Edit the existing web app deployment > select **New version** > Deploy. Critically, keep **Execute as: Me** and **Who has access: Anyone**. If it is set to execute as the person accessing the app, email permissions/identity can prevent automated sending.
 6. Keep the existing website `/exec` URL if you edited the existing deployment; update `ORDER_ENDPOINT` in `app.js` only if Google gives you a different URL.
+7. Place a small test order. In the Orders sheet, check the **Notification Status** column. If a send fails, the cell now records Google's actual error message instead of only saying "Failed".
 
 Note: The browser submits the order using a no-cors request, so the storefront cannot read Apps Script's response. Always confirm a test order appears in the Orders sheet and check the Notification Status column and Gmail spam/promotions folders.
+
+
+## Email delivery troubleshooting
+The order handler saves the order and photos first, then attempts the business notification and customer acknowledgement independently. A mail failure does not remove the saved order. The **Notification Status** column records each send result and the actual Apps Script error message when Google rejects a send. Check the Apps Script **Executions** page for the matching `doPost` execution and its logs. Also check the sending account's Gmail Sent, Spam and daily sending quota.
