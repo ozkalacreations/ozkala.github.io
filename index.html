@@ -475,21 +475,21 @@
           <div class="collection-desktop-filterbar" aria-label="Product filters">
             <span class="collection-desktop-filter-prefix">Filter:</span>
             <div class="collection-desktop-filter-wrap">
-              <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-occasion-popover" onclick="toggleDesktopCollectionPopover('occasion')">Occasion <span aria-hidden="true">⌄</span></button>
+              <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-occasion-popover" onclick="toggleDesktopCollectionPopover('occasion')">Occasion <svg class="collection-chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
               <div id="desktop-occasion-popover" class="collection-desktop-popover collection-desktop-occasion-popover hidden">
                 <div id="desktop-occasion-checkbox-list"></div>
                 <button type="button" class="collection-desktop-reset" onclick="resetDesktopOccasionFilter()">Reset occasion</button>
               </div>
             </div>
             <div class="collection-desktop-filter-wrap">
-              <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-availability-popover" onclick="toggleDesktopCollectionPopover('availability')">Availability <span aria-hidden="true">⌄</span></button>
+              <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-availability-popover" onclick="toggleDesktopCollectionPopover('availability')">Availability <svg class="collection-chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
               <div id="desktop-availability-popover" class="collection-desktop-popover hidden">
                 <label><input type="checkbox" id="desktop-chk-in-stock" onchange="syncDesktopCollectionFilters()" /> In stock</label>
                 <label><input type="checkbox" id="desktop-chk-out-stock" onchange="syncDesktopCollectionFilters()" /> Out of stock</label>
               </div>
             </div>
             <div class="collection-desktop-filter-wrap">
-              <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-price-popover" onclick="toggleDesktopCollectionPopover('price')">Price <span aria-hidden="true">⌄</span></button>
+              <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-price-popover" onclick="toggleDesktopCollectionPopover('price')">Price <svg class="collection-chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4"/></svg></button>
               <div id="desktop-price-popover" class="collection-desktop-popover collection-desktop-price-popover hidden">
                 <label>From ($ AUD)<input id="desktop-price-min" type="number" min="0" placeholder="0" oninput="syncDesktopCollectionFilters()" /></label>
                 <label>To ($ AUD)<input id="desktop-price-max" type="number" min="0" placeholder="Any" oninput="syncDesktopCollectionFilters()" /></label>
@@ -503,13 +503,16 @@
           </button>
           <div class="collection-desktop-sort">
             <label for="desktop-collection-sort">Sort by:</label>
+            <div class="collection-desktop-sort-select-wrap">
             <select id="desktop-collection-sort" onchange="syncDesktopCollectionFilters()">
               <option value="featured">Most relevant</option>
               <option value="best-selling">Best selling</option>
               <option value="price-asc">Price, low to high</option>
               <option value="price-desc">Price, high to low</option>
               <option value="alpha-asc">Alphabetically, A-Z</option>
-            </select><span aria-hidden="true">⌄</span>
+            </select>
+            <svg class="collection-chevron collection-sort-chevron" aria-hidden="true" viewBox="0 0 16 16"><path d="m3.5 6 4.5 4 4.5-4"/></svg>
+            </div>
           </div>
           <span id="collection-product-count" class="text-sm text-oz-muted font-medium">8 products</span>
         </div>

@@ -328,7 +328,7 @@ body.filters-open {
 .product-detail-thumbnails img{width:100%;height:100%;object-fit:cover}
 .product-gallery-hint{margin-top:9px;color:#8A7968;font-size:11px}
 .product-detail-info{color:#4A321C}
-.product-detail-brand{color:#76685C;font-family:Georgia,'Times New Roman',serif;font-size:15px}
+.product-detail-brand{color:#76685C;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px}
 .product-detail-type{margin-top:14px;color:#8B5938;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .product-detail-title{margin-top:5px;color:#4A321C;font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4vw,44px);line-height:1.13}
 .product-detail-code{margin-top:8px;color:#8A7968;font-size:11px}
@@ -349,7 +349,7 @@ body.filters-open {
 .product-quantity-control{display:flex;flex:0 0 auto;align-items:center;gap:12px;padding:0 8px;border:1px solid #DCCFBE;border-radius:7px}
 .product-quantity-control button{width:27px;height:42px;color:#4A321C;font-size:18px}
 .product-quantity-control span{min-width:15px;text-align:center;font-size:13px}
-.product-add-button{flex:1;min-height:46px;padding:12px 16px;border-radius:7px;color:#FAF6F0;background:#5A351B;font-family:Georgia,'Times New Roman',serif;font-size:15px}
+.product-add-button{flex:1;min-height:46px;padding:12px 16px;border-radius:7px;color:#FAF6F0;background:#5A351B;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px}
 .product-add-button:hover{background:#8B5938}
 .product-add-button:disabled{opacity:.5;cursor:not-allowed}
 .product-detail-features{margin-top:30px;padding-top:22px;border-top:1px solid #E5DCCE;color:#76685C;font-size:13px;line-height:1.8}
@@ -387,20 +387,23 @@ body.filters-open { overflow: hidden !important; touch-action: none; }
 /* Responsive collection toolbar: desktop inline controls, mobile/tablet slide-in drawer */
 .collection-desktop-filterbar,.collection-desktop-sort{display:none}
 .collection-mobile-filter-trigger{display:inline-flex}
-.collection-desktop-filterbar{align-items:center;gap:24px;color:#6B5138;font-family:Georgia,'Times New Roman',serif;font-size:clamp(14px,1.25vw,18px)}
+.collection-desktop-filterbar{align-items:center;gap:24px;color:#6B5138;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(14px,1.1vw,16px)}
 .collection-desktop-filter-prefix{white-space:nowrap}
 .collection-desktop-filter-wrap{position:relative}
-.collection-desktop-filter-trigger{display:inline-flex;align-items:center;gap:8px;padding:9px 2px;color:#6B5138;font:inherit;white-space:nowrap}
-.collection-desktop-filter-trigger span{font-family:Arial,sans-serif;font-size:17px}
-.collection-desktop-popover{position:absolute;top:calc(100% + 12px);left:0;z-index:40;min-width:210px;padding:16px 18px;border:1px solid #E5DCCE;border-radius:3px;background:#FAF6F0;box-shadow:0 12px 30px rgba(35,27,20,.14);color:#5A3A1B;font-family:Georgia,'Times New Roman',serif;font-size:15px}
+.collection-desktop-filter-trigger{display:inline-flex;align-items:center;gap:7px;padding:9px 2px;color:#6B5138;font:inherit;line-height:1.4;white-space:nowrap}
+.collection-chevron{display:block;flex:0 0 12px;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.collection-desktop-filter-trigger .collection-chevron{width:11px;height:11px;flex-basis:11px}
+.collection-desktop-popover{position:absolute;top:calc(100% + 12px);left:0;z-index:40;min-width:210px;padding:16px 18px;border:1px solid #E5DCCE;border-radius:3px;background:#FAF6F0;box-shadow:0 12px 30px rgba(35,27,20,.14);color:#5A3A1B;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px}
 .collection-desktop-popover label{display:flex;align-items:center;gap:10px;padding:8px 0;white-space:nowrap}
 .collection-desktop-popover input[type=checkbox]{accent-color:#603A18}
 .collection-desktop-price-popover{min-width:230px}
 .collection-desktop-price-popover label{display:block;font-size:12px;color:#806C58}
 .collection-desktop-price-popover input{display:block;width:100%;margin-top:5px;padding:9px 10px;border:1px solid #DCCFBE;border-radius:4px;background:#FFFCF7;color:#4A321C;font-family:inherit;font-size:14px}
 .collection-desktop-reset{margin-top:10px;text-decoration:underline;font-size:13px}
-.collection-desktop-sort{align-items:center;gap:12px;margin-left:auto;color:#6B5138;font-family:Georgia,'Times New Roman',serif;font-size:clamp(14px,1.2vw,18px);white-space:nowrap}
-.collection-desktop-sort select{max-width:190px;padding:8px 20px 8px 2px;appearance:none;background:transparent;color:#6B5138;font:inherit;cursor:pointer}
+.collection-desktop-sort{align-items:center;gap:12px;margin-left:auto;color:#6B5138;font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:clamp(14px,1.1vw,16px);line-height:1.4;white-space:nowrap}
+.collection-desktop-sort-select-wrap{position:relative;display:inline-flex;align-items:center}
+.collection-desktop-sort select{display:block;max-width:190px;padding:7px 23px 7px 2px;appearance:none;-webkit-appearance:none;border:0;outline:0;background:transparent;color:#6B5138;font:inherit;line-height:1.4;cursor:pointer}
+.collection-desktop-sort .collection-sort-chevron{position:absolute;right:3px;top:50%;width:12px;height:12px;transform:translateY(-50%);pointer-events:none}
 @media (min-width: 1025px){
   .collection-desktop-filterbar,.collection-desktop-sort{display:flex}
   .collection-mobile-filter-trigger{display:none}
@@ -447,9 +450,16 @@ body.filters-open { overflow: hidden !important; touch-action: none; }
   text-overflow: ellipsis;
   white-space: nowrap;
   padding-right: 30px;
-  font-size: clamp(13px, 1.8vw, 18px);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
 }
 @media (max-width: 420px) {
   .collection-filter-sort { grid-template-columns: minmax(70px, 31%) minmax(0, 1fr); column-gap: 8px; }
-  .collection-filter-sort select { font-size: 13px; }
+  .collection-filter-sort select { font-size: 16px; }
 }
+
+/* Consistent collection filter/sort typography and native option sizing. */
+.collection-filter-sort label,.collection-filter-sort select,.collection-filter-sort option { font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif; }
+.collection-filter-sort option { font-size:16px; }
