@@ -1577,7 +1577,15 @@
   });
 
   addressField?.addEventListener('keydown', event => {
-    if (event.key === 'Escape') hideAddressSuggestions();
+    if (event.key === 'Escape') {
+      hideAddressSuggestions();
+    } else if (event.key === 'Enter' && addressSuggestions && !addressSuggestions.classList.contains('hidden')) {
+      const firstOption = addressSuggestions.querySelector('.address-suggestion');
+      if (firstOption) {
+        event.preventDefault();
+        chooseGeoapifyAddress(firstOption.textContent || '');
+      }
+    }
   });
   document.addEventListener('click', event => {
     if (!event.target.closest('#order-address-wrap')) hideAddressSuggestions();
