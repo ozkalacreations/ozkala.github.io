@@ -8,7 +8,7 @@
   'use strict';
 
   // Google Apps Script web app endpoint for order submissions.
-  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz_F3d-NR7Fy87IPp-HEzNqaZEX2ptohvTgIgX_4cnkc8ipnnbyli-thF0RcGfpZQ9B/exec';
+  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyfP809l2Q3yVHODWF_Q9mU6zy4GbyWL-zOfoVYATDqZ3AVGxZC43E67Hh-daDtNemm/exec';
   const PRODUCT_CODES = {
     'ankhi-jhyal-key-hanger': 'OZ-WD-001',
     'pagoda-desk-figurine': 'OZ-WD-002',
@@ -600,15 +600,15 @@
     const photos = getProductGallery(p);
     const code = PRODUCT_CODES[p.id] || p.id;
     return `
-      <article class="product-discovery-card group">
-        <div class="product-card-image-wrap" data-open-product="${p.id}" role="link" tabindex="0" aria-label="View ${escapeHTML(p.title)}">
+      <article class="product-discovery-card group" data-open-product="${p.id}" role="link" tabindex="0" aria-label="View ${escapeHTML(p.title)}">
+        <div class="product-card-image-wrap">
           <div class="product-card-gallery" data-product-gallery="${p.id}" data-gallery-index="0">
             <img class="product-card-image" src="${escapeHTML(photos[0] || '')}" alt="${escapeHTML(p.title)}" loading="lazy" />
             ${photos.length > 1 ? `<span class="product-card-dots">${photos.map((_,i)=>`<i class="${i===0?'is-active':''}"></i>`).join('')}</span><button type="button" data-gallery-prev class="product-gallery-arrow product-gallery-prev" aria-label="Previous photo">‹</button><button type="button" data-gallery-next class="product-gallery-arrow product-gallery-next" aria-label="Next photo">›</button>` : ''}
           </div>
         </div>
         <div class="product-card-copy">
-          <button type="button" class="product-card-title" data-open-product="${p.id}">${p.title}</button>
+          <span class="product-card-title">${p.title}</span>
           <p class="product-card-code">Product code: ${code}</p>
           <p class="product-card-price">${formatPrice(p.priceAUD)}</p>
         </div>
@@ -646,19 +646,22 @@
       el.querySelector('[data-gallery-prev]')?.addEventListener('click', e => { e.stopPropagation(); changeProductCardImage(el.dataset.productGallery, Number(el.dataset.galleryIndex || 0)-1); });
       el.querySelector('[data-gallery-next]')?.addEventListener('click', e => { e.stopPropagation(); changeProductCardImage(el.dataset.productGallery, Number(el.dataset.galleryIndex || 0)+1); });
     });
-    container.querySelectorAll('[data-open-product]').forEach(el => {
+    container.querySelectorAll('.product-discovery-card[data-open-product]').forEach(el => {
       if (el.dataset.openWired) return;
       el.dataset.openWired = '1';
       el.addEventListener('click', e => {
-        const gallery = el.closest('[data-product-gallery]') || el.querySelector('[data-product-gallery]');
+        // Gallery arrows are independent controls and stop propagation themselves.
+        if (e.target.closest('[data-gallery-prev], [data-gallery-next], button, a, input, select, textarea')) return;
+        const gallery = el.querySelector('[data-product-gallery]');
         if (gallery?.dataset.swipedAt && Date.now()-Number(gallery.dataset.swipedAt)<500) { e.preventDefault(); return; }
         openProductPage(el.dataset.openProduct);
       });
-      if (el.tagName !== 'BUTTON') {
-        el.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProductPage(el.dataset.openProduct); }
-        });
-      }
+      el.addEventListener('keydown', e => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === el) {
+          e.preventDefault();
+          openProductPage(el.dataset.openProduct);
+        }
+      });
     });
   }
 
@@ -888,12 +891,15 @@
       subtypePills.classList.add('hidden');
     }
 
-    document.getElementById('occasion-checkbox-list').innerHTML = OCCASIONS.map(occ => `
+    const occasionOptionsHTML = OCCASIONS.map(occ => `
       <label class="flex items-center gap-2.5 py-1.5 cursor-pointer text-sm">
         <input type="checkbox" ${filterState.occasions.has(occ) ? 'checked' : ''} onchange="toggleOccasionCheck('${occ.replace(/'/g, "\\'")}')" class="rounded border-oz-border text-oz-walnut focus:ring-oz-copper" />
         <span>${occ}</span>
       </label>
     `).join('');
+    document.getElementById('occasion-checkbox-list').innerHTML = occasionOptionsHTML;
+    const desktopOccasionList = document.getElementById('desktop-occasion-checkbox-list');
+    if (desktopOccasionList) desktopOccasionList.innerHTML = occasionOptionsHTML;
 
     applyCollectionFilters();
   }
@@ -1054,6 +1060,20 @@
   function toggleOccasionCheck(occ) {
     if (filterState.occasions.has(occ)) filterState.occasions.delete(occ);
     else filterState.occasions.add(occ);
+    syncOccasionCheckboxes();
+    applyCollectionFilters();
+  }
+
+  function syncOccasionCheckboxes() {
+    document.querySelectorAll('#occasion-checkbox-list input[type="checkbox"], #desktop-occasion-checkbox-list input[type="checkbox"]').forEach(input => {
+      const text = input.closest('label')?.querySelector('span')?.textContent?.trim();
+      if (text) input.checked = filterState.occasions.has(text);
+    });
+  }
+
+  function resetDesktopOccasionFilter() {
+    filterState.occasions.clear();
+    syncOccasionCheckboxes();
     applyCollectionFilters();
   }
   function toggleTypePill(t) {
@@ -1848,18 +1868,47 @@
     }
   });
 
-  document.getElementById('contact-page-form')?.addEventListener('submit', (e) => {
+  document.getElementById('contact-page-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
     const fields = [...form.querySelectorAll('input, select, textarea')];
     const [name, email, category, material, details] = fields.map((field) => field.value.trim());
-    const subject = encodeURIComponent(`Website enquiry — ${category || 'Custom engraving'}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nProject category: ${category}\nMaterial: ${material}\n\nProject details:\n${details}`);
-    window.location.href = `mailto:hello@ozkalacreations.com.au?subject=${subject}&body=${body}`;
+    const submitButton = form.querySelector('[type="submit"]');
     const success = document.getElementById('contact-form-success');
-    if (success) {
-      success.textContent = 'Your email app should open with your enquiry. Send the email to complete your request.';
-      success.classList.remove('hidden');
+    if (!name || !email || !details) {
+      if (success) {
+        success.textContent = 'Please complete your name, email and project details.';
+        success.classList.remove('hidden');
+      }
+      return;
+    }
+    const originalButtonText = submitButton?.textContent?.trim() || 'Send Message & Request Proof';
+    if (submitButton) { submitButton.disabled = true; submitButton.textContent = 'Sending enquiry…'; }
+    try {
+      await fetch(ORDER_ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'contact',
+          name, email, category, material, details,
+          website: ''
+        })
+      });
+      form.reset();
+      if (success) {
+        success.textContent = 'Your enquiry has been submitted to OzKala Creations. We will reply by email as soon as possible.';
+        success.classList.remove('hidden');
+      }
+    } catch (error) {
+      console.error('OzKala contact form submission failed:', error);
+      if (success) {
+        success.textContent = 'We could not send your enquiry. Please try again or email ozkalacreations@gmail.com.';
+        success.classList.remove('hidden');
+      }
+    } finally {
+      if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalButtonText; }
     }
   });
 
@@ -1880,6 +1929,10 @@
   window.openQuickViewModal = openQuickViewModal;
   window.openProductPage = openProductPage;
   window.openCollectionFilters = openCollectionFilters;
+  window.toggleDesktopCollectionPopover = toggleDesktopCollectionPopover;
+  window.syncDesktopCollectionFilters = syncDesktopCollectionFilters;
+  window.resetDesktopCollectionPrice = resetDesktopCollectionPrice;
+  window.resetDesktopOccasionFilter = resetDesktopOccasionFilter;
   window.toggleDrawerFilterSection = toggleDrawerFilterSection;
   window.updateAvailabilitySelection = updateAvailabilitySelection;
   window.updatePriceSelection = updatePriceSelection;

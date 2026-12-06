@@ -475,6 +475,13 @@
           <div class="collection-desktop-filterbar" aria-label="Product filters">
             <span class="collection-desktop-filter-prefix">Filter:</span>
             <div class="collection-desktop-filter-wrap">
+              <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-occasion-popover" onclick="toggleDesktopCollectionPopover('occasion')">Occasion <span aria-hidden="true">⌄</span></button>
+              <div id="desktop-occasion-popover" class="collection-desktop-popover collection-desktop-occasion-popover hidden">
+                <div id="desktop-occasion-checkbox-list"></div>
+                <button type="button" class="collection-desktop-reset" onclick="resetDesktopOccasionFilter()">Reset occasion</button>
+              </div>
+            </div>
+            <div class="collection-desktop-filter-wrap">
               <button type="button" class="collection-desktop-filter-trigger" aria-expanded="false" aria-controls="desktop-availability-popover" onclick="toggleDesktopCollectionPopover('availability')">Availability <span aria-hidden="true">⌄</span></button>
               <div id="desktop-availability-popover" class="collection-desktop-popover hidden">
                 <label><input type="checkbox" id="desktop-chk-in-stock" onchange="syncDesktopCollectionFilters()" /> In stock</label>
