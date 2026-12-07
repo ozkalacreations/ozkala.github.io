@@ -1216,9 +1216,6 @@
           phone: fieldValue('order-customer-phone'),
           address: fieldValue('order-customer-address'),
           unit: fieldValue('order-customer-unit'),
-          suburb: fieldValue('order-customer-suburb'),
-          state: fieldValue('order-customer-state'),
-          postcode: fieldValue('order-customer-postcode'),
           note: fieldValue('order-note')
         },
         fulfilment: fieldValue('fulfilment-method'),
@@ -1241,9 +1238,6 @@
       'order-customer-phone': customer.phone,
       'order-customer-address': customer.address,
       'order-customer-unit': customer.unit,
-      'order-customer-suburb': customer.suburb,
-      'order-customer-state': customer.state,
-      'order-customer-postcode': customer.postcode,
       'order-note': customer.note,
       'fulfilment-method': saved.fulfilment,
       'payment-method': saved.paymentMethod
@@ -1262,7 +1256,7 @@
     const addressWrap = document.getElementById('order-address-wrap');
     const addressInput = document.getElementById('order-customer-address');
     if (addressWrap) addressWrap.classList.toggle('hidden', fulfilment !== 'shipping');
-    ['order-customer-address', 'order-customer-suburb', 'order-customer-state', 'order-customer-postcode'].forEach(id => {
+    ['order-customer-address', 'order-customer-unit'].forEach(id => {
       const field = document.getElementById(id);
       if (field) field.required = fulfilment === 'shipping';
     });
@@ -1468,7 +1462,7 @@
       if (cashOption) cashOption.disabled = fulfilment === 'shipping';
     }
     if (addressWrap) addressWrap.classList.toggle('hidden', fulfilment !== 'shipping');
-    ['order-customer-address', 'order-customer-suburb', 'order-customer-state', 'order-customer-postcode'].forEach(id => {
+    ['order-customer-address', 'order-customer-unit'].forEach(id => {
       const field = document.getElementById(id);
       if (field) field.required = fulfilment === 'shipping';
     });
@@ -1482,8 +1476,7 @@
 
   // Save checkout details as the customer types or changes a selection.
   ['order-customer-name', 'order-customer-email', 'order-customer-phone',
-   'order-customer-address', 'order-customer-unit', 'order-customer-suburb',
-   'order-customer-state', 'order-customer-postcode', 'order-note', 'payment-method'].forEach(id => {
+   'order-customer-address', 'order-customer-unit', 'order-note', 'payment-method'].forEach(id => {
     const field = document.getElementById(id);
     field?.addEventListener('input', () => { field.setCustomValidity(''); saveCheckoutState(); });
     field?.addEventListener('change', saveCheckoutState);
@@ -1524,10 +1517,6 @@
     return [number, street].filter(Boolean).join(' ').trim();
   }
 
-  function getSuburb(properties) {
-    return properties.suburb || properties.district || properties.city ||
-      properties.town || properties.village || properties.municipality || '';
-  }
 
   function formatGeoapifySuggestion(properties) {
     return [getStreetLine(properties), getSuburb(properties), properties.state,
@@ -1539,24 +1528,15 @@
     const properties = geoapifySuggestionRecords[index];
     if (!properties || !addressField) return;
 
-    addressField.value = getStreetLine(properties);
-    const suburbField = document.getElementById('order-customer-suburb');
-    const stateField = document.getElementById('order-customer-state');
-    const postcodeField = document.getElementById('order-customer-postcode');
-
-    if (suburbField) suburbField.value = getSuburb(properties);
-    if (stateField) stateField.value = properties.state || '';
-    if (postcodeField) postcodeField.value = String(properties.postcode || '').replace(/\D/g, '').slice(0, 4);
-
+    // Keep the complete Geoapify result in this field because suburb, state
+    // and postcode are no longer separate checkout inputs.
+    addressField.value = formatGeoapifySuggestion(properties);
     selectedGeoapifyAddress = addressField.value.trim();
     hideAddressSuggestions();
 
-    [addressField, suburbField, stateField, postcodeField].forEach(field => {
-      if (!field) return;
-      field.setCustomValidity('');
-      field.dispatchEvent(new Event('input', { bubbles: true }));
-      field.dispatchEvent(new Event('change', { bubbles: true }));
-    });
+    addressField.setCustomValidity('');
+    addressField.dispatchEvent(new Event('input', { bubbles: true }));
+    addressField.dispatchEvent(new Event('change', { bubbles: true }));
     addressField.focus();
     saveCheckoutState();
   }
@@ -1694,11 +1674,7 @@
     const phone = getValue('order-customer-phone');
     const streetAddress = getValue('order-customer-address');
     const unitNumber = getValue('order-customer-unit');
-    const suburb = getValue('order-customer-suburb');
-    const state = getValue('order-customer-state');
-    const postcode = getValue('order-customer-postcode');
-    const address = [unitNumber, streetAddress, suburb, state, postcode, 'Australia']
-      .filter(Boolean).join(', ');
+    const address = [unitNumber, streetAddress].filter(Boolean).join(', ');
     const paymentMethod = getValue('payment-method') || 'Cash on Pickup';
     const note = getValue('order-note');
 
@@ -1730,15 +1706,12 @@
     if (fulfilment === 'shipping') {
       const requiredAddressFields = [
         ['order-customer-address', 'Enter your street address.'],
-        ['order-customer-suburb', 'Enter your suburb or town.'],
-        ['order-customer-state', 'Enter your state.'],
-        ['order-customer-postcode', 'Enter a valid 4-digit Australian postcode.']
+        ['order-customer-unit', 'Enter your unit, apartment or suite number.']
       ];
       for (const [id, message] of requiredAddressFields) {
         const field = document.getElementById(id);
         const value = field?.value?.trim() || '';
-        const invalidPostcode = id === 'order-customer-postcode' && !/^\d{4}$/.test(value);
-        if (!value || invalidPostcode) {
+        if (!value) {
           showToast(message);
           field?.setCustomValidity(message);
           field?.reportValidity();
@@ -1827,8 +1800,7 @@
       await Promise.all(cart.map(item => deletePortraitPhoto(item.photoKey)));
       cart.length = 0;
       ['order-note', 'order-customer-name', 'order-customer-email',
-       'order-customer-phone', 'order-customer-address', 'order-customer-unit',
-       'order-customer-suburb', 'order-customer-state', 'order-customer-postcode'].forEach((id) => {
+       'order-customer-phone', 'order-customer-address', 'order-customer-unit'].forEach((id) => {
         const field = document.getElementById(id);
         if (field) field.value = '';
       });
@@ -1838,7 +1810,7 @@
       if (paymentSelect) paymentSelect.value = 'Cash on Pickup';
       const addressWrap = document.getElementById('order-address-wrap');
       if (addressWrap) addressWrap.classList.add('hidden');
-      ['order-customer-address', 'order-customer-suburb', 'order-customer-state', 'order-customer-postcode'].forEach(id => {
+      ['order-customer-address', 'order-customer-unit'].forEach(id => {
         const field = document.getElementById(id);
         if (field) field.required = false;
       });

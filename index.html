@@ -851,24 +851,10 @@
               <div id="address-suggestions" class="address-suggestions hidden" role="listbox" aria-label="Address suggestions"></div>
             </div>
             <div class="space-y-1.5">
-              <label for="order-customer-unit" class="block text-xs font-semibold text-oz-muted">Unit / apartment / suite number <span class="font-normal text-oz-muted">(optional)</span></label>
+              <label for="order-customer-unit" class="block text-xs font-semibold text-oz-muted">Unit / apartment / suite number *</label>
               <input id="order-customer-unit" name="address-line2" type="text" autocomplete="address-line2" maxlength="80" placeholder="e.g. Unit 5, Apartment 12" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
             </div>
-            <div class="space-y-1.5">
-              <label for="order-customer-suburb" class="block text-xs font-semibold text-oz-muted">Suburb / town *</label>
-              <input id="order-customer-suburb" name="address-level2" type="text" autocomplete="address-level2" maxlength="100" placeholder="Suburb or town" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
-            </div>
-            <div class="grid grid-cols-2 gap-3">
-              <div class="space-y-1.5">
-                <label for="order-customer-state" class="block text-xs font-semibold text-oz-muted">State *</label>
-                <input id="order-customer-state" name="address-level1" type="text" autocomplete="address-level1" maxlength="40" placeholder="e.g. NSW" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
-              </div>
-              <div class="space-y-1.5">
-                <label for="order-customer-postcode" class="block text-xs font-semibold text-oz-muted">Postcode *</label>
-                <input id="order-customer-postcode" name="postal-code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 2000" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
-              </div>
-            </div>
-            <p id="address-validation-message" class="hidden text-xs text-red-700" role="alert">Please enter your street address, suburb, state and 4-digit postcode.</p>
+            <p id="address-validation-message" class="hidden text-xs text-red-700" role="alert">Please enter your street address and unit / apartment / suite number.</p>
           </div>
           
         </div>
