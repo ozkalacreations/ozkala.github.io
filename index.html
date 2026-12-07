@@ -843,12 +843,13 @@
           </div>
           <div class="space-y-1.5">
             <label for="order-customer-phone" class="block text-xs font-semibold text-oz-muted">Phone number *</label>
-            <input id="order-customer-phone" name="tel" type="tel" autocomplete="tel" required maxlength="40" placeholder="Your contact number" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            <input id="order-customer-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" autocapitalize="off" spellcheck="false" required maxlength="40" placeholder="Your contact number" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
           </div>
           <div id="order-address-wrap" class="space-y-1.5 hidden">
             <label for="order-customer-address" class="block text-xs font-semibold text-oz-muted">Shipping address *</label>
             <input id="order-customer-address" name="street-address" type="text" autocomplete="street-address" autocapitalize="words" spellcheck="false" maxlength="500" placeholder="Start typing your street address..." aria-autocomplete="list" aria-controls="address-suggestions" aria-expanded="false" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
             <div id="address-suggestions" class="address-suggestions hidden" role="listbox" aria-label="Address suggestions"></div>
+            <p class="text-[10px] text-oz-muted mt-1">Address data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline">OpenStreetMap contributors</a>.</p>
             
             <p id="address-validation-message" class="hidden text-xs text-red-700" role="alert">Please enter a complete shipping address (at least 8 characters and two words).</p>
           </div>

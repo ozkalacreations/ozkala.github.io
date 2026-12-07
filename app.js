@@ -1483,28 +1483,83 @@
     return '';
   }
 
-  // Geoapify address autocomplete. Manual entry remains available if the service
-  // is unavailable or the desired rural/new address is not indexed yet.
+  // Address suggestions: Geoapify first, Photon (OpenStreetMap data) as fallback.
+  // Nominatim's public endpoint is deliberately not used for autocomplete because
+  // its usage policy explicitly prohibits client-side autocomplete.
   const addressField = document.getElementById('order-customer-address');
   const addressSuggestions = document.getElementById('address-suggestions');
   let addressLookupTimer = null;
   let addressLookupController = null;
   let selectedGeoapifyAddress = '';
+  let addressRequestSequence = 0;
+  let addressActiveIndex = -1;
 
   function hideAddressSuggestions() {
     if (!addressSuggestions || !addressField) return;
     addressSuggestions.classList.add('hidden');
     addressSuggestions.replaceChildren();
     addressField.setAttribute('aria-expanded', 'false');
+    addressActiveIndex = -1;
   }
 
-  function formatGeoapifyAddress(properties) {
+  function formatAddressProperties(properties = {}) {
     if (properties.formatted) return properties.formatted;
-    const streetLine = [properties.housenumber, properties.street || properties.name]
-      .filter(Boolean).filter((value, index, values) => values.indexOf(value) === index).join(' ');
-    const locality = properties.suburb || properties.district || properties.city || properties.town || properties.village;
+    const streetName = properties.street || properties.name || '';
+    const streetLine = [properties.housenumber, streetName]
+      .filter(Boolean)
+      .filter((value, index, values) => values.indexOf(value) === index)
+      .join(' ');
+    const locality = properties.suburb || properties.district || properties.city ||
+      properties.town || properties.village || properties.county || '';
     return [streetLine, locality, properties.state, properties.postcode, properties.country]
-      .filter(Boolean).filter((value, index, values) => values.indexOf(value) === index).join(', ');
+      .filter(Boolean)
+      .filter((value, index, values) => values.indexOf(value) === index)
+      .join(', ');
+  }
+
+  function renderAddressSuggestions(items, provider, query, sequence) {
+    if (!addressField || !addressSuggestions ||
+        addressField.value.trim() !== query || sequence !== addressRequestSequence) return;
+
+    const unique = [];
+    const seen = new Set();
+    items.forEach(item => {
+      const properties = item.properties || item;
+      const formatted = formatAddressProperties(properties);
+      if (formatted && !seen.has(formatted.toLowerCase())) {
+        seen.add(formatted.toLowerCase());
+        unique.push(formatted);
+      }
+    });
+
+    addressSuggestions.replaceChildren();
+    if (!unique.length) {
+      const empty = document.createElement('div');
+      empty.className = 'address-suggestion address-suggestion-status';
+      empty.setAttribute('role', 'status');
+      empty.textContent = 'No matching suggestions. You can still enter your address manually.';
+      addressSuggestions.appendChild(empty);
+      addressSuggestions.classList.remove('hidden');
+      addressField.setAttribute('aria-expanded', 'true');
+      return;
+    }
+
+    unique.slice(0, 6).forEach(value => {
+      const option = document.createElement('button');
+      option.type = 'button';
+      option.className = 'address-suggestion';
+      option.setAttribute('role', 'option');
+      option.setAttribute('aria-selected', 'false');
+      option.textContent = value;
+      // mousedown prevents the input losing focus before the selection is applied.
+      option.addEventListener('mousedown', event => event.preventDefault());
+      option.addEventListener('click', () => chooseGeoapifyAddress(value));
+      addressSuggestions.appendChild(option);
+    });
+
+    addressSuggestions.classList.remove('hidden');
+    addressField.setAttribute('aria-expanded', 'true');
+    addressField.dataset.addressProvider = provider;
   }
 
   function chooseGeoapifyAddress(value) {
@@ -1513,71 +1568,143 @@
     selectedGeoapifyAddress = value;
     hideAddressSuggestions();
     addressField.dispatchEvent(new Event('input', { bubbles: true }));
-    addressField.focus();
+    addressField.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+
+  async function fetchGeoapifySuggestions(query, signal) {
+    const params = new URLSearchParams({
+      text: query,
+      filter: 'countrycode:au',
+      limit: '6',
+      lang: 'en',
+      format: 'json',
+      apiKey: GEOAPIFY_API_KEY
+    });
+    const response = await fetch(
+      `https://api.geoapify.com/v1/geocode/autocomplete?${params.toString()}`,
+      { signal, headers: { Accept: 'application/json' } }
+    );
+    if (!response.ok) {
+      let detail = '';
+      try {
+        const errorBody = await response.json();
+        detail = errorBody.message || errorBody.error || '';
+      } catch (_) {}
+      throw new Error(`Geoapify HTTP ${response.status}${detail ? `: ${detail}` : ''}`);
+    }
+    const data = await response.json();
+    if (data.statusCode && data.statusCode >= 400) {
+      throw new Error(data.message || `Geoapify status ${data.statusCode}`);
+    }
+    return Array.isArray(data.results) ? data.results
+      : Array.isArray(data.features) ? data.features : [];
+  }
+
+  async function fetchPhotonSuggestions(query, signal) {
+    const params = new URLSearchParams({
+      q: `${query}, Australia`,
+      limit: '6',
+      lang: 'en'
+    });
+    const response = await fetch(
+      `https://photon.komoot.io/api/?${params.toString()}`,
+      { signal, headers: { Accept: 'application/geo+json, application/json' } }
+    );
+    if (!response.ok) throw new Error(`OpenStreetMap Photon HTTP ${response.status}`);
+    const data = await response.json();
+    return Array.isArray(data.features) ? data.features : [];
   }
 
   addressField?.addEventListener('input', () => {
     const query = addressField.value.trim();
-    if (query === selectedGeoapifyAddress) { saveCheckoutState(); hideAddressSuggestions(); return; }
+    if (query === selectedGeoapifyAddress) {
+      saveCheckoutState();
+      hideAddressSuggestions();
+      return;
+    }
     selectedGeoapifyAddress = '';
     saveCheckoutState();
     hideAddressSuggestions();
     if (addressLookupTimer) clearTimeout(addressLookupTimer);
     if (addressLookupController) addressLookupController.abort();
-    if (query.length < 4 || !addressSuggestions) return;
-    if (!GEOAPIFY_API_KEY || GEOAPIFY_API_KEY === 'YOUR_GEOAPIFY_API_KEY') {
-      console.info('Add a Geoapify API key to enable address suggestions. Manual address entry remains available.');
-      return;
-    }
+    const sequence = ++addressRequestSequence;
+    if (query.length < 3 || !addressSuggestions) return;
 
     addressLookupTimer = setTimeout(async () => {
       addressLookupController = new AbortController();
+      const { signal } = addressLookupController;
+      let primaryError = null;
       try {
-        const params = new URLSearchParams({
-          text: query,
-          filter: 'countrycode:au',
-          limit: '6',
-          lang: 'en',
-          format: 'json',
-          apiKey: GEOAPIFY_API_KEY
-        });
-        const url = `https://api.geoapify.com/v1/geocode/autocomplete?${params.toString()}`;
-        const response = await fetch(url, {
-          signal: addressLookupController.signal,
-          headers: { Accept: 'application/json' }
-        });
-        if (!response.ok) throw new Error(`Geoapify returned ${response.status}`);
-        const data = await response.json();
-        const results = Array.isArray(data.results) ? data.results
-          : Array.isArray(data.features) ? data.features
-          : [];
-        if (!results.length && data.statusCode) throw new Error(data.message || `Geoapify returned ${data.statusCode}`);
-        const matches = results
-          .map(result => formatGeoapifyAddress(result.properties || result))
-          .filter(Boolean);
-        const uniqueMatches = [...new Set(matches)].slice(0, 6);
-        if (!uniqueMatches.length || addressField.value.trim() !== query) return;
-        addressSuggestions.replaceChildren();
-        uniqueMatches.forEach(value => {
-          const option = document.createElement('button');
-          option.type = 'button';
-          option.className = 'address-suggestion';
-          option.setAttribute('role', 'option');
-          option.textContent = value;
-          option.addEventListener('click', () => chooseGeoapifyAddress(value));
-          addressSuggestions.appendChild(option);
-        });
-        addressSuggestions.classList.remove('hidden');
-        addressField.setAttribute('aria-expanded', 'true');
+        if (GEOAPIFY_API_KEY && GEOAPIFY_API_KEY !== 'YOUR_GEOAPIFY_API_KEY') {
+          const geoResults = await fetchGeoapifySuggestions(query, signal);
+          if (geoResults.length) {
+            renderAddressSuggestions(geoResults, 'Geoapify', query, sequence);
+            return;
+          }
+        } else {
+          primaryError = new Error('Geoapify API key is not configured.');
+        }
       } catch (error) {
-        if (error.name !== 'AbortError') console.warn('Geoapify address lookup unavailable; manual address entry remains enabled.', error);
+        if (error.name === 'AbortError') return;
+        primaryError = error;
+        console.warn('Geoapify autocomplete unavailable; trying OpenStreetMap Photon.', error);
       }
-    }, 350);
+
+      try {
+        const photonResults = await fetchPhotonSuggestions(query, signal);
+        renderAddressSuggestions(photonResults, 'OpenStreetMap Photon', query, sequence);
+      } catch (error) {
+        if (error.name === 'AbortError') return;
+        console.warn('OpenStreetMap Photon autocomplete unavailable.', error);
+        if (addressField.value.trim() === query && sequence === addressRequestSequence) {
+          addressSuggestions.replaceChildren();
+          const status = document.createElement('div');
+          status.className = 'address-suggestion address-suggestion-status';
+          status.setAttribute('role', 'status');
+          status.textContent = 'Address suggestions are temporarily unavailable. Please enter your address manually.';
+          addressSuggestions.appendChild(status);
+          addressSuggestions.classList.remove('hidden');
+          addressField.setAttribute('aria-expanded', 'true');
+        }
+      }
+    }, 450);
   });
 
   addressField?.addEventListener('keydown', event => {
-    if (event.key === 'Escape') hideAddressSuggestions();
+    if (!addressSuggestions || addressSuggestions.classList.contains('hidden')) {
+      if (event.key === 'Escape') hideAddressSuggestions();
+      return;
+    }
+    const options = [...addressSuggestions.querySelectorAll('button[role="option"]')];
+    if (event.key === 'Escape') {
+      hideAddressSuggestions();
+    } else if (event.key === 'ArrowDown' && options.length) {
+      event.preventDefault();
+      addressActiveIndex = Math.min(addressActiveIndex + 1, options.length - 1);
+      options.forEach((option, index) => option.setAttribute('aria-selected', String(index === addressActiveIndex)));
+      options[addressActiveIndex].focus();
+    }
   });
+
+  addressSuggestions?.addEventListener('keydown', event => {
+    const options = [...addressSuggestions.querySelectorAll('button[role="option"]')];
+    const current = options.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const next = event.key === 'ArrowDown'
+        ? Math.min(current + 1, options.length - 1)
+        : Math.max(current - 1, 0);
+      options[next]?.focus();
+      options.forEach((option, index) => option.setAttribute('aria-selected', String(index === next)));
+    } else if (event.key === 'Enter' && current >= 0) {
+      event.preventDefault();
+      options[current].click();
+    } else if (event.key === 'Escape') {
+      hideAddressSuggestions();
+      addressField?.focus();
+    }
+  });
+
   document.addEventListener('click', event => {
     if (!event.target.closest('#order-address-wrap')) hideAddressSuggestions();
   });
