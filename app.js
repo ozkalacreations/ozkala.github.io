@@ -9,7 +9,7 @@
 
   // Geoapify address autocomplete. Create a free key at https://myprojects.geoapify.com/
   // Replace the placeholder, then restrict the key to your storefront's HTTP referrer(s).
-  const GEOAPIFY_API_KEY = '0a257e06de04562b0bda8ab4d821079';
+  const GEOAPIFY_API_KEY = '90a257e06de04562b0bda8ab4d821079';
 
   // Google Apps Script web app endpoint for order submissions.
   const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyfP809l2Q3yVHODWF_Q9mU6zy4GbyWL-zOfoVYATDqZ3AVGxZC43E67Hh-daDtNemm/exec';
@@ -1215,6 +1215,10 @@
           email: fieldValue('order-customer-email'),
           phone: fieldValue('order-customer-phone'),
           address: fieldValue('order-customer-address'),
+          unit: fieldValue('order-customer-unit'),
+          suburb: fieldValue('order-customer-suburb'),
+          state: fieldValue('order-customer-state'),
+          postcode: fieldValue('order-customer-postcode'),
           note: fieldValue('order-note')
         },
         fulfilment: fieldValue('fulfilment-method'),
@@ -1236,6 +1240,10 @@
       'order-customer-email': customer.email,
       'order-customer-phone': customer.phone,
       'order-customer-address': customer.address,
+      'order-customer-unit': customer.unit,
+      'order-customer-suburb': customer.suburb,
+      'order-customer-state': customer.state,
+      'order-customer-postcode': customer.postcode,
       'order-note': customer.note,
       'fulfilment-method': saved.fulfilment,
       'payment-method': saved.paymentMethod
@@ -1254,7 +1262,10 @@
     const addressWrap = document.getElementById('order-address-wrap');
     const addressInput = document.getElementById('order-customer-address');
     if (addressWrap) addressWrap.classList.toggle('hidden', fulfilment !== 'shipping');
-    if (addressInput) addressInput.required = fulfilment === 'shipping';
+    ['order-customer-address', 'order-customer-suburb', 'order-customer-state', 'order-customer-postcode'].forEach(id => {
+      const field = document.getElementById(id);
+      if (field) field.required = fulfilment === 'shipping';
+    });
   }
 
   function clearSavedCheckoutState() {
@@ -1457,7 +1468,10 @@
       if (cashOption) cashOption.disabled = fulfilment === 'shipping';
     }
     if (addressWrap) addressWrap.classList.toggle('hidden', fulfilment !== 'shipping');
-    if (addressInput) addressInput.required = fulfilment === 'shipping';
+    ['order-customer-address', 'order-customer-suburb', 'order-customer-state', 'order-customer-postcode'].forEach(id => {
+      const field = document.getElementById(id);
+      if (field) field.required = fulfilment === 'shipping';
+    });
     saveCheckoutState();
     renderCart();
   });
@@ -1468,7 +1482,8 @@
 
   // Save checkout details as the customer types or changes a selection.
   ['order-customer-name', 'order-customer-email', 'order-customer-phone',
-   'order-customer-address', 'order-note', 'payment-method'].forEach(id => {
+   'order-customer-address', 'order-customer-unit', 'order-customer-suburb',
+   'order-customer-state', 'order-customer-postcode', 'order-note', 'payment-method'].forEach(id => {
     const field = document.getElementById(id);
     field?.addEventListener('input', () => { field.setCustomValidity(''); saveCheckoutState(); });
     field?.addEventListener('change', saveCheckoutState);
@@ -1483,136 +1498,67 @@
     return '';
   }
 
-  // Address suggestions: Geoapify first, Photon (OpenStreetMap data) as fallback.
-  // Nominatim's public endpoint is deliberately not used for autocomplete because
-  // its usage policy explicitly prohibits client-side autocomplete.
+  // Geoapify-only autocomplete. Enter unit/apartment numbers separately.
   const addressField = document.getElementById('order-customer-address');
   const addressSuggestions = document.getElementById('address-suggestions');
   let addressLookupTimer = null;
   let addressLookupController = null;
   let selectedGeoapifyAddress = '';
-  let addressRequestSequence = 0;
-  let addressActiveIndex = -1;
+  let geoapifySuggestionRecords = [];
 
   function hideAddressSuggestions() {
     if (!addressSuggestions || !addressField) return;
     addressSuggestions.classList.add('hidden');
     addressSuggestions.replaceChildren();
+    geoapifySuggestionRecords = [];
     addressField.setAttribute('aria-expanded', 'false');
-    addressActiveIndex = -1;
   }
 
-  function formatAddressProperties(properties = {}) {
-    if (properties.formatted) return properties.formatted;
-    const streetName = properties.street || properties.name || '';
-    const streetLine = [properties.housenumber, streetName]
-      .filter(Boolean)
-      .filter((value, index, values) => values.indexOf(value) === index)
-      .join(' ');
-    const locality = properties.suburb || properties.district || properties.city ||
-      properties.town || properties.village || properties.county || '';
-    return [streetLine, locality, properties.state, properties.postcode, properties.country]
-      .filter(Boolean)
-      .filter((value, index, values) => values.indexOf(value) === index)
-      .join(', ');
+  function getGeoapifyProperties(result) {
+    return result?.properties || result || {};
   }
 
-  function renderAddressSuggestions(items, provider, query, sequence) {
-    if (!addressField || !addressSuggestions ||
-        addressField.value.trim() !== query || sequence !== addressRequestSequence) return;
-
-    const unique = [];
-    const seen = new Set();
-    items.forEach(item => {
-      const properties = item.properties || item;
-      const formatted = formatAddressProperties(properties);
-      if (formatted && !seen.has(formatted.toLowerCase())) {
-        seen.add(formatted.toLowerCase());
-        unique.push(formatted);
-      }
-    });
-
-    addressSuggestions.replaceChildren();
-    if (!unique.length) {
-      const empty = document.createElement('div');
-      empty.className = 'address-suggestion address-suggestion-status';
-      empty.setAttribute('role', 'status');
-      empty.textContent = 'No matching suggestions. You can still enter your address manually.';
-      addressSuggestions.appendChild(empty);
-      addressSuggestions.classList.remove('hidden');
-      addressField.setAttribute('aria-expanded', 'true');
-      return;
-    }
-
-    unique.slice(0, 6).forEach(value => {
-      const option = document.createElement('button');
-      option.type = 'button';
-      option.className = 'address-suggestion';
-      option.setAttribute('role', 'option');
-      option.setAttribute('aria-selected', 'false');
-      option.textContent = value;
-      // mousedown prevents the input losing focus before the selection is applied.
-      option.addEventListener('mousedown', event => event.preventDefault());
-      option.addEventListener('click', () => chooseGeoapifyAddress(value));
-      addressSuggestions.appendChild(option);
-    });
-
-    addressSuggestions.classList.remove('hidden');
-    addressField.setAttribute('aria-expanded', 'true');
-    addressField.dataset.addressProvider = provider;
+  function getStreetLine(properties) {
+    const street = properties.street || properties.road || properties.name || '';
+    const number = properties.housenumber || properties.house_number || '';
+    return [number, street].filter(Boolean).join(' ').trim();
   }
 
-  function chooseGeoapifyAddress(value) {
-    if (!addressField) return;
-    addressField.value = value;
-    selectedGeoapifyAddress = value;
+  function getSuburb(properties) {
+    return properties.suburb || properties.district || properties.city ||
+      properties.town || properties.village || properties.municipality || '';
+  }
+
+  function formatGeoapifySuggestion(properties) {
+    return [getStreetLine(properties), getSuburb(properties), properties.state,
+      properties.postcode, properties.country]
+      .filter(Boolean).filter((value, index, values) => values.indexOf(value) === index).join(', ');
+  }
+
+  function chooseGeoapifyAddress(index) {
+    const properties = geoapifySuggestionRecords[index];
+    if (!properties || !addressField) return;
+
+    addressField.value = getStreetLine(properties);
+    const suburbField = document.getElementById('order-customer-suburb');
+    const stateField = document.getElementById('order-customer-state');
+    const postcodeField = document.getElementById('order-customer-postcode');
+
+    if (suburbField) suburbField.value = getSuburb(properties);
+    if (stateField) stateField.value = properties.state || '';
+    if (postcodeField) postcodeField.value = String(properties.postcode || '').replace(/\D/g, '').slice(0, 4);
+
+    selectedGeoapifyAddress = addressField.value.trim();
     hideAddressSuggestions();
-    addressField.dispatchEvent(new Event('input', { bubbles: true }));
-    addressField.dispatchEvent(new Event('change', { bubbles: true }));
-  }
 
-  async function fetchGeoapifySuggestions(query, signal) {
-    const params = new URLSearchParams({
-      text: query,
-      filter: 'countrycode:au',
-      limit: '6',
-      lang: 'en',
-      format: 'json',
-      apiKey: GEOAPIFY_API_KEY
+    [addressField, suburbField, stateField, postcodeField].forEach(field => {
+      if (!field) return;
+      field.setCustomValidity('');
+      field.dispatchEvent(new Event('input', { bubbles: true }));
+      field.dispatchEvent(new Event('change', { bubbles: true }));
     });
-    const response = await fetch(
-      `https://api.geoapify.com/v1/geocode/autocomplete?${params.toString()}`,
-      { signal, headers: { Accept: 'application/json' } }
-    );
-    if (!response.ok) {
-      let detail = '';
-      try {
-        const errorBody = await response.json();
-        detail = errorBody.message || errorBody.error || '';
-      } catch (_) {}
-      throw new Error(`Geoapify HTTP ${response.status}${detail ? `: ${detail}` : ''}`);
-    }
-    const data = await response.json();
-    if (data.statusCode && data.statusCode >= 400) {
-      throw new Error(data.message || `Geoapify status ${data.statusCode}`);
-    }
-    return Array.isArray(data.results) ? data.results
-      : Array.isArray(data.features) ? data.features : [];
-  }
-
-  async function fetchPhotonSuggestions(query, signal) {
-    const params = new URLSearchParams({
-      q: `${query}, Australia`,
-      limit: '6',
-      lang: 'en'
-    });
-    const response = await fetch(
-      `https://photon.komoot.io/api/?${params.toString()}`,
-      { signal, headers: { Accept: 'application/geo+json, application/json' } }
-    );
-    if (!response.ok) throw new Error(`OpenStreetMap Photon HTTP ${response.status}`);
-    const data = await response.json();
-    return Array.isArray(data.features) ? data.features : [];
+    addressField.focus();
+    saveCheckoutState();
   }
 
   addressField?.addEventListener('input', () => {
@@ -1625,83 +1571,95 @@
     selectedGeoapifyAddress = '';
     saveCheckoutState();
     hideAddressSuggestions();
+
     if (addressLookupTimer) clearTimeout(addressLookupTimer);
     if (addressLookupController) addressLookupController.abort();
-    const sequence = ++addressRequestSequence;
-    if (query.length < 3 || !addressSuggestions) return;
+    if (query.length < 4 || !addressSuggestions) return;
+
+    if (!GEOAPIFY_API_KEY || GEOAPIFY_API_KEY === 'YOUR_GEOAPIFY_API_KEY') {
+      console.info('Geoapify API key is not configured. Manual address entry remains available.');
+      return;
+    }
 
     addressLookupTimer = setTimeout(async () => {
       addressLookupController = new AbortController();
-      const { signal } = addressLookupController;
-      let primaryError = null;
       try {
-        if (GEOAPIFY_API_KEY && GEOAPIFY_API_KEY !== 'YOUR_GEOAPIFY_API_KEY') {
-          const geoResults = await fetchGeoapifySuggestions(query, signal);
-          if (geoResults.length) {
-            renderAddressSuggestions(geoResults, 'Geoapify', query, sequence);
-            return;
-          }
-        } else {
-          primaryError = new Error('Geoapify API key is not configured.');
-        }
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-        primaryError = error;
-        console.warn('Geoapify autocomplete unavailable; trying OpenStreetMap Photon.', error);
-      }
+        const params = new URLSearchParams({
+          text: query, filter: 'countrycode:au', limit: '6', lang: 'en',
+          format: 'json', apiKey: GEOAPIFY_API_KEY
+        });
+        const response = await fetch(
+          `https://api.geoapify.com/v1/geocode/autocomplete?${params.toString()}`,
+          { signal: addressLookupController.signal, headers: { Accept: 'application/json' } }
+        );
+        if (!response.ok) throw new Error(`Geoapify returned ${response.status}`);
 
-      try {
-        const photonResults = await fetchPhotonSuggestions(query, signal);
-        renderAddressSuggestions(photonResults, 'OpenStreetMap Photon', query, sequence);
-      } catch (error) {
-        if (error.name === 'AbortError') return;
-        console.warn('OpenStreetMap Photon autocomplete unavailable.', error);
-        if (addressField.value.trim() === query && sequence === addressRequestSequence) {
-          addressSuggestions.replaceChildren();
-          const status = document.createElement('div');
-          status.className = 'address-suggestion address-suggestion-status';
-          status.setAttribute('role', 'status');
-          status.textContent = 'Address suggestions are temporarily unavailable. Please enter your address manually.';
-          addressSuggestions.appendChild(status);
+        const data = await response.json();
+        const results = Array.isArray(data.results) ? data.results
+          : Array.isArray(data.features) ? data.features : [];
+        if (!results.length && data.statusCode) {
+          throw new Error(data.message || `Geoapify returned ${data.statusCode}`);
+        }
+
+        const seen = new Set();
+        const unique = [];
+        results.forEach(result => {
+          const properties = getGeoapifyProperties(result);
+          const countryCode = String(properties.countrycode || '').toLowerCase();
+          if (countryCode && countryCode !== 'au') return;
+          const label = formatGeoapifySuggestion(properties);
+          if (!label || seen.has(label)) return;
+          seen.add(label);
+          unique.push({ properties, label });
+        });
+
+        if (addressField.value.trim() !== query) return;
+        addressSuggestions.replaceChildren();
+        geoapifySuggestionRecords = unique.slice(0, 6).map(item => item.properties);
+        geoapifySuggestionRecords.forEach((properties, index) => {
+          const option = document.createElement('button');
+          option.type = 'button';
+          option.className = 'address-suggestion';
+          option.setAttribute('role', 'option');
+          option.textContent = unique[index].label;
+          option.addEventListener('mousedown', event => event.preventDefault());
+          option.addEventListener('click', () => chooseGeoapifyAddress(index));
+          addressSuggestions.appendChild(option);
+        });
+
+        if (geoapifySuggestionRecords.length) {
           addressSuggestions.classList.remove('hidden');
           addressField.setAttribute('aria-expanded', 'true');
+        } else {
+          hideAddressSuggestions();
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') {
+          console.warn('Geoapify address lookup unavailable; manual address entry remains enabled.', error);
         }
       }
-    }, 450);
+    }, 350);
   });
 
   addressField?.addEventListener('keydown', event => {
-    if (!addressSuggestions || addressSuggestions.classList.contains('hidden')) {
-      if (event.key === 'Escape') hideAddressSuggestions();
-      return;
-    }
-    const options = [...addressSuggestions.querySelectorAll('button[role="option"]')];
-    if (event.key === 'Escape') {
-      hideAddressSuggestions();
-    } else if (event.key === 'ArrowDown' && options.length) {
-      event.preventDefault();
-      addressActiveIndex = Math.min(addressActiveIndex + 1, options.length - 1);
-      options.forEach((option, index) => option.setAttribute('aria-selected', String(index === addressActiveIndex)));
-      options[addressActiveIndex].focus();
+    if (event.key === 'Escape') hideAddressSuggestions();
+    if (event.key === 'ArrowDown' && addressSuggestions && !addressSuggestions.classList.contains('hidden')) {
+      const first = addressSuggestions.querySelector('.address-suggestion');
+      if (first) { event.preventDefault(); first.focus(); }
     }
   });
 
   addressSuggestions?.addEventListener('keydown', event => {
-    const options = [...addressSuggestions.querySelectorAll('button[role="option"]')];
-    const current = options.indexOf(document.activeElement);
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    const options = [...addressSuggestions.querySelectorAll('.address-suggestion')];
+    const index = options.indexOf(document.activeElement);
+    if (event.key === 'ArrowDown' && options.length) {
+      event.preventDefault(); options[(index + 1) % options.length].focus();
+    } else if (event.key === 'ArrowUp' && options.length) {
       event.preventDefault();
-      const next = event.key === 'ArrowDown'
-        ? Math.min(current + 1, options.length - 1)
-        : Math.max(current - 1, 0);
-      options[next]?.focus();
-      options.forEach((option, index) => option.setAttribute('aria-selected', String(index === next)));
-    } else if (event.key === 'Enter' && current >= 0) {
-      event.preventDefault();
-      options[current].click();
+      if (index <= 0) addressField?.focus();
+      else options[index - 1].focus();
     } else if (event.key === 'Escape') {
-      hideAddressSuggestions();
-      addressField?.focus();
+      hideAddressSuggestions(); addressField?.focus();
     }
   });
 
@@ -1734,7 +1692,13 @@
     const name = getValue('order-customer-name');
     const email = getValue('order-customer-email');
     const phone = getValue('order-customer-phone');
-    const address = getValue('order-customer-address');
+    const streetAddress = getValue('order-customer-address');
+    const unitNumber = getValue('order-customer-unit');
+    const suburb = getValue('order-customer-suburb');
+    const state = getValue('order-customer-state');
+    const postcode = getValue('order-customer-postcode');
+    const address = [unitNumber, streetAddress, suburb, state, postcode, 'Australia']
+      .filter(Boolean).join(', ');
     const paymentMethod = getValue('payment-method') || 'Cash on Pickup';
     const note = getValue('order-note');
 
@@ -1764,16 +1728,25 @@
       return;
     }
     if (fulfilment === 'shipping') {
-      const addressParts = address.split(/[\s,]+/).filter(Boolean);
-      if (address.length < 8 || addressParts.length < 2) {
-        showToast('Please enter a complete shipping address (street and suburb).');
-        const addressField = document.getElementById('order-customer-address');
-        addressField?.setCustomValidity('Enter a complete address with at least 8 characters and two words.');
-        addressField?.reportValidity();
-        addressField?.focus();
-        return;
+      const requiredAddressFields = [
+        ['order-customer-address', 'Enter your street address.'],
+        ['order-customer-suburb', 'Enter your suburb or town.'],
+        ['order-customer-state', 'Enter your state.'],
+        ['order-customer-postcode', 'Enter a valid 4-digit Australian postcode.']
+      ];
+      for (const [id, message] of requiredAddressFields) {
+        const field = document.getElementById(id);
+        const value = field?.value?.trim() || '';
+        const invalidPostcode = id === 'order-customer-postcode' && !/^\d{4}$/.test(value);
+        if (!value || invalidPostcode) {
+          showToast(message);
+          field?.setCustomValidity(message);
+          field?.reportValidity();
+          field?.focus();
+          return;
+        }
+        field?.setCustomValidity('');
       }
-      document.getElementById('order-customer-address')?.setCustomValidity('');
     }
     if (fulfilment === 'shipping' && paymentMethod === 'Cash on Pickup') {
       showToast('Cash on Pickup is only available for pickup orders.');
@@ -1854,7 +1827,8 @@
       await Promise.all(cart.map(item => deletePortraitPhoto(item.photoKey)));
       cart.length = 0;
       ['order-note', 'order-customer-name', 'order-customer-email',
-       'order-customer-phone', 'order-customer-address'].forEach((id) => {
+       'order-customer-phone', 'order-customer-address', 'order-customer-unit',
+       'order-customer-suburb', 'order-customer-state', 'order-customer-postcode'].forEach((id) => {
         const field = document.getElementById(id);
         if (field) field.value = '';
       });
@@ -1863,9 +1837,11 @@
       const paymentSelect = document.getElementById('payment-method');
       if (paymentSelect) paymentSelect.value = 'Cash on Pickup';
       const addressWrap = document.getElementById('order-address-wrap');
-      const addressInput = document.getElementById('order-customer-address');
       if (addressWrap) addressWrap.classList.add('hidden');
-      if (addressInput) addressInput.required = false;
+      ['order-customer-address', 'order-customer-suburb', 'order-customer-state', 'order-customer-postcode'].forEach(id => {
+        const field = document.getElementById(id);
+        if (field) field.required = false;
+      });
       const cashOption = paymentSelect?.querySelector('option[value="Cash on Pickup"]');
       if (cashOption) cashOption.disabled = false;
       renderCart();

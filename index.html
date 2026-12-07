@@ -767,7 +767,6 @@
 
       <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-oz-cream/65">
         <p>© 2026 OzKala Creations Australia. All rights reserved.</p>
-        <p class="text-[10px] text-oz-cream/50">Address data: <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer" class="underline">Powered by Geoapify</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline">© OpenStreetMap contributors</a></p>
 
       </div>
     </div>
@@ -843,15 +842,33 @@
           </div>
           <div class="space-y-1.5">
             <label for="order-customer-phone" class="block text-xs font-semibold text-oz-muted">Phone number *</label>
-            <input id="order-customer-phone" name="tel" type="tel" inputmode="tel" autocomplete="tel" autocapitalize="off" spellcheck="false" required maxlength="40" placeholder="Your contact number" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            <input id="order-customer-phone" name="tel" type="tel" autocomplete="tel" required maxlength="40" placeholder="Your contact number" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
           </div>
-          <div id="order-address-wrap" class="space-y-1.5 hidden">
-            <label for="order-customer-address" class="block text-xs font-semibold text-oz-muted">Shipping address *</label>
-            <input id="order-customer-address" name="street-address" type="text" autocomplete="street-address" autocapitalize="words" spellcheck="false" maxlength="500" placeholder="Start typing your street address..." aria-autocomplete="list" aria-controls="address-suggestions" aria-expanded="false" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
-            <div id="address-suggestions" class="address-suggestions hidden" role="listbox" aria-label="Address suggestions"></div>
-            <p class="text-[10px] text-oz-muted mt-1">Address data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline">OpenStreetMap contributors</a>.</p>
-            
-            <p id="address-validation-message" class="hidden text-xs text-red-700" role="alert">Please enter a complete shipping address (at least 8 characters and two words).</p>
+          <div id="order-address-wrap" class="space-y-2.5 hidden">
+            <div class="space-y-1.5">
+              <label for="order-customer-address" class="block text-xs font-semibold text-oz-muted">Street address *</label>
+              <input id="order-customer-address" name="address-line1" type="text" autocomplete="address-line1" autocapitalize="words" spellcheck="false" maxlength="200" placeholder="Start typing your street address..." aria-autocomplete="list" aria-controls="address-suggestions" aria-expanded="false" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+              <div id="address-suggestions" class="address-suggestions hidden" role="listbox" aria-label="Address suggestions"></div>
+            </div>
+            <div class="space-y-1.5">
+              <label for="order-customer-unit" class="block text-xs font-semibold text-oz-muted">Unit / apartment / suite number <span class="font-normal text-oz-muted">(optional)</span></label>
+              <input id="order-customer-unit" name="address-line2" type="text" autocomplete="address-line2" maxlength="80" placeholder="e.g. Unit 5, Apartment 12" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            </div>
+            <div class="space-y-1.5">
+              <label for="order-customer-suburb" class="block text-xs font-semibold text-oz-muted">Suburb / town *</label>
+              <input id="order-customer-suburb" name="address-level2" type="text" autocomplete="address-level2" maxlength="100" placeholder="Suburb or town" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label for="order-customer-state" class="block text-xs font-semibold text-oz-muted">State *</label>
+                <input id="order-customer-state" name="address-level1" type="text" autocomplete="address-level1" maxlength="40" placeholder="e.g. NSW" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+              </div>
+              <div class="space-y-1.5">
+                <label for="order-customer-postcode" class="block text-xs font-semibold text-oz-muted">Postcode *</label>
+                <input id="order-customer-postcode" name="postal-code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="4" pattern="[0-9]{4}" placeholder="e.g. 2000" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
+              </div>
+            </div>
+            <p id="address-validation-message" class="hidden text-xs text-red-700" role="alert">Please enter your street address, suburb, state and 4-digit postcode.</p>
           </div>
           
         </div>
