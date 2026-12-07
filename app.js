@@ -12,7 +12,7 @@
   const GEOAPIFY_API_KEY = '0a257e06de04562b0bda8ab4d821079';
 
   // Google Apps Script web app endpoint for order submissions.
-  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx9_nYqtMTDee6Aab2F2J9fwLsSQMHbhknSh2gXDuGWQhBm4fdjONbZ7WRN4r9gDSji/exec';
+  const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyfP809l2Q3yVHODWF_Q9mU6zy4GbyWL-zOfoVYATDqZ3AVGxZC43E67Hh-daDtNemm/exec';
   const PRODUCT_CODES = {
     'ankhi-jhyal-key-hanger': 'OZ-WD-001',
     'pagoda-desk-figurine': 'OZ-WD-002',
@@ -732,7 +732,7 @@
             ${p.hasSizes?`<div class="product-option-group"><label class="product-option-label" for="detail-size">Portrait size</label><select id="detail-size" class="product-detail-select">${PORTRAIT_SIZES.map(s=>`<option value="${s.id}" ${size===s.id?'selected':''}>${s.label}${s.deltaAUD?` (+${formatPrice(s.deltaAUD)})`:''}</option>`).join('')}</select></div>`:''}
             ${p.materials.length>1?`<div class="product-option-group"><span class="product-option-label">Material: ${material().name}</span><div class="product-option-buttons">${p.materials.map((m,i)=>`<button type="button" data-detail-material="${i}" class="${i===materialIndex?'is-selected':''}"><i style="background:${m.hex}"></i>${m.name}</button>`).join('')}</div></div>`:`<p class="product-detail-material">Material: ${material().name}</p>`}
             ${p.artType !== 'portrait' ? `<div class="product-option-group"><label class="product-option-label" for="detail-engraving">Engraving text <span class="product-option-note">(optional · max ${FREE_TEXT_CHAR_LIMIT} characters)</span></label><input id="detail-engraving" class="product-detail-input" maxlength="${FREE_TEXT_CHAR_LIMIT}" value="${escapeHTML(engraving)}" placeholder="Add a name, date or short message" /></div>` : ''}
-            ${p.artType === 'portrait' ? `<div class="product-option-group portrait-upload-detail"><label class="product-option-label" for="detail-portrait-photo">Upload portrait photograph <span class="product-option-note">(required · JPG, PNG or WebP · up to 8 MB)</span></label><input id="detail-portrait-photo" type="file" accept="image/jpeg,image/png,image/webp" class="product-detail-input" /><p id="detail-portrait-photo-status" class="product-option-note" aria-live="polite">${selectedPortraitPhoto ? `Selected: ${escapeHTML(selectedPortraitPhoto.name)}` : 'Choose the photo you would like OzKala to engrave. It will be uploaded to OzKala’s private Google Drive when you submit your order.'}</p></div>` : ''}
+            ${p.artType === 'portrait' ? `<div class="product-option-group portrait-upload-detail"><label class="product-option-label" for="detail-portrait-photo">Upload portrait photograph <span class="product-option-note">(required · JPG, PNG or WebP · up to 8 MB)</span></label><input id="detail-portrait-photo" type="file" accept="image/jpeg,image/png,image/webp" class="product-detail-input" /><p id="detail-portrait-photo-status" class="product-option-note" aria-live="polite">${selectedPortraitPhoto ? `Selected: ${escapeHTML(selectedPortraitPhoto.name)}` : ''}</p></div>` : ''}
             <div class="product-purchase-row">
               <div class="product-quantity-control"><button type="button" id="detail-qty-minus" aria-label="Decrease quantity">−</button><span id="detail-qty">${quantity}</span><button type="button" id="detail-qty-plus" aria-label="Increase quantity">+</button></div>
               <button type="button" id="detail-add" class="product-add-button" ${p.inStock?'':'disabled'}>Add to bag · ${formatPrice(price()*quantity)}</button>
@@ -757,7 +757,7 @@
         const file=e.target.files?.[0]||null;
         selectedPortraitPhoto=null;
         const status=host.querySelector('#detail-portrait-photo-status');
-        if(!file){ if(status) status.textContent='Choose the photo you would like OzKala to engrave.'; return; }
+        if(!file){ if(status) status.textContent=''; return; }
         if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
           e.target.value=''; if(status) status.textContent='Please choose a JPG, PNG or WebP image.'; showToast('Unsupported photo format.'); return;
         }
@@ -1548,13 +1548,12 @@
         });
         if (!response.ok) throw new Error(`Geoapify returned ${response.status}`);
         const data = await response.json();
-        const features = data.features || data.results || [];
-        const matches = features
-          .filter(feature => {
-            const props = feature.properties || feature;
-            return String(props.country_code || props.countrycode || '').toLowerCase() === 'au';
-          })
-          .map(feature => formatGeoapifyAddress(feature.properties || feature))
+        const results = Array.isArray(data.results) ? data.results
+          : Array.isArray(data.features) ? data.features
+          : [];
+        if (!results.length && data.statusCode) throw new Error(data.message || `Geoapify returned ${data.statusCode}`);
+        const matches = results
+          .map(result => formatGeoapifyAddress(result.properties || result))
           .filter(Boolean);
         const uniqueMatches = [...new Set(matches)].slice(0, 6);
         if (!uniqueMatches.length || addressField.value.trim() !== query) return;
@@ -1577,15 +1576,7 @@
   });
 
   addressField?.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      hideAddressSuggestions();
-    } else if (event.key === 'Enter' && addressSuggestions && !addressSuggestions.classList.contains('hidden')) {
-      const firstOption = addressSuggestions.querySelector('.address-suggestion');
-      if (firstOption) {
-        event.preventDefault();
-        chooseGeoapifyAddress(firstOption.textContent || '');
-      }
-    }
+    if (event.key === 'Escape') hideAddressSuggestions();
   });
   document.addEventListener('click', event => {
     if (!event.target.closest('#order-address-wrap')) hideAddressSuggestions();
@@ -1987,19 +1978,6 @@
   document.getElementById('mobile-menu-btn')?.addEventListener('click', openMobileDrawer);
   document.getElementById('mobile-drawer-close')?.addEventListener('click', closeMobileDrawer);
   document.getElementById('mobile-drawer-backdrop')?.addEventListener('click', closeMobileDrawer);
-
-  document.getElementById('newsletter-form')?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const input = document.getElementById('newsletter-email');
-    const subject = encodeURIComponent('OzKala Creations newsletter subscription');
-    const body = encodeURIComponent(`Please add this email address to the OzKala Creations mailing list: ${input.value}`);
-    window.location.href = `mailto:hello@ozkalacreations.com.au?subject=${subject}&body=${body}`;
-    const fb = document.getElementById('newsletter-feedback');
-    if (fb) {
-      fb.textContent = 'Your email app should open with a subscription request. Send the email to complete your request.';
-      fb.classList.remove('hidden');
-    }
-  });
 
   document.getElementById('contact-page-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();

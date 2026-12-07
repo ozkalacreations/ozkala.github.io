@@ -698,32 +698,6 @@
 
   </main>
 
-  <!-- 4. NEWSLETTER SIGNUP SECTION -->
-  <section aria-label="Newsletter Signup" class="py-16 sm:py-20 bg-oz-sand border-t border-oz-border">
-    <div class="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-oz-cream border border-oz-border mx-auto mb-5 flex items-center justify-center text-oz-copper shadow-xs">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z"/>
-        </svg>
-      </div>
-      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-oz-walnut">
-        Join the OzKala Studio List
-      </h2>
-      <p class="mt-2.5 text-sm sm:text-base text-oz-muted">
-        Receive 10% off your first custom laser-engraved gift plus early access to limited seasonal drops.
-      </p>
-
-      <form id="newsletter-form" class="mt-7 flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
-        <label for="newsletter-email" class="sr-only">Email address</label>
-        <input id="newsletter-email" type="email" required placeholder="Enter your email address" class="flex-1 px-4 py-3.5 rounded-xl bg-oz-cream border border-oz-border text-oz-walnut placeholder:text-oz-muted/70 text-sm focus:outline-none focus:border-oz-copper transition" />
-        <button type="submit" class="px-7 py-3.5 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition shadow-sm">
-          Subscribe
-        </button>
-      </form>
-      <p id="newsletter-feedback" class="hidden mt-3 text-sm font-medium text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl py-2.5 px-4 max-w-lg mx-auto"></p>
-    </div>
-  </section>
-
   <!-- 5. FOOTER -->
   <footer class="bg-oz-walnut text-oz-cream/85 pt-14 pb-10 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -793,6 +767,7 @@
 
       <div class="pt-8 flex flex-col md:flex-row items-center justify-between gap-5 text-xs text-oz-cream/65">
         <p>© 2026 OzKala Creations Australia. All rights reserved.</p>
+        <p class="text-[10px] text-oz-cream/50">Address data: <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer" class="underline">Powered by Geoapify</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline">© OpenStreetMap contributors</a></p>
 
       </div>
     </div>
@@ -872,12 +847,12 @@
           </div>
           <div id="order-address-wrap" class="space-y-1.5 hidden">
             <label for="order-customer-address" class="block text-xs font-semibold text-oz-muted">Shipping address *</label>
-            <input id="order-customer-address" name="street-address" type="text" autocomplete="street-address" maxlength="500" placeholder="Start typing your street address..." aria-autocomplete="list" aria-controls="address-suggestions" aria-expanded="false" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper" />
+            <input id="order-customer-address" name="street-address" type="text" autocomplete="street-address" autocapitalize="words" spellcheck="false" maxlength="500" placeholder="Start typing your street address..." aria-autocomplete="list" aria-controls="address-suggestions" aria-expanded="false" class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
             <div id="address-suggestions" class="address-suggestions hidden" role="listbox" aria-label="Address suggestions"></div>
-            <p class="text-[11px] leading-relaxed text-oz-muted">Address suggestions powered by <a href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer" class="underline">Geoapify</a> and © OpenStreetMap contributors. You can also enter your address manually.</p>
+            
             <p id="address-validation-message" class="hidden text-xs text-red-700" role="alert">Please enter a complete shipping address (at least 8 characters and two words).</p>
           </div>
-          <p class="text-[11px] leading-relaxed text-oz-muted">Your bag and checkout details are saved in this browser so they remain after a refresh. Avoid using this feature on a shared or public device.</p>
+          
         </div>
         <div class="space-y-1.5">
           <label for="fulfilment-method" class="block text-xs font-semibold text-oz-muted">Pickup / shipping method *</label>

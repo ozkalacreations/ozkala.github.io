@@ -125,6 +125,6 @@ Note: The browser submits the order using a no-cors request, so the storefront c
 2. In `app.js`, replace `YOUR_GEOAPIFY_API_KEY` in the `GEOAPIFY_API_KEY` constant with your key.
 3. In Geoapify project settings, restrict the key to your live storefront origin (HTTP referrer) and any local development origin you use. Do not leave the key unrestricted.
 4. Publish the updated files. Address suggestions are filtered to Australia, delayed until the customer pauses typing, and limited to six results. Manual address entry remains available if the API is unavailable.
-5. Keep the visible Geoapify and OpenStreetMap attribution in the checkout. The free plan currently includes 3,000 credits per day; autocomplete requests consume credits, so usage is subject to Geoapify's current limits and terms.
+5. Keep the visible Geoapify and OpenStreetMap attribution in the site footer. The free plan currently includes 3,000 credits per day; autocomplete requests consume credits, so usage is subject to Geoapify's current limits and terms.
 
 The Geoapify key is used in the browser, so it is not a secret. Protect it with HTTP-referrer restrictions and monitor usage in the Geoapify dashboard.
