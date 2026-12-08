@@ -21,7 +21,15 @@
     'heritage-bookmark': 'OZ-WC-003',
     'custom-photo-keychain': 'OZ-KM-001',
     'fridge-magnet-keepsake': 'OZ-KM-002',
-    'family-photo-portrait': 'OZ-PK-001'
+    'family-photo-portrait': 'OZ-PK-001',
+    'personalised-car-charm': 'OZ-WC-004',
+    'custom-bookmark': 'OZ-WC-005',
+    'personalised-keychain': 'OZ-KM-003',
+    'personalised-fridge-magnet': 'OZ-KM-004',
+    'personalised-key-hanger': 'OZ-WD-003',
+    'personalised-desk-figurine': 'OZ-WD-004',
+    'coasters': 'OZ-WD-005',
+    'personalised-coasters': 'OZ-WD-006'
   };
 
   /**
@@ -97,17 +105,17 @@
     'wall-desk-decor': {
       title: 'Wall & Desk Decor',
       desc: 'Laser-cut 3mm basswood plywood key hangers, desk & dashboard figurines, and architectural plaques inspired by Himalayan timbercraft.',
-      subtypes: ['Key Hangers', 'Desk & Dashboard Figurines', 'Plaques & Signs']
+      subtypes: ['Key Hangers', 'Desk & Dashboard Figurines', 'Coasters', 'Plaques & Signs']
     },
     'wearables-charms': {
       title: 'Wearables & Charms',
       desc: 'Featherlight 3mm basswood plywood earrings, rear-view car charms, and page-marking bookmarks.',
-      subtypes: ['Earrings', 'Car Charms', 'Bookmarks']
+      subtypes: ['Earrings', 'Car Charms', 'Personalised Car Charms', 'Bookmarks', 'Personalised Bookmarks']
     },
     'keychains-magnets': {
       title: 'Keychains & Magnets',
-      desc: 'Everyday carry 3mm basswood plywood keychains and magnetic keepsakes personalised with names, dates, or Devanagari script.',
-      subtypes: ['Keychains', 'Fridge Magnets']
+      desc: 'Everyday carry 3mm basswood plywood keychains and magnetic keepsakes, with separate personalised versions available.',
+      subtypes: ['Keychains', 'Personalised Keychains', 'Fridge Magnets', 'Personalised Fridge Magnets']
     },
     'portraits-keepsakes': {
       title: 'Portraits & Keepsakes',
@@ -119,15 +127,28 @@
       desc: 'All OzKala Creations 3mm basswood plywood pieces in one place. Filter by occasion, product type, availability, or price.',
       subtypes: [
         'Key Hangers',
+        'Personalised Key Hangers',
         'Desk & Dashboard Figurines',
+        'Personalised Desk & Dashboard Figurines',
+        'Coasters',
+        'Personalised Coasters',
         'Plaques & Signs',
         'Earrings',
         'Car Charms',
+        'Personalised Car Charms',
         'Bookmarks',
+        'Personalised Bookmarks',
         'Keychains',
+        'Personalised Keychains',
         'Fridge Magnets',
+        'Personalised Fridge Magnets',
         'Portraits'
       ]
+    },
+    'personalised-gifts': {
+      title: 'Personalised Gifts',
+      desc: 'Thoughtful keepsakes made uniquely yours with custom text engraving or a personalised portrait photo.',
+      subtypes: ['Personalised Car Charms', 'Personalised Bookmarks', 'Personalised Keychains', 'Personalised Fridge Magnets', 'Personalised Key Hangers', 'Personalised Desk & Dashboard Figurines', 'Personalised Coasters', 'Portraits']
     }
   };
 
@@ -152,7 +173,7 @@
       occasions: ['Housewarming', 'Dashain', 'Tihar'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'key-hanger',
-      description: 'Intricate Newari lattice key hanger crafted from 3mm basswood plywood with 5 brass hooks and custom engraved nameplate.'
+      description: 'Intricate Newari lattice key hanger crafted from 3mm basswood plywood with 5 brass hooks and a ready-made decorative nameplate.'
     },
     {
       id: 'himalayan-car-charm',
@@ -203,7 +224,7 @@
       occasions: ["Father's Day", 'Anniversary', 'Rakshya Bandhan', 'Bhaitika'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'keychain',
-      description: 'Pocket-sized 3mm basswood plywood keepsake keychain with stainless split ring and custom text.'
+      description: 'Pocket-sized 3mm basswood plywood keepsake keychain with stainless split ring and ready-made decorative engraving.'
     },
     {
       id: 'fridge-magnet-keepsake',
@@ -254,7 +275,7 @@
       occasions: ['Graduation', 'Birthday', 'Bhaitika', 'Rakshya Bandhan'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'bookmark',
-      description: 'Slim 3mm basswood plywood bookmark with tassel and personalised inscription.'
+      description: 'Slim 3mm basswood plywood bookmark with tassel and ready-made decorative engraving.'
     },
     {
       id: 'family-photo-portrait',
@@ -275,6 +296,67 @@
       description: 'Photo-grade 0.05mm laser-engraved 3mm basswood plywood portrait with stand and custom caption.'
     }
   ];
+
+  // Separate standard designs from customer-personalised versions.
+  // New personalised variants initially inherit the matching standard product price.
+  const productById = id => PRODUCTS.find(product => product.id === id);
+  const addPersonalisedVariant = (sourceId, id, title, productType) => {
+    const source = productById(sourceId);
+    PRODUCTS.push({
+      ...source,
+      id,
+      title,
+      productType,
+      isPersonalised: true,
+      defaultPreviewText: 'YOUR TEXT',
+      description: `${source.description} Available with your own custom engraving (up to ${FREE_TEXT_CHAR_LIMIT} characters).`
+    });
+  };
+  PRODUCTS.forEach(product => {
+    product.isPersonalised = product.artType === 'portrait';
+  });
+  addPersonalisedVariant('himalayan-car-charm', 'personalised-car-charm', 'Personalised Car Charm', 'Personalised Car Charms');
+  addPersonalisedVariant('heritage-bookmark', 'custom-bookmark', 'Custom Bookmark', 'Personalised Bookmarks');
+  addPersonalisedVariant('custom-photo-keychain', 'personalised-keychain', 'Personalised Keychain', 'Personalised Keychains');
+  addPersonalisedVariant('fridge-magnet-keepsake', 'personalised-fridge-magnet', 'Personalised Fridge Magnet', 'Personalised Fridge Magnets');
+  addPersonalisedVariant('ankhi-jhyal-key-hanger', 'personalised-key-hanger', 'Personalised Key Hanger', 'Personalised Key Hangers');
+  addPersonalisedVariant('pagoda-desk-figurine', 'personalised-desk-figurine', 'Personalised Desk & Dashboard Figurine', 'Personalised Desk & Dashboard Figurines');
+  PRODUCTS.push({
+    id: 'coasters',
+    title: 'Basswood Coasters',
+    image: 'images/wall-desk-decor/coasters-placeholder.svg',
+    darkImage: null,
+    category: 'wall-desk-decor',
+    productType: 'Coasters',
+    priceAUD: 18.99,
+    compareAtAUD: null,
+    sale: false,
+    inStock: true,
+    isPersonalised: false,
+    defaultPreviewText: '',
+    occasions: ['Housewarming', "Mother's Day", "Father's Day", 'Birthday'],
+    materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+    artType: 'coaster',
+    description: 'Decorative 3mm basswood plywood coasters featuring ready-made designs.'
+  });
+  PRODUCTS.push({
+    id: 'personalised-coasters',
+    title: 'Personalised Coasters',
+    image: 'images/wall-desk-decor/personalised-coasters-placeholder.svg',
+    darkImage: null,
+    category: 'wall-desk-decor',
+    productType: 'Personalised Coasters',
+    priceAUD: 18.99,
+    compareAtAUD: null,
+    sale: false,
+    inStock: true,
+    isPersonalised: true,
+    defaultPreviewText: 'YOUR TEXT',
+    occasions: ['Housewarming', "Mother's Day", "Father's Day", 'Birthday', 'Anniversary'],
+    materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+    artType: 'coaster',
+    description: `3mm basswood plywood coasters personalised with a name, date or short message (up to ${FREE_TEXT_CHAR_LIMIT} characters). Customer photo uploads are not available for coasters.`
+  });
 
   function getLaserProductSVG(artType, baseHex, finish, customText) {
     const isDark = finish === 'dark';
@@ -325,7 +407,7 @@
   const ANNOUNCEMENTS = [
     'Custom Laser Engraving & Gifts · Handcrafted in Sydney · Ships Australia-wide →',
     'Natural Engraving ($0) or Dark Deep-Burn (+$5 AUD) · Digital Proof Included →',
-    'Dashain, Tihar, Bhaitika & Rakshya Bandhan Keepsakes · Free Pickup or $11.99 Standard Shipping →'
+    'Dashain, Tihar, Bhaitika & Rakshya Bandhan Keepsakes · Free Shipping on Orders Over $100 →'
   ];
   let announceIdx = 0;
 
@@ -467,8 +549,12 @@
   function addCardToCart(productId) {
     const p = PRODUCTS.find(x => x.id === productId);
     if (!p) return;
-    if (p.artType === 'portrait') {
+    if (p.artType === 'portrait' || p.id === 'personalised-coasters') {
       openProductPage(productId);
+      return;
+    }
+    if (!p.isPersonalised) {
+      addToCart({ productId, finish: 'natural', size: null, material: p.materials[0].name, engravingText: '', occasion: '', qty: 1 });
       return;
     }
     const st = getCardState(productId);
@@ -612,6 +698,7 @@
           </div>
         </div>
         <div class="product-card-copy">
+          ${p.isPersonalised ? '<span class="product-personalise-badge">Personalise Me</span>' : ''}
           <span class="product-card-title">${p.title}</span>
           <p class="product-card-code">Product code: ${code}</p>
           <p class="product-card-price">${formatPrice(p.priceAUD)}</p>
@@ -696,6 +783,7 @@
     const state = getCardState(p.id);
     let finish = state.finish || 'natural', size = state.size || 'small';
     let engraving = (state.text || '').slice(0, FREE_TEXT_CHAR_LIMIT);
+    let coasterArtwork = state.coasterArtwork || 'Floral motif';
     let occasion = '', quantity = 1, materialIndex = 0, photoIndex = 0;
     let selectedPortraitPhoto = null;
 
@@ -725,13 +813,14 @@
             <p id="detail-price" class="product-detail-price">${formatPrice(price())}</p>
             <p class="product-detail-stock">${p.inStock?'Available to order':'Currently unavailable'}</p>
             <p class="product-detail-description">${p.description}</p>
-            <div class="product-option-group">
+            ${p.isPersonalised ? `<div class="product-option-group">
               <span class="product-option-label">Engraving finish</span>
               <div class="product-option-buttons">${ENGRAVING_FINISHES.map(f=>`<button type="button" data-detail-finish="${f.id}" class="${finish===f.id?'is-selected':''}">${f.label} <small>${f.badge}</small></button>`).join('')}</div>
-            </div>
+            </div>` : ''}
             ${p.hasSizes?`<div class="product-option-group"><label class="product-option-label" for="detail-size">Portrait size</label><select id="detail-size" class="product-detail-select">${PORTRAIT_SIZES.map(s=>`<option value="${s.id}" ${size===s.id?'selected':''}>${s.label}${s.deltaAUD?` (+${formatPrice(s.deltaAUD)})`:''}</option>`).join('')}</select></div>`:''}
             ${p.materials.length>1?`<div class="product-option-group"><span class="product-option-label">Material: ${material().name}</span><div class="product-option-buttons">${p.materials.map((m,i)=>`<button type="button" data-detail-material="${i}" class="${i===materialIndex?'is-selected':''}"><i style="background:${m.hex}"></i>${m.name}</button>`).join('')}</div></div>`:`<p class="product-detail-material">Material: ${material().name}</p>`}
-            ${p.artType !== 'portrait' ? `<div class="product-option-group"><label class="product-option-label" for="detail-engraving">Engraving text <span class="product-option-note">(optional · max ${FREE_TEXT_CHAR_LIMIT} characters)</span></label><input id="detail-engraving" class="product-detail-input" maxlength="${FREE_TEXT_CHAR_LIMIT}" value="${escapeHTML(engraving)}" placeholder="Add a name, date or short message" /></div>` : ''}
+            ${p.id === 'personalised-coasters' ? `<div class="product-option-group"><label class="product-option-label" for="detail-coaster-artwork">Artwork design</label><select id="detail-coaster-artwork" class="product-detail-select"><option ${coasterArtwork==='Floral motif'?'selected':''}>Floral motif</option><option ${coasterArtwork==='Mandala motif'?'selected':''}>Mandala motif</option><option ${coasterArtwork==='Himalayan motif'?'selected':''}>Himalayan motif</option><option ${coasterArtwork==='Geometric motif'?'selected':''}>Geometric motif</option><option ${coasterArtwork==='No artwork'?'selected':''}>No artwork</option></select><p class="product-option-note">Choose a ready-made engraved artwork style. Customer photo uploads are available for personalised portraits only.</p></div>` : ''}
+            ${p.isPersonalised && p.artType !== 'portrait' ? `<div class="product-option-group"><label class="product-option-label" for="detail-engraving">Engraving text <span class="product-option-note">(optional · max ${FREE_TEXT_CHAR_LIMIT} characters)</span></label><input id="detail-engraving" class="product-detail-input" maxlength="${FREE_TEXT_CHAR_LIMIT}" value="${escapeHTML(engraving)}" placeholder="Add a name, date or short message" /></div>` : ''}
             ${p.artType === 'portrait' ? `<div class="product-option-group portrait-upload-detail"><label class="product-option-label" for="detail-portrait-photo">Upload portrait photograph <span class="product-option-note">(required · JPG, PNG or WebP · up to 8 MB)</span></label><input id="detail-portrait-photo" type="file" accept="image/jpeg,image/png,image/webp" class="product-detail-input" /><p id="detail-portrait-photo-status" class="product-option-note" aria-live="polite">${selectedPortraitPhoto ? `Selected: ${escapeHTML(selectedPortraitPhoto.name)}` : ''}</p></div>` : ''}
             <div class="product-purchase-row">
               <div class="product-quantity-control"><button type="button" id="detail-qty-minus" aria-label="Decrease quantity">−</button><span id="detail-qty">${quantity}</span><button type="button" id="detail-qty-plus" aria-label="Increase quantity">+</button></div>
@@ -753,6 +842,7 @@
       host.querySelector('#detail-next')?.addEventListener('click',()=>{photoIndex=(photoIndex+1)%gallery.length;paint();});
       host.querySelector('#detail-size')?.addEventListener('change',e=>{size=e.target.value;state.size=size;updatePrice();});
       host.querySelector('#detail-engraving')?.addEventListener('input',e=>{engraving=e.target.value.slice(0,FREE_TEXT_CHAR_LIMIT);state.text=engraving;});
+      host.querySelector('#detail-coaster-artwork')?.addEventListener('change',e=>{coasterArtwork=e.target.value;state.coasterArtwork=coasterArtwork;});
       host.querySelector('#detail-portrait-photo')?.addEventListener('change',e=>{
         const file=e.target.files?.[0]||null;
         selectedPortraitPhoto=null;
@@ -775,7 +865,7 @@
           await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:'',occasion:'',qty:quantity,portraitPhoto:selectedPortraitPhoto});
           return;
         }
-        await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:engraving.trim(),occasion,qty:quantity});
+        await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:p.id === 'personalised-coasters' ? `Artwork: ${coasterArtwork}${engraving.trim() ? ` | Text: ${engraving.trim()}` : ''}` : (p.isPersonalised ? engraving.trim() : ''),occasion,qty:quantity});
       });
 
       const galleryNode=host.querySelector('#product-detail-gallery');
@@ -1113,7 +1203,9 @@
     syncDesktopControlsFromDrawer();
     const baseList = currentRoute === 'catalog'
       ? PRODUCTS
-      : PRODUCTS.filter(p => p.category === currentRoute);
+      : currentRoute === 'personalised-gifts'
+        ? PRODUCTS.filter(p => p.isPersonalised)
+        : PRODUCTS.filter(p => p.category === currentRoute);
 
     document.getElementById('count-in-stock').textContent = `(${baseList.filter(p => p.inStock).length})`;
     document.getElementById('count-out-stock').textContent = `(${baseList.filter(p => !p.inStock).length})`;
@@ -1433,7 +1525,7 @@
 
     document.getElementById('cart-subtotal').textContent = formatPrice(subtotalAUD);
     const fulfilment = document.getElementById('fulfilment-method')?.value || '';
-    const shippingCost = fulfilment === 'shipping' ? 11.99 : 0;
+    const shippingCost = fulfilment === 'shipping' ? (subtotalAUD >= 100 ? 0 : 11.99) : 0;
     document.getElementById('cart-shipping-cost').textContent = fulfilment === 'pickup'
       ? 'Free' : fulfilment === 'shipping' ? formatPrice(shippingCost) : 'Select an option';
     document.getElementById('cart-total').textContent = fulfilment
@@ -1971,7 +2063,7 @@
     const policies = {
       shipping: {
         title: 'Australia-Wide Shipping Policy',
-        body: 'All custom laser-engraved orders are handcrafted in Sydney. Local pickup is free and standard Australia-wide shipping is $11.99 AUD. Your order is a request until we reply to confirm the items, total and collection or delivery arrangements. For bank transfer orders, payment details are provided privately after confirmation.'
+        body: 'All custom laser-engraved orders are handcrafted in Sydney. Local pickup is free. Standard Australia-wide shipping is $11.99 AUD on orders under $100, and shipping is free on orders of $100 or more. Your order is a request until we reply to confirm the items, total and collection or delivery arrangements. For bank transfer orders, payment details are provided privately after confirmation.'
       },
       refund: {
         title: 'Digital Proof & Refund Policy',
