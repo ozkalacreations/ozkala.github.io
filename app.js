@@ -18,7 +18,7 @@
     'pagoda-desk-figurine': 'OZ-WD-002',
     'himalayan-car-charm': 'OZ-WC-001',
     'botanical-wood-earrings': 'OZ-WC-002',
-    'heritage-bookmark': 'OZ-WC-003',
+    'om-mani-padme-hum-bookmark': 'OZ-WC-003',
     'custom-photo-keychain': 'OZ-KM-001',
     'fridge-magnet-keepsake': 'OZ-KM-002',
     'family-photo-portrait': 'OZ-PK-001',
@@ -261,13 +261,13 @@
       description: 'Freestanding layered 3mm basswood plywood figurine designed for desks, shelves, or car dashboards.'
     },
     {
-      id: 'heritage-bookmark',
-      title: 'Carved Pillar Engraved Bookmark',
-      image: 'images/wearables-charms/heritage-bookmark-placeholder.svg',
+      id: 'om-mani-padme-hum-bookmark',
+      title: 'Om Mani Padme Hum Engraved Bookmark',
+      image: 'images/wearables-charms/om-mani-padme-hum.JPG',
       darkImage: null,
       category: 'wearables-charms',
       productType: 'Bookmarks',
-      priceAUD: 19.99,
+      priceAUD: 9.99,
       compareAtAUD: null,
       sale: false,
       inStock: true,
@@ -275,7 +275,7 @@
       occasions: ['Graduation', 'Birthday', 'Bhaitika', 'Rakshya Bandhan'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'bookmark',
-      description: 'Slim 3mm basswood plywood bookmark with tassel and ready-made decorative engraving.'
+      description: 'Bring a moment of stillness to every page. Crafted from smooth natural wood and deeply engraved with the sacred Om Mani Padme Hum mantra in Tibetan script alongside a blooming lotus, finished with a rich green braided tassel.'
     },
     {
       id: 'family-photo-portrait',
@@ -316,7 +316,7 @@
     product.isPersonalised = product.artType === 'portrait';
   });
   addPersonalisedVariant('himalayan-car-charm', 'personalised-car-charm', 'Personalised Car Charm', 'Personalised Car Charms');
-  addPersonalisedVariant('heritage-bookmark', 'custom-bookmark', 'Custom Bookmark', 'Personalised Bookmarks');
+  addPersonalisedVariant('om-mani-padme-hum-bookmark', 'custom-bookmark', 'Custom Bookmark', 'Personalised Bookmarks');
   addPersonalisedVariant('custom-photo-keychain', 'personalised-keychain', 'Personalised Keychain', 'Personalised Keychains');
   addPersonalisedVariant('fridge-magnet-keepsake', 'personalised-fridge-magnet', 'Personalised Fridge Magnet', 'Personalised Fridge Magnets');
   addPersonalisedVariant('ankhi-jhyal-key-hanger', 'personalised-key-hanger', 'Personalised Key Hanger', 'Personalised Key Hangers');
