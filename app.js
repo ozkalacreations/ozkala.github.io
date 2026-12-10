@@ -905,8 +905,8 @@
           <div class="product-detail-info">
             <button type="button" id="detail-share" class="product-share-icon-button" aria-label="Share this product" title="Share this product">
               <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <path d="M10 22v16a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4V22" />
-                <path d="M24 29V5M14 15 24 5l10 10" />
+                <path d="M24 27V5M15 14l9-9 9 9" />
+                <path d="M17 18H12a5 5 0 0 0-5 5v15a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V23a5 5 0 0 0-5-5h-5" />
               </svg>
             </button>
             <p class="product-detail-brand">OzKala Creations</p>
