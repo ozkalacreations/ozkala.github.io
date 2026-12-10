@@ -166,3 +166,11 @@ The Geoapify key is used in the browser, so it is not a secret. Protect it with 
 - `Personalised Text Coasters` requires engraving text (up to 25 characters).
 - The old artwork-design dropdown has been removed.
 - Collection subtype filters use a shared group, so selecting `Coasters`, `Key Hangers`, `Car Charms`, `Bookmarks`, `Keychains`, or `Fridge Magnets` includes the relevant ready-made and personalised versions where both exist.
+
+
+## Recent storefront updates
+- Product pages include a Share action using native sharing where available, with a copy-link fallback.
+- Collection cards show availability and a stock-aware Quick Add control. Stock is checked again at cart insertion.
+- Personalised products with a choice of text or image engraving use rounded selection pills; photo uploads are attached to order submissions.
+- Bookmark and keychain image/text options are separate product pages with cross-links between the two choices.
+- Product gallery arrow controls are vertically centred within their image frames.
