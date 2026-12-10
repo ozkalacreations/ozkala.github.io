@@ -24,13 +24,13 @@
     'family-photo-portrait': 'OZ-PK-001',
     'personalised-car-charm': 'OZ-WC-004',
     'custom-bookmark': 'OZ-WC-005',
+    'personalised-bookmark': 'OZ-WC-005',
     'personalised-keychain': 'OZ-KM-003',
     'personalised-fridge-magnet': 'OZ-KM-004',
     'personalised-key-hanger': 'OZ-WD-003',
     'personalised-desk-figurine': 'OZ-WD-004',
     'coasters': 'OZ-WD-005',
-    'personalised-image-coasters': 'OZ-WD-006',
-    'personalised-text-coasters': 'OZ-WD-007'
+    'personalised-coasters': 'OZ-WD-006'
   };
 
   /**
@@ -142,7 +142,7 @@
     'personalised-gifts': {
       title: 'Personalised Gifts',
       desc: 'Thoughtful keepsakes made uniquely yours with custom text engraving or a personalised portrait photo.',
-      subtypes: ['Personalised Car Charms', 'Personalised Bookmarks', 'Personalised Keychains', 'Personalised Fridge Magnets', 'Personalised Key Hangers', 'Personalised Desk & Dashboard Figurines', 'Personalised Image Coasters', 'Personalised Text Coasters', 'Portraits']
+      subtypes: ['Personalised Car Charms', 'Personalised Bookmarks', 'Personalised Keychains', 'Personalised Fridge Magnets', 'Personalised Key Hangers', 'Personalised Desk & Dashboard Figurines', 'Personalised Coasters', 'Portraits']
     }
   };
 
@@ -312,21 +312,17 @@
     product.collectionSubtype = product.productType;
   });
   addPersonalisedVariant('himalayan-car-charm', 'personalised-car-charm', 'Personalised Car Charm', 'Personalised Car Charms');
-  addPersonalisedVariant('heritage-bookmark', 'personalised-text-bookmark', 'Personalised Text Bookmark', 'Personalised Text Bookmarks');
-  addPersonalisedVariant('heritage-bookmark', 'personalised-image-bookmark', 'Personalised Image Bookmark', 'Personalised Image Bookmarks');
-  addPersonalisedVariant('custom-photo-keychain', 'personalised-text-keychain', 'Personalised Text Keychain', 'Personalised Text Keychains');
-  addPersonalisedVariant('custom-photo-keychain', 'personalised-image-keychain', 'Personalised Image Keychain', 'Personalised Image Keychains');
+  addPersonalisedVariant('heritage-bookmark', 'personalised-bookmark', 'Personalised Bookmark', 'Personalised Bookmarks');
+  addPersonalisedVariant('custom-photo-keychain', 'personalised-keychain', 'Personalised Keychain', 'Personalised Keychains');
   addPersonalisedVariant('fridge-magnet-keepsake', 'personalised-fridge-magnet', 'Personalised Fridge Magnet', 'Personalised Fridge Magnets');
   addPersonalisedVariant('ankhi-jhyal-key-hanger', 'personalised-key-hanger', 'Personalised Key Hanger', 'Personalised Key Hangers');
   addPersonalisedVariant('pagoda-desk-figurine', 'personalised-desk-figurine', 'Personalised Desk & Dashboard Figurine', 'Personalised Desk & Dashboard Figurines');
   ['personalised-car-charm','personalised-fridge-magnet','personalised-key-hanger','personalised-desk-figurine'].forEach(id => {
     const p = productById(id); if (p) { p.personalisationMode = true; p.photoUpload = false; p.textPersonalisation = false; }
   });
-  ['personalised-image-bookmark','personalised-image-keychain'].forEach(id => {
-    const p = productById(id); if (p) { p.photoUpload = true; p.textPersonalisation = false; p.relatedChoice = id.includes('bookmark') ? 'personalised-text-bookmark' : 'personalised-text-keychain'; }
-  });
-  ['personalised-text-bookmark','personalised-text-keychain'].forEach(id => {
-    const p = productById(id); if (p) { p.photoUpload = false; p.textPersonalisation = true; p.relatedChoice = id.includes('bookmark') ? 'personalised-image-bookmark' : 'personalised-image-keychain'; }
+  ['personalised-bookmark','personalised-keychain'].forEach(id => {
+    const p = productById(id);
+    if (p) { p.personalisationMode = true; p.photoUpload = false; p.textPersonalisation = false; }
   });
   PRODUCTS.push({
     id: 'coasters',
@@ -347,56 +343,31 @@
     description: 'Decorative 3mm basswood plywood coasters featuring ready-made designs.'
   });
   PRODUCTS.push({
-    id: 'personalised-image-coasters',
-    title: 'Personalised Image Coasters',
-    image: 'images/products/personalised-image-coasters/image-1.svg',
+    id: 'personalised-coasters',
+    title: 'Personalised Coasters',
+    image: 'images/products/personalised-coasters/image-1.svg',
     gallery: [
-      'images/products/personalised-image-coasters/image-1.svg',
-      'images/products/personalised-image-coasters/image-2.svg',
-      'images/products/personalised-image-coasters/image-3.svg'
+      'images/products/personalised-coasters/image-1.svg',
+      'images/products/personalised-coasters/image-2.svg',
+      'images/products/personalised-coasters/image-3.svg'
     ],
     darkImage: null,
     category: 'wall-desk-decor',
-    productType: 'Personalised Image Coasters',
+    productType: 'Personalised Coasters',
     collectionSubtype: 'Coasters',
     priceAUD: 18.99,
     compareAtAUD: null,
     sale: false,
     inStock: true,
     isPersonalised: true,
-    photoUpload: true,
-    relatedChoice: 'personalised-text-coasters',
-    defaultPreviewText: '',
-    occasions: ['Housewarming', "Mother's Day", "Father's Day", 'Birthday', 'Anniversary'],
-    materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
-    artType: 'coaster',
-    description: 'Personalised 3mm basswood plywood coasters engraved with a photo supplied by you.'
-  });
-  PRODUCTS.push({
-    id: 'personalised-text-coasters',
-    title: 'Personalised Text Coasters',
-    image: 'images/products/personalised-text-coasters/image-1.svg',
-    gallery: [
-      'images/products/personalised-text-coasters/image-1.svg',
-      'images/products/personalised-text-coasters/image-2.svg',
-      'images/products/personalised-text-coasters/image-3.svg'
-    ],
-    darkImage: null,
-    category: 'wall-desk-decor',
-    productType: 'Personalised Text Coasters',
-    collectionSubtype: 'Coasters',
-    priceAUD: 18.99,
-    compareAtAUD: null,
-    sale: false,
-    inStock: true,
-    isPersonalised: true,
-    textPersonalisation: true,
-    relatedChoice: 'personalised-image-coasters',
+    personalisationMode: true,
+    photoUpload: false,
+    textPersonalisation: false,
     defaultPreviewText: 'YOUR TEXT',
     occasions: ['Housewarming', "Mother's Day", "Father's Day", 'Birthday', 'Anniversary'],
     materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
     artType: 'coaster',
-    description: `Personalised 3mm basswood plywood coasters engraved with your name, date or short message (up to ${FREE_TEXT_CHAR_LIMIT} characters).`
+    description: 'Personalised 3mm basswood plywood coasters, engraved with your uploaded image or custom text.'
   });
 
   // Every product has its own three replaceable gallery slots. The first image is
@@ -411,16 +382,16 @@
     'heritage-bookmark': 'A slim carved-pillar bookmark with a tassel.',
     'family-photo-portrait': 'A photo-engraved basswood portrait with a display stand and caption.',
     'personalised-car-charm': 'A basswood car charm personalised with your chosen short engraving.',
-    'personalised-text-bookmark': 'A basswood bookmark personalised with a name or short message.',
-    'personalised-image-bookmark': 'A basswood bookmark engraved with your uploaded image.',
-    'personalised-text-keychain': 'A personalised basswood keychain engraved with your chosen text.',
-    'personalised-image-keychain': 'A basswood keychain engraved with your uploaded image.',
+    'personalised-bookmark': 'A basswood bookmark personalised with your chosen text or uploaded image.',
+    
+    'personalised-keychain': 'A basswood keychain personalised with your chosen text or uploaded image.',
+    
     'personalised-fridge-magnet': 'A magnet-backed basswood keepsake with your custom engraving.',
     'personalised-key-hanger': 'A Newari-inspired key hanger with your own short engraved message.',
     'personalised-desk-figurine': 'A layered desk or dashboard figurine with custom engraving.',
     'coasters': 'Ready-made decorative designs on 3mm basswood plywood coasters.',
-    'personalised-image-coasters': 'Coasters engraved with a photo you upload.',
-    'personalised-text-coasters': 'Coasters engraved with your name, date or short message.'
+    'personalised-coasters': 'Basswood coasters personalised with your chosen text or uploaded image.',
+    
   };
   const PRODUCT_LONG_DESCRIPTIONS = {
     'ankhi-jhyal-key-hanger': 'Inspired by traditional Newari window latticework, this 3mm basswood plywood key hanger combines decorative carving with everyday function. It includes five brass hooks and a ready-made decorative nameplate. Choose the finish shown in the product options.',
@@ -432,16 +403,16 @@
     'heritage-bookmark': 'A slim 3mm basswood plywood bookmark featuring a carved-pillar-inspired design and tassel. Its lightweight profile makes it suitable for everyday reading and gifting.',
     'family-photo-portrait': 'Your supplied photograph is converted into a high-detail laser engraving on 3mm basswood plywood. The portrait includes a stand and custom caption, with Small, Medium and Large size options.',
     'personalised-car-charm': 'A lightweight 3mm basswood plywood charm for a rear-view mirror or pendant. Add a name, date or short phrase of up to 25 characters to make it your own.',
-    'personalised-text-bookmark': 'A slim 3mm basswood plywood bookmark with tassel, personalised with your chosen name, date or short phrase of up to 25 characters.',
-    'personalised-image-bookmark': 'A slim 3mm basswood plywood bookmark with tassel, engraved with a customer-supplied JPG, PNG or WebP image attached to the order.',
-    'personalised-text-keychain': 'A compact 3mm basswood plywood keepsake with a stainless split ring. Add your chosen name, date or short message of up to 25 characters.',
-    'personalised-image-keychain': 'A compact 3mm basswood plywood keepsake with a stainless split ring, engraved using an image you upload with your order.',
+    'personalised-bookmark': 'A slim 3mm basswood plywood bookmark with tassel. Choose Text Engraving for a name or short phrase of up to 25 characters, or Image Engraving to upload your own JPG, PNG or WebP image.',
+    
+    'personalised-keychain': 'A compact 3mm basswood plywood keepsake with a stainless split ring. Choose Text Engraving for up to 25 characters or Image Engraving to upload your own image.',
+    
     'personalised-fridge-magnet': 'A magnet-backed 3mm basswood plywood keepsake personalised with a name, date or short message of up to 25 characters.',
     'personalised-key-hanger': 'A Newari-inspired 3mm basswood plywood key hanger with five brass hooks. Add a short personal engraving of up to 25 characters to make the piece your own.',
     'personalised-desk-figurine': 'A freestanding layered 3mm basswood plywood figurine for desks, shelves or dashboards. Add a short custom engraving of up to 25 characters.',
     'coasters': 'These decorative coasters are made from 3mm basswood plywood and feature ready-made engraved designs. This is the ready-made coaster option; choose one of the separate personalised coaster products to supply your own image or text.',
-    'personalised-image-coasters': 'Upload a JPG, PNG or WebP photograph and we will use it as the artwork for your personalised coaster order. The image is attached to your order request and stored privately in the order-specific Google Drive folder.',
-    'personalised-text-coasters': 'Add a name, date or short message of up to 25 characters for laser engraving on your 3mm basswood plywood coasters. The engraving text is included with your order details.'
+    'personalised-coasters': 'Choose Text Engraving for a name, date or short message of up to 25 characters, or Image Engraving to upload a JPG, PNG or WebP image. Uploaded images are attached to your order request and stored privately in the order-specific Google Drive folder.',
+    
   };
   PRODUCTS.forEach(product => {
     if (product.id.includes('bookmark')) product.collectionSubtype = 'Bookmarks';
@@ -806,10 +777,7 @@
           <span class="product-card-title">${p.title}</span>
           <p class="product-card-code">Product code: ${code}</p>
           <p class="product-card-price">${formatPrice(p.priceAUD)}</p>
-          <div class="product-card-actions">
-            <span class="product-card-stock ${p.inStock?'is-available':'is-unavailable'}">${p.inStock?'Available':'Out of stock'}</span>
-            <button type="button" class="product-card-quick-add" data-card-quick-add="${p.id}" ${p.inStock?'':'disabled'}>${p.inStock?'Quick add':'Unavailable'}</button>
-          </div>
+
         </div>
       </article>`;
   }
@@ -935,6 +903,12 @@
             <p class="product-gallery-hint">${gallery.length>1?'Swipe to explore · Tap a thumbnail to view':'Additional gallery images can be added to this product listing'}</p>
           </div>
           <div class="product-detail-info">
+            <button type="button" id="detail-share" class="product-share-icon-button" aria-label="Share this product" title="Share this product">
+              <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path d="M10 22v16a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4V22" />
+                <path d="M24 29V5M14 15 24 5l10 10" />
+              </svg>
+            </button>
             <p class="product-detail-brand">OzKala Creations</p>
             <p class="product-detail-type">${p.productType}</p>
             <h1 class="product-detail-title">${p.title}</h1>
@@ -955,7 +929,7 @@
             <div class="product-purchase-row">
               <div class="product-quantity-control"><button type="button" id="detail-qty-minus" aria-label="Decrease quantity">−</button><span id="detail-qty">${quantity}</span><button type="button" id="detail-qty-plus" aria-label="Increase quantity">+</button></div>
               <button type="button" id="detail-add" class="product-add-button" ${p.inStock?'':'disabled'}>Add to bag · ${formatPrice(price()*quantity)}</button>
-              <button type="button" id="detail-share" class="product-share-button" aria-label="Share this product">Share</button>
+
             </div>
             <div class="product-detail-features"><h2>Product details</h2><p>${escapeHTML(p.longDescription || p.description)}</p><p><strong>Material:</strong> ${material().name}</p><p><strong>Product code:</strong> ${code}</p><p><strong>Suggested occasions:</strong> ${p.occasions.join(' · ')}</p></div>
           </div>
