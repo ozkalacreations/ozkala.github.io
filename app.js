@@ -18,7 +18,7 @@
     'pagoda-desk-figurine': 'OZ-WD-002',
     'himalayan-car-charm': 'OZ-WC-001',
     'botanical-wood-earrings': 'OZ-WC-002',
-    'om-mani-padme-hum-bookmark': 'OZ-WC-003',
+    'heritage-bookmark': 'OZ-WC-003',
     'custom-photo-keychain': 'OZ-KM-001',
     'fridge-magnet-keepsake': 'OZ-KM-002',
     'family-photo-portrait': 'OZ-PK-001',
@@ -29,7 +29,8 @@
     'personalised-key-hanger': 'OZ-WD-003',
     'personalised-desk-figurine': 'OZ-WD-004',
     'coasters': 'OZ-WD-005',
-    'personalised-coasters': 'OZ-WD-006'
+    'personalised-image-coasters': 'OZ-WD-006',
+    'personalised-text-coasters': 'OZ-WD-007'
   };
 
   /**
@@ -110,12 +111,12 @@
     'wearables-charms': {
       title: 'Wearables & Charms',
       desc: 'Featherlight 3mm basswood plywood earrings, rear-view car charms, and page-marking bookmarks.',
-      subtypes: ['Earrings', 'Car Charms', 'Personalised Car Charms', 'Bookmarks', 'Personalised Bookmarks']
+      subtypes: ['Earrings', 'Car Charms', 'Bookmarks']
     },
     'keychains-magnets': {
       title: 'Keychains & Magnets',
       desc: 'Everyday carry 3mm basswood plywood keychains and magnetic keepsakes, with separate personalised versions available.',
-      subtypes: ['Keychains', 'Personalised Keychains', 'Fridge Magnets', 'Personalised Fridge Magnets']
+      subtypes: ['Keychains', 'Fridge Magnets']
     },
     'portraits-keepsakes': {
       title: 'Portraits & Keepsakes',
@@ -127,35 +128,29 @@
       desc: 'All OzKala Creations 3mm basswood plywood pieces in one place. Filter by occasion, product type, availability, or price.',
       subtypes: [
         'Key Hangers',
-        'Personalised Key Hangers',
         'Desk & Dashboard Figurines',
-        'Personalised Desk & Dashboard Figurines',
         'Coasters',
-        'Personalised Coasters',
         'Plaques & Signs',
         'Earrings',
         'Car Charms',
-        'Personalised Car Charms',
         'Bookmarks',
-        'Personalised Bookmarks',
         'Keychains',
-        'Personalised Keychains',
         'Fridge Magnets',
-        'Personalised Fridge Magnets',
         'Portraits'
       ]
     },
     'personalised-gifts': {
       title: 'Personalised Gifts',
       desc: 'Thoughtful keepsakes made uniquely yours with custom text engraving or a personalised portrait photo.',
-      subtypes: ['Personalised Car Charms', 'Personalised Bookmarks', 'Personalised Keychains', 'Personalised Fridge Magnets', 'Personalised Key Hangers', 'Personalised Desk & Dashboard Figurines', 'Personalised Coasters', 'Portraits']
+      subtypes: ['Personalised Car Charms', 'Personalised Bookmarks', 'Personalised Keychains', 'Personalised Fridge Magnets', 'Personalised Key Hangers', 'Personalised Desk & Dashboard Figurines', 'Personalised Image Coasters', 'Personalised Text Coasters', 'Portraits']
     }
   };
 
   /**
-   * Place your product photos inside an `images/` folder next to index.html,
-   * e.g. `images/ankhi-jhyal-key-hanger.jpg`, and set `image` (and optional `darkImage`).
-   * Leave `image: null` to display the built-in laser-engraved basswood preview.
+   * Product photos live in images/products/<product-id>/. Each product has
+   * three gallery slots: main image, alternate angle, and close-up detail.
+   * Add or edit a product's `gallery` array to point at your uploaded JPG,
+   * PNG, or WebP files. The first gallery image is used on collection cards.
    */
   const PRODUCTS = [
     {
@@ -261,13 +256,13 @@
       description: 'Freestanding layered 3mm basswood plywood figurine designed for desks, shelves, or car dashboards.'
     },
     {
-      id: 'om-mani-padme-hum-bookmark',
-      title: 'Om Mani Padme Hum Engraved Bookmark',
-      image: 'images/wearables-charms/om-mani-padme-hum.JPG',
+      id: 'heritage-bookmark',
+      title: 'Carved Pillar Engraved Bookmark',
+      image: 'images/wearables-charms/heritage-bookmark-placeholder.svg',
       darkImage: null,
       category: 'wearables-charms',
       productType: 'Bookmarks',
-      priceAUD: 9.99,
+      priceAUD: 19.99,
       compareAtAUD: null,
       sale: false,
       inStock: true,
@@ -275,7 +270,7 @@
       occasions: ['Graduation', 'Birthday', 'Bhaitika', 'Rakshya Bandhan'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'bookmark',
-      description: 'Bring a moment of stillness to every page. Crafted from smooth natural wood and deeply engraved with the sacred Om Mani Padme Hum mantra in Tibetan script alongside a blooming lotus, finished with a rich green braided tassel.'
+      description: 'Slim 3mm basswood plywood bookmark with tassel and ready-made decorative engraving.'
     },
     {
       id: 'family-photo-portrait',
@@ -314,9 +309,10 @@
   };
   PRODUCTS.forEach(product => {
     product.isPersonalised = product.artType === 'portrait';
+    product.collectionSubtype = product.productType;
   });
   addPersonalisedVariant('himalayan-car-charm', 'personalised-car-charm', 'Personalised Car Charm', 'Personalised Car Charms');
-  addPersonalisedVariant('om-mani-padme-hum-bookmark', 'custom-bookmark', 'Custom Bookmark', 'Personalised Bookmarks');
+  addPersonalisedVariant('heritage-bookmark', 'custom-bookmark', 'Custom Bookmark', 'Personalised Bookmarks');
   addPersonalisedVariant('custom-photo-keychain', 'personalised-keychain', 'Personalised Keychain', 'Personalised Keychains');
   addPersonalisedVariant('fridge-magnet-keepsake', 'personalised-fridge-magnet', 'Personalised Fridge Magnet', 'Personalised Fridge Magnets');
   addPersonalisedVariant('ankhi-jhyal-key-hanger', 'personalised-key-hanger', 'Personalised Key Hanger', 'Personalised Key Hangers');
@@ -340,22 +336,105 @@
     description: 'Decorative 3mm basswood plywood coasters featuring ready-made designs.'
   });
   PRODUCTS.push({
-    id: 'personalised-coasters',
-    title: 'Personalised Coasters',
-    image: 'images/wall-desk-decor/personalised-coasters-placeholder.svg',
+    id: 'personalised-image-coasters',
+    title: 'Personalised Image Coasters',
+    image: 'images/products/personalised-image-coasters/image-1.svg',
+    gallery: [
+      'images/products/personalised-image-coasters/image-1.svg',
+      'images/products/personalised-image-coasters/image-2.svg',
+      'images/products/personalised-image-coasters/image-3.svg'
+    ],
     darkImage: null,
     category: 'wall-desk-decor',
-    productType: 'Personalised Coasters',
+    productType: 'Personalised Image Coasters',
+    collectionSubtype: 'Coasters',
     priceAUD: 18.99,
     compareAtAUD: null,
     sale: false,
     inStock: true,
     isPersonalised: true,
+    photoUpload: true,
+    defaultPreviewText: '',
+    occasions: ['Housewarming', "Mother's Day", "Father's Day", 'Birthday', 'Anniversary'],
+    materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+    artType: 'coaster',
+    description: 'Personalised 3mm basswood plywood coasters engraved with a photo supplied by you.'
+  });
+  PRODUCTS.push({
+    id: 'personalised-text-coasters',
+    title: 'Personalised Text Coasters',
+    image: 'images/products/personalised-text-coasters/image-1.svg',
+    gallery: [
+      'images/products/personalised-text-coasters/image-1.svg',
+      'images/products/personalised-text-coasters/image-2.svg',
+      'images/products/personalised-text-coasters/image-3.svg'
+    ],
+    darkImage: null,
+    category: 'wall-desk-decor',
+    productType: 'Personalised Text Coasters',
+    collectionSubtype: 'Coasters',
+    priceAUD: 18.99,
+    compareAtAUD: null,
+    sale: false,
+    inStock: true,
+    isPersonalised: true,
+    textPersonalisation: true,
     defaultPreviewText: 'YOUR TEXT',
     occasions: ['Housewarming', "Mother's Day", "Father's Day", 'Birthday', 'Anniversary'],
     materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
     artType: 'coaster',
-    description: `3mm basswood plywood coasters personalised with a name, date or short message (up to ${FREE_TEXT_CHAR_LIMIT} characters). Customer photo uploads are not available for coasters.`
+    description: `Personalised 3mm basswood plywood coasters engraved with your name, date or short message (up to ${FREE_TEXT_CHAR_LIMIT} characters).`
+  });
+
+  // Every product has its own three replaceable gallery slots. The first image is
+  // the collection-card image; the remaining two appear in the product detail gallery.
+  const PRODUCT_SHORT_DESCRIPTIONS = {
+    'ankhi-jhyal-key-hanger': 'A Newari-inspired Ankhi Jhyal key hanger with five brass hooks.',
+    'himalayan-car-charm': 'A lightweight basswood charm for your rear-view mirror or as a pendant.',
+    'botanical-wood-earrings': 'Lightweight laser-cut basswood earrings with surgical steel hooks.',
+    'custom-photo-keychain': 'A compact engraved basswood keychain with a stainless split ring.',
+    'fridge-magnet-keepsake': 'A decorative basswood keepsake with a magnet backing.',
+    'pagoda-desk-figurine': 'A layered pagoda-inspired figurine for desks, shelves or dashboards.',
+    'heritage-bookmark': 'A slim carved-pillar bookmark with a tassel.',
+    'family-photo-portrait': 'A photo-engraved basswood portrait with a display stand and caption.',
+    'personalised-car-charm': 'A basswood car charm personalised with your chosen short engraving.',
+    'custom-bookmark': 'A basswood bookmark personalised with a name or short message.',
+    'personalised-keychain': 'A personalised basswood keychain engraved with your chosen text.',
+    'personalised-fridge-magnet': 'A magnet-backed basswood keepsake with your custom engraving.',
+    'personalised-key-hanger': 'A Newari-inspired key hanger with your own short engraved message.',
+    'personalised-desk-figurine': 'A layered desk or dashboard figurine with custom engraving.',
+    'coasters': 'Ready-made decorative designs on 3mm basswood plywood coasters.',
+    'personalised-image-coasters': 'Coasters engraved with a photo you upload.',
+    'personalised-text-coasters': 'Coasters engraved with your name, date or short message.'
+  };
+  const PRODUCT_LONG_DESCRIPTIONS = {
+    'ankhi-jhyal-key-hanger': 'Inspired by traditional Newari window latticework, this 3mm basswood plywood key hanger combines decorative carving with everyday function. It includes five brass hooks and a ready-made decorative nameplate. Choose the finish shown in the product options.',
+    'himalayan-car-charm': 'This lightweight 3mm basswood plywood charm is designed to hang from a vehicle rear-view mirror or be worn as a pendant. It includes a woven cord and laser-engraved detailing.',
+    'botanical-wood-earrings': 'These ultra-lightweight earrings are laser-cut from 3mm basswood plywood and finished with hypoallergenic surgical steel hooks. The detailed cut-out pattern gives each pair a distinctive handcrafted look.',
+    'custom-photo-keychain': 'A pocket-sized keepsake made from 3mm basswood plywood, supplied with a stainless split ring. The product detail page lets you select the available finish and add your engraving text.',
+    'fridge-magnet-keepsake': 'A 3mm basswood plywood keepsake with a magnet backing, designed for display on a fridge or other magnetic surface. Its laser-etched artwork makes it a practical small gift.',
+    'pagoda-desk-figurine': 'A freestanding, layered 3mm basswood plywood figurine inspired by pagoda architecture. Display it on a desk, shelf or dashboard as a decorative keepsake.',
+    'heritage-bookmark': 'A slim 3mm basswood plywood bookmark featuring a carved-pillar-inspired design and tassel. Its lightweight profile makes it suitable for everyday reading and gifting.',
+    'family-photo-portrait': 'Your supplied photograph is converted into a high-detail laser engraving on 3mm basswood plywood. The portrait includes a stand and custom caption, with Small, Medium and Large size options.',
+    'personalised-car-charm': 'A lightweight 3mm basswood plywood charm for a rear-view mirror or pendant. Add a name, date or short phrase of up to 25 characters to make it your own.',
+    'custom-bookmark': 'A slim 3mm basswood plywood bookmark with tassel, personalised with your chosen name, date or short phrase of up to 25 characters.',
+    'personalised-keychain': 'A compact 3mm basswood plywood keepsake with a stainless split ring. Add your chosen name, date or short message of up to 25 characters.',
+    'personalised-fridge-magnet': 'A magnet-backed 3mm basswood plywood keepsake personalised with a name, date or short message of up to 25 characters.',
+    'personalised-key-hanger': 'A Newari-inspired 3mm basswood plywood key hanger with five brass hooks. Add a short personal engraving of up to 25 characters to make the piece your own.',
+    'personalised-desk-figurine': 'A freestanding layered 3mm basswood plywood figurine for desks, shelves or dashboards. Add a short custom engraving of up to 25 characters.',
+    'coasters': 'These decorative coasters are made from 3mm basswood plywood and feature ready-made engraved designs. This is the ready-made coaster option; choose one of the separate personalised coaster products to supply your own image or text.',
+    'personalised-image-coasters': 'Upload a JPG, PNG or WebP photograph and we will use it as the artwork for your personalised coaster order. The image is attached to your order request and stored privately in the order-specific Google Drive folder.',
+    'personalised-text-coasters': 'Add a name, date or short message of up to 25 characters for laser engraving on your 3mm basswood plywood coasters. The engraving text is included with your order details.'
+  };
+  PRODUCTS.forEach(product => {
+    const slug = product.id;
+    if (!Array.isArray(product.gallery) || !product.gallery.length) {
+      product.gallery = [1, 2, 3].map(index => `images/products/${slug}/image-${index}.svg`);
+    }
+    product.image = product.gallery[0] || product.image;
+    product.shortDescription = PRODUCT_SHORT_DESCRIPTIONS[slug] || product.description;
+    product.longDescription = PRODUCT_LONG_DESCRIPTIONS[slug] || product.description;
+    if (!product.collectionSubtype) product.collectionSubtype = product.productType;
   });
 
   function getLaserProductSVG(artType, baseHex, finish, customText) {
@@ -549,7 +628,7 @@
   function addCardToCart(productId) {
     const p = PRODUCTS.find(x => x.id === productId);
     if (!p) return;
-    if (p.artType === 'portrait' || p.id === 'personalised-coasters') {
+    if (p.artType === 'portrait' || p.photoUpload || p.textPersonalisation) {
       openProductPage(productId);
       return;
     }
@@ -765,14 +844,26 @@
 
   function returnFromProductPage() { navigateTo(productPageReturnRoute || 'catalog'); }
 
-  function openProductPage(productId) {
+  function openProductPage(productId, { updateUrl = true, direct = false } = {}) {
     const p = PRODUCTS.find(item => item.id === productId);
     if (!p) return;
-    productPageReturnRoute = currentRoute || 'catalog';
+    if (!direct) productPageReturnRoute = currentRoute || 'catalog';
+    else productPageReturnRoute = p.category || 'catalog';
+    if (updateUrl) {
+      const path = `/products/${p.id}`;
+      if (window.location.pathname !== path) window.history.pushState({ productId }, '', path);
+    }
     document.querySelectorAll('.page-view').forEach(view => view.classList.add('hidden'));
     document.getElementById('view-product').classList.remove('hidden');
     renderProductDetailPage(p);
     document.title = `${p.title} | OzKala Creations`;
+    const metaDesc = document.getElementById('meta-description');
+    const ogTitle = document.getElementById('og-title');
+    const ogDesc = document.getElementById('og-description');
+    if (metaDesc) metaDesc.setAttribute('content', p.shortDescription || p.description || '');
+    if (ogTitle) ogTitle.setAttribute('content', `${p.title} | OzKala Creations`);
+    if (ogDesc) ogDesc.setAttribute('content', p.shortDescription || p.description || '');
+    setCanonicalPath(`/products/${p.id}`);
     document.getElementById('product-breadcrumb-name').textContent = p.title;
     document.getElementById('product-back-link').onclick = returnFromProductPage;
     window.scrollTo({top:0, behavior:'smooth'});
@@ -783,7 +874,6 @@
     const state = getCardState(p.id);
     let finish = state.finish || 'natural', size = state.size || 'small';
     let engraving = (state.text || '').slice(0, FREE_TEXT_CHAR_LIMIT);
-    let coasterArtwork = state.coasterArtwork || 'Floral motif';
     let occasion = '', quantity = 1, materialIndex = 0, photoIndex = 0;
     let selectedPortraitPhoto = null;
 
@@ -812,21 +902,20 @@
             <p class="product-detail-code">Product code: ${code}</p>
             <p id="detail-price" class="product-detail-price">${formatPrice(price())}</p>
             <p class="product-detail-stock">${p.inStock?'Available to order':'Currently unavailable'}</p>
-            <p class="product-detail-description">${p.description}</p>
+            <p class="product-detail-description">${escapeHTML(p.shortDescription || p.description)}</p>
             ${p.isPersonalised ? `<div class="product-option-group">
               <span class="product-option-label">Engraving finish</span>
               <div class="product-option-buttons">${ENGRAVING_FINISHES.map(f=>`<button type="button" data-detail-finish="${f.id}" class="${finish===f.id?'is-selected':''}">${f.label} <small>${f.badge}</small></button>`).join('')}</div>
             </div>` : ''}
             ${p.hasSizes?`<div class="product-option-group"><label class="product-option-label" for="detail-size">Portrait size</label><select id="detail-size" class="product-detail-select">${PORTRAIT_SIZES.map(s=>`<option value="${s.id}" ${size===s.id?'selected':''}>${s.label}${s.deltaAUD?` (+${formatPrice(s.deltaAUD)})`:''}</option>`).join('')}</select></div>`:''}
             ${p.materials.length>1?`<div class="product-option-group"><span class="product-option-label">Material: ${material().name}</span><div class="product-option-buttons">${p.materials.map((m,i)=>`<button type="button" data-detail-material="${i}" class="${i===materialIndex?'is-selected':''}"><i style="background:${m.hex}"></i>${m.name}</button>`).join('')}</div></div>`:`<p class="product-detail-material">Material: ${material().name}</p>`}
-            ${p.id === 'personalised-coasters' ? `<div class="product-option-group"><label class="product-option-label" for="detail-coaster-artwork">Artwork design</label><select id="detail-coaster-artwork" class="product-detail-select"><option ${coasterArtwork==='Floral motif'?'selected':''}>Floral motif</option><option ${coasterArtwork==='Mandala motif'?'selected':''}>Mandala motif</option><option ${coasterArtwork==='Himalayan motif'?'selected':''}>Himalayan motif</option><option ${coasterArtwork==='Geometric motif'?'selected':''}>Geometric motif</option><option ${coasterArtwork==='No artwork'?'selected':''}>No artwork</option></select><p class="product-option-note">Choose a ready-made engraved artwork style. Customer photo uploads are available for personalised portraits only.</p></div>` : ''}
-            ${p.isPersonalised && p.artType !== 'portrait' ? `<div class="product-option-group"><label class="product-option-label" for="detail-engraving">Engraving text <span class="product-option-note">(optional · max ${FREE_TEXT_CHAR_LIMIT} characters)</span></label><input id="detail-engraving" class="product-detail-input" maxlength="${FREE_TEXT_CHAR_LIMIT}" value="${escapeHTML(engraving)}" placeholder="Add a name, date or short message" /></div>` : ''}
-            ${p.artType === 'portrait' ? `<div class="product-option-group portrait-upload-detail"><label class="product-option-label" for="detail-portrait-photo">Upload portrait photograph <span class="product-option-note">(required · JPG, PNG or WebP · up to 8 MB)</span></label><input id="detail-portrait-photo" type="file" accept="image/jpeg,image/png,image/webp" class="product-detail-input" /><p id="detail-portrait-photo-status" class="product-option-note" aria-live="polite">${selectedPortraitPhoto ? `Selected: ${escapeHTML(selectedPortraitPhoto.name)}` : ''}</p></div>` : ''}
+            ${p.isPersonalised && p.artType !== 'portrait' && !p.photoUpload ? `<div class="product-option-group"><label class="product-option-label" for="detail-engraving">Engraving text <span class="product-option-note">(${p.textPersonalisation ? 'required' : 'optional'} · max ${FREE_TEXT_CHAR_LIMIT} characters)</span></label><input id="detail-engraving" class="product-detail-input" maxlength="${FREE_TEXT_CHAR_LIMIT}" ${p.textPersonalisation ? 'required' : ''} value="${escapeHTML(engraving)}" placeholder="Add a name, date or short message" /></div>` : ''}
+            ${(p.artType === 'portrait' || p.photoUpload) ? `<div class="product-option-group portrait-upload-detail"><label class="product-option-label" for="${p.photoUpload ? 'detail-coaster-photo' : 'detail-portrait-photo'}">${p.photoUpload ? 'Upload your coaster image' : 'Upload portrait photograph'} <span class="product-option-note">(required · JPG, PNG or WebP · up to 8 MB)</span></label><input id="${p.photoUpload ? 'detail-coaster-photo' : 'detail-portrait-photo'}" type="file" accept="image/jpeg,image/png,image/webp" class="product-detail-input" /><p id="detail-customer-photo-status" class="product-option-note" aria-live="polite">${selectedPortraitPhoto ? `Selected: ${escapeHTML(selectedPortraitPhoto.name)}` : ''}</p></div>` : ''}
             <div class="product-purchase-row">
               <div class="product-quantity-control"><button type="button" id="detail-qty-minus" aria-label="Decrease quantity">−</button><span id="detail-qty">${quantity}</span><button type="button" id="detail-qty-plus" aria-label="Increase quantity">+</button></div>
               <button type="button" id="detail-add" class="product-add-button" ${p.inStock?'':'disabled'}>Add to bag · ${formatPrice(price()*quantity)}</button>
             </div>
-            <div class="product-detail-features"><h2>Product details</h2><p>${p.description}</p><p><strong>Material:</strong> ${material().name}</p><p><strong>Product code:</strong> ${code}</p><p><strong>Suggested occasions:</strong> ${p.occasions.join(' · ')}</p></div>
+            <div class="product-detail-features"><h2>Product details</h2><p>${escapeHTML(p.longDescription || p.description)}</p><p><strong>Material:</strong> ${material().name}</p><p><strong>Product code:</strong> ${code}</p><p><strong>Suggested occasions:</strong> ${p.occasions.join(' · ')}</p></div>
           </div>
         </div>`;
 
@@ -842,11 +931,11 @@
       host.querySelector('#detail-next')?.addEventListener('click',()=>{photoIndex=(photoIndex+1)%gallery.length;paint();});
       host.querySelector('#detail-size')?.addEventListener('change',e=>{size=e.target.value;state.size=size;updatePrice();});
       host.querySelector('#detail-engraving')?.addEventListener('input',e=>{engraving=e.target.value.slice(0,FREE_TEXT_CHAR_LIMIT);state.text=engraving;});
-      host.querySelector('#detail-coaster-artwork')?.addEventListener('change',e=>{coasterArtwork=e.target.value;state.coasterArtwork=coasterArtwork;});
-      host.querySelector('#detail-portrait-photo')?.addEventListener('change',e=>{
+      const customerPhotoInput = host.querySelector(p.photoUpload ? '#detail-coaster-photo' : '#detail-portrait-photo');
+      customerPhotoInput?.addEventListener('change',e=>{
         const file=e.target.files?.[0]||null;
         selectedPortraitPhoto=null;
-        const status=host.querySelector('#detail-portrait-photo-status');
+        const status=host.querySelector('#detail-customer-photo-status');
         if(!file){ if(status) status.textContent=''; return; }
         if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
           e.target.value=''; if(status) status.textContent='Please choose a JPG, PNG or WebP image.'; showToast('Unsupported photo format.'); return;
@@ -860,12 +949,21 @@
       host.querySelector('#detail-qty-minus')?.addEventListener('click',()=>{quantity=Math.max(1,quantity-1);updatePrice();});
       host.querySelector('#detail-qty-plus')?.addEventListener('click',()=>{quantity=Math.min(20,quantity+1);updatePrice();});
       host.querySelector('#detail-add')?.addEventListener('click',async()=>{
-        if(p.artType==='portrait'){
-          if(!selectedPortraitPhoto){showToast('Please upload the portrait photograph before adding this item to your bag.');host.querySelector('#detail-portrait-photo')?.focus();return;}
-          await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:'',occasion:'',qty:quantity,portraitPhoto:selectedPortraitPhoto});
+        if(p.artType==='portrait' || p.photoUpload){
+          if(!selectedPortraitPhoto){
+            showToast(p.photoUpload ? 'Please upload the image for your coasters before adding this item to your bag.' : 'Please upload the portrait photograph before adding this item to your bag.');
+            customerPhotoInput?.focus();
+            return;
+          }
+          await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:'',occasion:'',qty:quantity,portraitPhoto:selectedPortraitPhoto,customisationType:'photo'});
           return;
         }
-        await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:p.id === 'personalised-coasters' ? `Artwork: ${coasterArtwork}${engraving.trim() ? ` | Text: ${engraving.trim()}` : ''}` : (p.isPersonalised ? engraving.trim() : ''),occasion,qty:quantity});
+        if(p.textPersonalisation && !engraving.trim()){
+          showToast('Please enter the text you would like engraved on your coasters.');
+          host.querySelector('#detail-engraving')?.focus();
+          return;
+        }
+        await addToCart({productId:p.id,finish,size:p.hasSizes?size:null,material:material().name,engravingText:p.isPersonalised ? engraving.trim() : '',occasion,qty:quantity,customisationType:p.textPersonalisation ? 'text' : (p.isPersonalised ? 'text' : 'ready-made')});
       });
 
       const galleryNode=host.querySelector('#product-detail-gallery');
@@ -923,6 +1021,42 @@
     }
   };
 
+  const COLLECTION_URL_SLUGS = {
+    'wall-desk-decor': 'wall-&-desk-decor',
+    'wearables-charms': 'wearables-&-charms',
+    'keychains-magnets': 'keychains-&-magnets',
+    'portraits-keepsakes': 'portraits-&-keepsakes',
+    'personalised-gifts': 'personalised-gifts',
+    'catalog': 'catalog'
+  };
+  function publicPathForRoute(route) {
+    if (route === 'home') return '/';
+    if (route === 'contact') return '/contact';
+    return `/collections/${COLLECTION_URL_SLUGS[route] || route}`;
+  }
+  function setCanonicalPath(path) {
+    const canon = document.getElementById('meta-canonical');
+    if (canon) canon.setAttribute('href', `https://ozkalacreations.com.au${path}`);
+  }
+  function routeFromLocation() {
+    const pathname = decodeURIComponent(window.location.pathname || '/').replace(/\/+$/, '') || '/';
+    const productMatch = pathname.match(/^\/products\/([^/]+)$/);
+    if (productMatch) {
+      const product = PRODUCTS.find(item => item.id === productMatch[1]);
+      if (product) {
+        openProductPage(product.id, { updateUrl: false, direct: true });
+        return;
+      }
+    }
+    const collectionMatch = pathname.match(/^\/collections\/([^/]+)$/);
+    if (collectionMatch) {
+      const route = Object.keys(COLLECTION_URL_SLUGS).find(key => COLLECTION_URL_SLUGS[key] === collectionMatch[1]) || collectionMatch[1];
+      if (COLLECTION_META[route]) { navigateTo(route, { updateUrl: false }); return; }
+    }
+    if (pathname === '/contact') { navigateTo('contact', { updateUrl: false }); return; }
+    navigateTo('home', { updateUrl: false });
+  }
+
   function applyRouteSEO(route) {
     const seo = ROUTE_SEO[route] || ROUTE_SEO.home;
     document.title = seo.title;
@@ -933,11 +1067,16 @@
     if (metaDesc) metaDesc.setAttribute('content', seo.desc);
     if (ogTitle) ogTitle.setAttribute('content', seo.title);
     if (ogDesc) ogDesc.setAttribute('content', seo.desc);
-    if (canon) canon.setAttribute('href', route === 'home' ? 'https://ozkalacreations.com.au/' : `https://ozkalacreations.com.au/#${route}`);
+    setCanonicalPath(publicPathForRoute(route));
   }
 
-  function navigateTo(route) {
+  function navigateTo(route, { updateUrl = true, replaceUrl = false } = {}) {
     currentRoute = route;
+    if (updateUrl) {
+      const path = publicPathForRoute(route);
+      if (replaceUrl) window.history.replaceState({ route }, '', path);
+      else if (window.location.pathname !== path) window.history.pushState({ route }, '', path);
+    }
     applyRouteSEO(route);
     filterState.occasions.clear();
     filterState.types.clear();
@@ -1219,7 +1358,10 @@
 
     let filtered = baseList.filter(p => {
       if (filterState.occasions.size > 0 && (!Array.isArray(p.occasions) || !p.occasions.some(o => filterState.occasions.has(o)))) return false;
-      if (filterState.types.size > 0 && !filterState.types.has(p.productType)) return false;
+      const subtypeForFilter = currentRoute === 'personalised-gifts'
+        ? p.productType
+        : (p.collectionSubtype || p.productType);
+      if (filterState.types.size > 0 && !filterState.types.has(subtypeForFilter)) return false;
       if (inStockOnly && !outStockOnly && !p.inStock) return false;
       if (outStockOnly && !inStockOnly && p.inStock) return false;
       if (!isNaN(minP) && p.priceAUD < minP) return false;
@@ -1293,7 +1435,8 @@
         occasion: String(item.occasion || ''),
         qty: Math.min(20, Number(item.qty)),
         photoKey: String(item.photoKey || ''),
-        photoName: String(item.photoName || '')
+        photoName: String(item.photoName || ''),
+        customisationType: String(item.customisationType || '')
       }))
     : [];
 
@@ -1439,9 +1582,9 @@
     });
   }
 
-  async function addToCart({ productId, finish = 'natural', size = null, material, engravingText, occasion = '', qty = 1, portraitPhoto = null }) {
-    const baseKey = `${productId}|${finish}|${size || ''}|${material}|${engravingText}|${occasion}`;
-    const photoKey = portraitPhoto ? `portrait-${Date.now()}-${Math.random().toString(36).slice(2, 10)}` : '';
+  async function addToCart({ productId, finish = 'natural', size = null, material, engravingText, occasion = '', qty = 1, portraitPhoto = null, customisationType = '' }) {
+    const baseKey = `${productId}|${finish}|${size || ''}|${material}|${engravingText}|${occasion}|${customisationType}`;
+    const photoKey = portraitPhoto ? `customer-photo-${Date.now()}-${Math.random().toString(36).slice(2, 10)}` : '';
     const key = portraitPhoto ? `${baseKey}|${photoKey}` : baseKey;
     if (portraitPhoto) {
       try { await savePortraitPhoto(photoKey, portraitPhoto); }
@@ -1454,7 +1597,8 @@
       cart.push({
         key, productId, finish, size, material, engravingText, occasion, qty,
         photoKey,
-        photoName: portraitPhoto ? portraitPhoto.name : ''
+        photoName: portraitPhoto ? portraitPhoto.name : '',
+        customisationType
       });
     }
     saveCheckoutState();
@@ -1507,7 +1651,7 @@
               <h4 class="font-serif text-base font-semibold text-oz-walnut truncate">${p.title}</h4>
               <p class="text-[11px] text-oz-muted">${finishLabel}${sizeObj ? ` · ${sizeObj.label}` : ''}</p>
               ${engravingText ? `<p class="text-[11px] text-oz-copper font-medium truncate">Engraving: “${escapeHTML(engravingText)}”</p>` : ''}
-              ${item.photoKey ? `<p class="text-[11px] text-oz-olive font-medium truncate">Portrait photo: ${escapeHTML(item.photoName || 'Uploaded')}</p>` : (p.artType === 'portrait' ? '<p class="text-[11px] text-oz-copper font-medium">Portrait photo required</p>' : '')}
+              ${item.photoKey ? `<p class="text-[11px] text-oz-olive font-medium truncate">${p.photoUpload ? 'Coaster image' : 'Portrait photo'}: ${escapeHTML(item.photoName || 'Uploaded')}</p>` : ((p.artType === 'portrait' || p.photoUpload) ? `<p class="text-[11px] text-oz-copper font-medium">${p.photoUpload ? 'Coaster image required' : 'Portrait photo required'}</p>` : '')}
               ${item.occasion ? `<p class="text-[10px] text-oz-olive font-semibold">Gift Card: ${item.occasion}</p>` : ''}
               <div class="mt-2 flex items-center justify-between">
                 <div class="inline-flex items-center border border-oz-border rounded-lg bg-oz-cream">
@@ -1847,25 +1991,31 @@
 
     let items;
     try {
-      const portraitLines = cart.filter(item => PRODUCTS.find(p => p.id === item.productId)?.artType === 'portrait');
-      if (portraitLines.length > 4) {
-        throw new Error('A maximum of four portrait photos can be submitted in one order. Please contact us for larger orders.');
+      const photoLines = cart.filter(item => {
+        const product = PRODUCTS.find(p => p.id === item.productId);
+        return product?.artType === 'portrait' || product?.photoUpload;
+      });
+      if (photoLines.length > 4) {
+        throw new Error('A maximum of four customer photo uploads can be submitted in one order. Please contact us for larger orders.');
       }
       items = await Promise.all(cart.map(async (item) => {
       const product = PRODUCTS.find((p) => p.id === item.productId);
       if (!product) throw new Error('A product in your bag could not be found.');
       const size = item.size ? PORTRAIT_SIZES.find((s) => s.id === item.size) : null;
       let photo = null;
-      if (product.artType === 'portrait') {
-        if (!item.photoKey) throw new Error(`Please add a portrait photo for ${product.title}.`);
+      if (product.artType === 'portrait' || product.photoUpload) {
+        if (!item.photoKey) throw new Error(`Please add the required image for ${product.title}.`);
         const blob = await getPortraitPhoto(item.photoKey);
-        if (!blob) throw new Error(`The saved portrait photo for ${product.title} is missing. Please remove and re-add this item with its photo.`);
-        if (blob.size > 8 * 1024 * 1024) throw new Error(`The portrait photo for ${product.title} exceeds the 8 MB limit.`);
+        if (!blob) throw new Error(`The saved image for ${product.title} is missing. Please remove and re-add this item with its image.`);
+        if (blob.size > 8 * 1024 * 1024) throw new Error(`The uploaded image for ${product.title} exceeds the 8 MB limit.`);
         photo = {
-          name: item.photoName || 'portrait-photo',
+          name: item.photoName || 'customer-image',
           mimeType: blob.type || 'image/jpeg',
           data: await fileToBase64(blob)
         };
+      }
+      if (product.textPersonalisation && !String(item.engravingText || '').trim()) {
+        throw new Error(`Please enter the engraving text for ${product.title}.`);
       }
       return {
         productCode: PRODUCT_CODES[product.id] || product.id,
@@ -2263,6 +2413,8 @@
   window.toggleFAQItem = toggleFAQItem;
   window.showToast = showToast;
 
+  window.addEventListener('popstate', routeFromLocation);
+
   window.addEventListener('DOMContentLoaded', () => {
     try {
       document.getElementById('header-logo-slot').innerHTML = getOzKalaLogoSVG('dark');
@@ -2273,7 +2425,7 @@
       renderFAQs();
       restoreCheckoutFields();
       renderCart();
-      navigateTo('home');
+      routeFromLocation();
     } catch (err) {
       console.error('Failed to initialise OzKala Creations storefront:', err);
     }

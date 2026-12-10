@@ -33,7 +33,7 @@ This package is front-end only. It has no server, payment processor, customer da
 - Customer accounts and live order tracking are not enabled.
 - Product/cart state is held in the page's JavaScript runtime and is not a persistent customer account or order record.
 - Tailwind CSS and Google Fonts are loaded from external CDNs, so visitors need an internet connection for those resources.
-- Checkout offers free pickup or standard Australia-wide shipping for $11.99 AUD. Payment options are Cash on Pickup (pickup orders only) or Bank Transfer (details sent privately after order confirmation). The checkout email includes the selected fulfilment method and calculated total.
+- Checkout offers free pickup and standard Australia-wide shipping for $11.99 AUD on orders under $100; standard shipping is free on orders of $100 or more. Payment options are Cash on Pickup (pickup orders only) or Bank Transfer (details sent privately after order confirmation). The checkout email includes the selected fulfilment method and calculated total.
 
 ## Validation performed
 - JavaScript syntax checked with `node --check`.
@@ -41,9 +41,38 @@ This package is front-end only. It has no server, payment processor, customer da
 - Source-to-output file references checked.
 
 
-## Product images
-An `images/` directory is included with category subfolders and a visible SVG placeholder for every catalogue product. See `images/README.md` for the exact image paths and instructions for replacing placeholders with JPG, PNG, or WebP product photos.
+## Product images and three-photo galleries
 
+Every catalogue item has three separate image slots:
+- `image-1.svg` — main product photo; this is the image shown on collection cards.
+- `image-2.svg` — alternate angle or lifestyle photo.
+- `image-3.svg` — close-up detail or finish photo.
+
+The slots are stored in each product's `gallery` array in `app.js`. Replace the SVG placeholder paths with your own JPG, PNG, or WebP file paths. Example:
+
+```js
+gallery: [
+  'images/products/ankhi-jhyal-key-hanger/front.jpg',
+  'images/products/ankhi-jhyal-key-hanger/lifestyle.jpg',
+  'images/products/ankhi-jhyal-key-hanger/detail.jpg'
+]
+```
+
+Upload the three actual photo files into the matching product folder under `images/products/`. The first gallery image is automatically used on the collection card and as the initial image on the product detail page. All three images are available in the swipeable product gallery.
+
+This is a static GitHub Pages storefront, so product photos are managed by uploading files to the repository and updating the `gallery` paths in `app.js`; it does not provide a private admin upload dashboard.
+
+## Product descriptions
+
+Each product now has separate `shortDescription` and `longDescription` fields. The short description appears near the top of the product detail page. The long description appears in the Product details section. Edit these fields independently in the product description maps near the product catalogue in `app.js`.
+
+## Clean collection and product URLs
+
+The storefront uses clean routes such as:
+- `/collections/wall-&-desk-decor`
+- `/products/ankhi-jhyal-carved-key-hanger`
+
+`404.html` is included as the GitHub Pages fallback so direct visits and page refreshes on these nested routes load the storefront. The `<base href="/">` entry keeps images, stylesheets and scripts resolving from the site root. If the domain is hosted somewhere other than GitHub Pages, configure that host to serve `index.html` for unknown collection and product paths.
 
 ## Google Sheets order submission
 
@@ -52,15 +81,15 @@ The checkout is configured to POST order requests to the OzKala Creations Google
 The checkout sends JSON as `text/plain` in `no-cors` mode to avoid a browser preflight. Browsers do not expose the Apps Script response to this static website, so the page cannot verify that the server saved the order. Customers should check for the acknowledgement email; if it does not arrive, they should contact the business. Test the complete flow before publishing.
 
 
-## Portrait photo uploads — Google Drive + Google Sheets
+## Customer photo uploads — Google Drive + Google Sheets
 
-Portrait products now require one customer photo per portrait line item. Uploads accept JPG, PNG, or WebP files up to 8 MB each, with up to four portrait photo uploads and a 25 MB combined photo limit per order. The selected photo is kept in the browser's IndexedDB so it remains available if the customer refreshes the page; the cart continues to retain the product and photo reference.
+Portrait products and Personalised Image Coasters each require one customer photo per line item. Uploads accept JPG, PNG, or WebP files up to 8 MB each, with up to four customer photo uploads and a 25 MB combined photo limit per order. The selected photo is kept in the browser's IndexedDB so it remains available if the customer refreshes the page; the cart continues to retain the product and photo reference.
 
-At checkout, the website sends each portrait image with its matching product code. Google Apps Script saves each image in a private Drive folder:
+At checkout, the website sends each customer image with its matching product code. Google Apps Script saves each image in a private Drive folder:
 
 `OzKala Creations – Customer Photos / <ORDER-REFERENCE> /`
 
-The spreadsheet receives a new `Portrait Photo URLs` column containing a separate clickable Drive URL for each portrait product in the order. Files are not made public; only the Drive account owner and people explicitly granted access in Drive can open them. The business notification email also includes the private photo links.
+The spreadsheet receives a new `Customer Photo URLs` column containing a separate clickable Drive URL for each photo-upload product in the order. Files are not made public; only the Drive account owner and people explicitly granted access in Drive can open them. The business notification email also includes the private photo links.
 
 ### Install the updated Apps Script
 
@@ -68,57 +97,58 @@ The spreadsheet receives a new `Portrait Photo URLs` column containing a separat
 2. Open **Extensions → Apps Script**.
 3. Replace the existing project code with `apps-script/Code.gs` from this ZIP.
 4. Save the project.
-5. Run `setupOrderSystem()` once from the Apps Script editor and approve the requested Sheets, Drive, and email permissions. The script appends the `Portrait Photo URLs` header while retaining existing columns.
+5. Run `setupOrderSystem()` once from the Apps Script editor and approve the requested Sheets, Drive, and email permissions. The script creates the `Customer Photo URLs` column, or renames the older `Portrait Photo URLs` header in place while retaining existing order data.
 6. Open **Deploy → Manage deployments**. Edit the existing Web app deployment and choose **New version**. Keep **Execute as: Me** and **Who has access: Anyone**, then deploy.
 7. Keep the existing Apps Script web app URL in `app.js` unchanged unless Google gives you a new deployment URL.
 
 ### Before publishing
 
-- Place an order with one portrait and one non-portrait product; confirm the portrait image appears in the order-specific Drive folder.
-- Confirm the `Portrait Photo URLs` cell contains the matching product code and Drive URL.
-- Test two portrait products in one order and confirm both links appear in the same order row.
-- Test a refresh before checkout and confirm the cart and selected portrait photo remain available.
+- Place an order with one portrait, one Personalised Image Coasters item, and one non-photo product; confirm both uploaded images appear in the order-specific Drive folder.
+- Confirm the `Customer Photo URLs` cell contains the matching product code and Drive URL.
+- Test one portrait and one Personalised Image Coasters item in the same order and confirm both links appear in the same order row.
+- Test a refresh before checkout and confirm the cart and selected customer photo remain available.
 - Check the business notification email and customer acknowledgement email.
 - The static website uses `no-cors`, so it cannot read the Apps Script response. A successful browser dispatch is not proof that the server saved the order; verify the Sheet and Drive during testing.
 
-The Apps Script backend recalculates prices on the server using the current eight-product catalogue, applies the existing engraving and portrait-size surcharges, adds $11.99 standard shipping (pickup is free), validates payment/fulfilment, protects duplicate order references, and emails `ozkalacreations@gmail.com` plus the customer. Update the catalogue in `Code.gs` whenever website products or prices change.
+The Apps Script backend recalculates prices on the server using the current 17-product catalogue, applies the existing engraving and portrait-size surcharges, adds $11.99 standard shipping (pickup is free), validates payment/fulfilment, protects duplicate order references, and emails `ozkalacreations@gmail.com` plus the customer. Update the catalogue in `Code.gs` whenever website products or prices change.
 
 
 ## Boutique product layout and photo galleries
 
-The storefront now uses a clean discovery-card layout: product image, title, product code, and base price only. Selecting a card opens a dedicated product detail page with product description, available customisation controls, quantity, and Add to bag. Existing bag, checkout, order submission, Google Sheets, and private Google Drive portrait-upload flows remain in the existing application/backend files.
+The storefront uses a clean collection discovery grid with product image, title, product code and price. Selecting a product opens a dedicated product detail page with a three-image gallery, separate short and long descriptions, customisation controls, quantity and Add to bag.
 
-Both collection cards and product detail pages support touch-swipe galleries. The detail page also supports desktop arrows and thumbnails when multiple photos are configured. The current catalogue source contains one image path per product (the supplied placeholder artwork); no additional genuine OzKala product photos were supplied with this update, so the gallery navigation appears when additional images are added. To add them, add a `gallery` array to the relevant product object in `app.js`, for example:
+Collection cards and product detail pages support touch-swipe galleries. Product detail pages also support desktop arrows and thumbnails. Each catalogue product has three separate placeholder files and a `gallery` array. See `images/README.md` for the exact file paths and instructions.
 
-`gallery: ['images/key-hangers/product-front.jpg', 'images/key-hangers/product-lifestyle.jpg', 'images/key-hangers/product-detail.jpg', 'images/key-hangers/product-dark-finish.jpg', 'images/key-hangers/product-dimensions.jpg']`
+The clean URL structure is `/collections/<collection-slug>` and `/products/<product-id>`. GitHub Pages uses the included `404.html` fallback for direct visits and refreshes on nested routes.
 
-Place those actual product photographs at the matching paths inside the `images/` folder. Do not use reference-store screenshots as product photos.
-
+The existing bag, checkout, order submission, Google Sheets, and private Google Drive customer-photo flows remain connected to the Apps Script backend. The backend catalogue now includes all 17 storefront products and validates product titles and prices.
 
 ## Google Apps Script deployment
 
 The storefront order endpoint is configured to use the latest deployment URL supplied by OzKala. If a new Apps Script deployment is created later, update `ORDER_ENDPOINT` near the top of `app.js` to the new `/exec` URL.
 
 
-## Latest fixes — mobile filters, engraving and portrait orders
+## Latest fixes — collections, product details and customer photos
 
-- The mobile collection filter drawer handlers are now exposed for the inline mobile toolbar controls, and the drawer/backdrop use fixed viewport positioning and a high stacking order.
-- Engraving text is limited to 25 characters in the storefront and Apps Script validation.
-- Portrait photo upload is shown only on the portrait product detail page. A photo is required before the portrait can be added to the bag.
-- If browser IndexedDB is unavailable (for example, some private-browsing configurations), the selected photo is kept in memory so the customer can complete the current order. In that fallback case, the customer should keep the tab open until the order is submitted.
-- The Apps Script stores portrait images in a private Google Drive folder named `OzKala Creations - Customer Photos`, with a subfolder for each order reference, and writes the matching Drive URL in the `Portrait Photo URLs` sheet column.
-- The Apps Script includes `authorizeOzKalaOrderServices()` for one-time Drive/Sheets/email permission authorisation and optional `sendOzKalaTestOrderEmail()` to test the business inbox.
+- Collection subtype filters group ready-made and personalised variants under their shared product type where applicable.
+- Product detail pages have separate short and long descriptions and three replaceable image slots per product.
+- Personalised Coasters has been split into ready-made Basswood Coasters, Personalised Image Coasters, and Personalised Text Coasters. The old artwork selector is removed.
+- Personalised Image Coasters requires a JPG, PNG or WebP upload. Portraits keep their existing required photo upload. Both photo types are stored in the customer's browser until checkout, then saved in a private order-specific Google Drive folder.
+- Personalised Text Coasters requires engraving text of up to 25 characters.
+- The Apps Script `Customer Photo URLs` column records links for both portrait and coaster uploads. `setupOrderSystem()` renames an existing `Portrait Photo URLs` header in place.
+- The Apps Script retains free standard shipping for orders of $100 or more and $11.99 shipping below $100; pickup remains free.
 
 ### Apps Script deployment after updating
 
 1. Open the Apps Script project attached to the OzKala Orders spreadsheet.
-2. Replace the existing script with the included `apps-script/Code.gs`.
-3. Run `authorizeOzKalaOrderServices()` once and approve the requested Google permissions.
-4. Optionally run `sendOzKalaTestOrderEmail()` to verify the sender can deliver to `ozkalacreations@gmail.com`.
-5. Deploy > Manage deployments > Edit the existing web app deployment > select **New version** > Deploy. Keep **Execute as: Me** and **Who has access: Anyone**.
-6. Keep the existing website `/exec` URL if you edited the existing deployment; update `ORDER_ENDPOINT` in `app.js` only if Google gives you a different URL.
+2. Replace the existing script with the included `apps-script/Code.gs` from this ZIP (it is based on the Apps Script file supplied with this request).
+3. Save the project.
+4. Run `setupOrderSystem()` once if the new customer photo column or contact sheet needs to be configured. Approve any requested Google permissions.
+5. Optionally run `testOrderEmailConfiguration()` and `testOzKalaStorageConfiguration()` to verify email and Drive/Sheets setup.
+6. Deploy > Manage deployments > Edit the existing web app deployment > select **New version** > Deploy. Keep **Execute as: Me** and **Who has access: Anyone**.
+7. Keep the existing website `/exec` URL if you edited the existing deployment; update `ORDER_ENDPOINT` in `app.js` only if Google gives you a different URL.
 
-Note: The browser submits the order using a no-cors request, so the storefront cannot read Apps Script's response. Always confirm a test order appears in the Orders sheet and check the Notification Status column and Gmail spam/promotions folders.
+Note: The browser submits the order using a no-cors request, so the storefront cannot read Apps Script's response. Always confirm a test order appears in the Orders sheet, confirm customer photos appear in the private Drive order folder, and check the Notification Status column and email inbox.
 
 ## Geoapify address autocomplete setup
 1. Create a free Geoapify account at https://myprojects.geoapify.com/ and copy the API key.
@@ -128,3 +158,11 @@ Note: The browser submits the order using a no-cors request, so the storefront c
 5. Keep the visible Geoapify and OpenStreetMap attribution in the site footer. The free plan currently includes 3,000 credits per day; autocomplete requests consume credits, so usage is subject to Geoapify's current limits and terms.
 
 The Geoapify key is used in the browser, so it is not a secret. Protect it with HTTP-referrer restrictions and monitor usage in the Geoapify dashboard.
+
+## Coaster product choices and collection filters
+
+- `Basswood Coasters` remains the ready-made design product.
+- `Personalised Image Coasters` requires a customer photo upload. The photo is sent with the order and saved privately in Google Drive.
+- `Personalised Text Coasters` requires engraving text (up to 25 characters).
+- The old artwork-design dropdown has been removed.
+- Collection subtype filters use a shared group, so selecting `Coasters`, `Key Hangers`, `Car Charms`, `Bookmarks`, `Keychains`, or `Fridge Magnets` includes the relevant ready-made and personalised versions where both exist.
