@@ -302,6 +302,8 @@
       id,
       title,
       productType,
+      image: `images/products/${id}/image-1.svg`,
+      gallery: [1, 2, 3].map(index => `images/products/${id}/image-${index}.svg`),
       isPersonalised: true,
       defaultPreviewText: 'YOUR TEXT',
       description: `${source.description} Available with your own custom engraving (up to ${FREE_TEXT_CHAR_LIMIT} characters).`
@@ -882,7 +884,7 @@
     let finish = state.finish || 'natural', size = state.size || 'small';
     let engraving = (state.text || '').slice(0, FREE_TEXT_CHAR_LIMIT);
     let occasion = '', quantity = 1, materialIndex = 0, photoIndex = 0;
-    let selectedPortraitPhoto = null, personalisationChoice = 'text';
+    let selectedPortraitPhoto = null, personalisationChoice = p.id === 'personalised-desk-figurine' ? 'photo' : 'text';
 
     const price = () => getUnitPriceAUD(p, finish, size);
     const photos = () => getProductGallery(p, finish);
@@ -905,8 +907,8 @@
           <div class="product-detail-info">
             <button type="button" id="detail-share" class="product-share-icon-button" aria-label="Share this product" title="Share this product">
               <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <path d="M24 27V5M15 14l9-9 9 9" />
-                <path d="M17 18H12a5 5 0 0 0-5 5v15a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V23a5 5 0 0 0-5-5h-5" />
+                <path d="M24 25V5M15 14l9-9 9 9" />
+                <path d="M17 19H12a5 5 0 0 0-5 5v13a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V24a5 5 0 0 0-5-5h-5" />
               </svg>
             </button>
             <p class="product-detail-brand">OzKala Creations</p>
@@ -916,7 +918,7 @@
             <p id="detail-price" class="product-detail-price">${formatPrice(price())}</p>
             <p class="product-detail-stock">${p.inStock?'Available to order':'Currently unavailable'}</p>
             <p class="product-detail-description">${escapeHTML(p.shortDescription || p.description)}</p>
-            ${p.personalisationMode ? `<div class="product-option-group"><span class="product-option-label">Choose personalisation</span><div class="personalisation-choice-pills"><button type="button" data-personalisation-choice="text" class="${personalisationChoice==='text'?'is-selected':''}">Text Engraving</button><button type="button" data-personalisation-choice="photo" class="${personalisationChoice==='photo'?'is-selected':''}">Image Engraving</button></div></div>` : ''}
+            ${p.personalisationMode && p.id !== 'personalised-desk-figurine' ? `<div class="product-option-group"><span class="product-option-label">Choose personalisation</span><div class="personalisation-choice-pills"><button type="button" data-personalisation-choice="text" class="${personalisationChoice==='text'?'is-selected':''}">Text Engraving</button><button type="button" data-personalisation-choice="photo" class="${personalisationChoice==='photo'?'is-selected':''}">Image Engraving</button></div></div>` : ''}
             ${p.isPersonalised ? `<div class="product-option-group">
               <span class="product-option-label">Engraving finish</span>
               <div class="product-option-buttons">${ENGRAVING_FINISHES.map(f=>`<button type="button" data-detail-finish="${f.id}" class="${finish===f.id?'is-selected':''}">${f.label} <small>${f.badge}</small></button>`).join('')}</div>
