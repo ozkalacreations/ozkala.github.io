@@ -771,18 +771,15 @@
         <div class="product-card-image-wrap">
           <div class="product-card-gallery" data-product-gallery="${p.id}" data-gallery-index="0">
             <img class="product-card-image" src="${escapeHTML(photos[0] || '')}" alt="${escapeHTML(p.title)}" loading="lazy" />
-            ${p.isPersonalised ? '<span class="product-personalise-badge">Personalise Me</span>' : ''}
             ${photos.length > 1 ? `<span class="product-card-dots">${photos.map((_,i)=>`<i class="${i===0?'is-active':''}"></i>`).join('')}</span><button type="button" data-gallery-prev class="product-gallery-arrow product-gallery-prev" aria-label="Previous photo">‹</button><button type="button" data-gallery-next class="product-gallery-arrow product-gallery-next" aria-label="Next photo">›</button>` : ''}
           </div>
         </div>
         <div class="product-card-copy">
+          ${p.isPersonalised ? '<span class="product-personalise-badge">Personalise Me</span>' : ''}
           <span class="product-card-title">${p.title}</span>
           <p class="product-card-code">Product code: ${code}</p>
-          <div class="product-card-price-row">
-            ${p.sale && p.compareAtAUD && p.compareAtAUD > p.priceAUD ? `<span class="product-card-compare-price">${formatPrice(p.compareAtAUD)}</span>` : ''}
-            <span class="product-card-price">${formatPrice(p.priceAUD)}</span>
-            ${p.sale && p.compareAtAUD && p.compareAtAUD > p.priceAUD ? '<span class="product-card-sale-badge">SALE</span>' : ''}
-          </div>
+          <p class="product-card-price">${formatPrice(p.priceAUD)}</p>
+
         </div>
       </article>`;
   }
@@ -2221,7 +2218,7 @@
         <span class="text-xs font-semibold uppercase tracking-widest text-oz-copper">Customer Portal</span>
         <h3 class="font-serif text-3xl font-semibold text-oz-walnut">Sign in to OzKala Creations</h3>
         <p class="text-sm text-oz-muted">Customer accounts and order tracking are not connected on this static website yet. For order updates, email our studio and include your order details.</p>
-        <a href="mailto:ozkalacreations@gmail.com?subject=Order%20status%20enquiry" class="block text-center w-full py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition">
+        <a href="mailto:hello@ozkalacreations.com.au?subject=Order%20status%20enquiry" class="block text-center w-full py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition">
           Email the Studio
         </a>
       </div>
