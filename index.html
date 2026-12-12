@@ -25,11 +25,11 @@
         "alternateName": "Ozकला Creations",
         "description": "Precision laser-engraved 3mm basswood plywood portraits, key hangers, car charms, earrings, bookmarks, keychains, fridge magnets and Nepali cultural gifts handcrafted in Sydney, Australia.",
         "url": "https://ozkalacreations.com.au/",
-        "email": "hello@ozkalacreations.com.au",
+        "email": "ozkalacreations@gmail.com",
         "priceRange": "$$",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Sydney",
+          "addressLocality": "Strathfield",
           "addressRegion": "NSW",
           "addressCountry": "AU"
         },
@@ -215,24 +215,16 @@
         <div class="flex items-center justify-end gap-1 sm:gap-2.5">
           <div class="hidden sm:block relative">
             <label for="header-currency" class="sr-only">Country / Currency</label>
-            <select id="header-currency" class="currency-select appearance-none bg-transparent text-xs sm:text-[13px] font-medium text-oz-walnut pr-5 py-1.5 cursor-pointer focus:outline-none">
+            <select id="header-currency" class="currency-select appearance-none bg-transparent text-xs sm:text-[13px] font-medium text-oz-walnut pr-9 py-1.5 cursor-pointer focus:outline-none">
               <option value="AUD">Australia | AUD $</option>
               <option value="CAD">Canada | CAD $</option>
               <option value="NZD">New Zealand | NZD $</option>
               <option value="GBP">United Kingdom | GBP £</option>
               <option value="USD">United States | USD $</option>
             </select>
-            <svg class="w-3.5 h-3.5 text-oz-walnut pointer-events-none absolute right-0.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            <svg class="w-3.5 h-3.5 text-oz-walnut pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
           </div>
-
-          <button type="button" id="account-open-btn" aria-label="Account" class="p-2 rounded-xl text-oz-walnut hover:bg-oz-sand transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
-              <circle cx="12" cy="8" r="3.5"/>
-              <path stroke-linecap="round" d="M5 19.5c1.6-3.2 4.2-4.8 7-4.8s5.4 1.6 7 4.8"/>
-            </svg>
-          </button>
-
-          <button type="button" id="cart-open-btn" aria-label="Shopping bag" class="relative p-2 rounded-xl text-oz-walnut hover:bg-oz-sand transition">
+<button type="button" id="cart-open-btn" aria-label="Shopping bag" class="relative p-2 rounded-xl text-oz-walnut hover:bg-oz-sand transition">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 8h12l1 12H5L6 8z"/>
               <path stroke-linecap="round" d="M9 8V6a3 3 0 016 0v2"/>
@@ -304,8 +296,9 @@
                 </p>
 
                 <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <span id="hero-compare-price" class="text-sm sm:text-base text-oz-muted line-through hidden"></span>
                   <span id="hero-price" class="text-xl sm:text-2xl font-bold text-oz-walnut"></span>
-                  <span id="hero-compare-price" class="text-sm sm:text-base text-oz-muted line-through"></span>
+                  <span id="hero-sale-badge" class="sale-badge hidden">SALE</span>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -686,8 +679,8 @@
                 Every OzKala piece is designed, test-etched, and hand-finished in Sydney, NSW with tracked Australia Post delivery nationwide.
               </p>
               <ul class="space-y-2 text-sm text-oz-walnut pt-2">
-                <li><strong>Email:</strong> hello@ozkalacreations.com.au</li>
-                <li><strong>Location:</strong> Sydney, New South Wales, Australia</li>
+                <li><strong>Email:</strong> ozkalacreations@gmail.com</li>
+                <li><strong>Location:</strong> Strathfield, NSW, Australia (2 minutes’ walk from Strathfield Train Station)</li>
                 <li><strong>Turnaround:</strong> 2–4 business days (digital proof included)</li>
               </ul>
             </div>
@@ -893,7 +886,7 @@
           <select id="fulfilment-method" required class="w-full rounded-xl bg-oz-cream border border-oz-border px-3.5 py-2.5 text-sm text-oz-walnut focus:outline-none focus:border-oz-copper">
             <option value="">Select pickup or shipping</option>
             <option value="pickup">Pickup - FREE</option>
-            <option value="shipping">Standard Shipping — $11.99 AUD</option>
+            <option value="shipping">Standard Shipping - Free Shipping $100+</option>
           </select>
         </div>
         <div class="space-y-2 mt-4">

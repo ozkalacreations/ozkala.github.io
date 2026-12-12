@@ -558,11 +558,14 @@
     document.getElementById('hero-price').textContent = formatPrice(p.priceAUD);
 
     const cmpEl = document.getElementById('hero-compare-price');
-    if (p.compareAtAUD) {
+    const saleBadge = document.getElementById('hero-sale-badge');
+    if (p.compareAtAUD && p.compareAtAUD > p.priceAUD) {
       cmpEl.textContent = formatPrice(p.compareAtAUD);
       cmpEl.classList.remove('hidden');
+      saleBadge?.classList.remove('hidden');
     } else {
       cmpEl.classList.add('hidden');
+      saleBadge?.classList.add('hidden');
     }
 
     const ctaBtn = document.getElementById('hero-primary-cta');
@@ -771,14 +774,15 @@
         <div class="product-card-image-wrap">
           <div class="product-card-gallery" data-product-gallery="${p.id}" data-gallery-index="0">
             <img class="product-card-image" src="${escapeHTML(photos[0] || '')}" alt="${escapeHTML(p.title)}" loading="lazy" />
-            ${photos.length > 1 ? `<span class="product-card-dots">${photos.map((_,i)=>`<i class="${i===0?'is-active':''}"></i>`).join('')}</span><button type="button" data-gallery-prev class="product-gallery-arrow product-gallery-prev" aria-label="Previous photo">‹</button><button type="button" data-gallery-next class="product-gallery-arrow product-gallery-next" aria-label="Next photo">›</button>` : ''}
+            ${p.isPersonalised ? '<span class="product-personalise-badge product-card-personalise-overlay">Personalise Me</span>' : ''}
+            ${p.compareAtAUD && p.compareAtAUD > p.priceAUD ? '<span class="sale-badge product-card-sale-overlay">Sale</span>' : ''}
+            ${photos.length > 1 ? `<span class="product-card-dots">${photos.map((_,i)=>`<i class="${i===0?'is-active':''}"></i>`).join('')}</span>` : ''}
           </div>
         </div>
         <div class="product-card-copy">
-          ${p.isPersonalised ? '<span class="product-personalise-badge">Personalise Me</span>' : ''}
           <span class="product-card-title">${p.title}</span>
           <p class="product-card-code">Product code: ${code}</p>
-          <p class="product-card-price">${formatPrice(p.priceAUD)}</p>
+          <p class="product-card-price ${p.compareAtAUD && p.compareAtAUD > p.priceAUD ? 'sale-price-row' : ''}">${p.compareAtAUD && p.compareAtAUD > p.priceAUD ? `<span class="sale-original-price">${formatPrice(p.compareAtAUD)}</span><span class="sale-current-price">${formatPrice(p.priceAUD)}</span>` : formatPrice(p.priceAUD)}</p>
 
         </div>
       </article>`;
@@ -915,7 +919,7 @@
             <p class="product-detail-type">${p.productType}</p>
             <h1 class="product-detail-title">${p.title}</h1>
             <p class="product-detail-code">Product code: ${code}</p>
-            <p id="detail-price" class="product-detail-price">${formatPrice(price())}</p>
+            <p id="detail-price" class="product-detail-price ${p.compareAtAUD && p.compareAtAUD > p.priceAUD ? 'sale-price-row' : ''}">${p.compareAtAUD && p.compareAtAUD > p.priceAUD ? `<span class="sale-original-price">${formatPrice(price() + (p.compareAtAUD - p.priceAUD))}</span><span class="sale-current-price">${formatPrice(price())}</span><span class="sale-badge">Sale</span>` : formatPrice(price())}</p>
             <p class="product-detail-stock">${p.inStock?'Available to order':'Currently unavailable'}</p>
             <p class="product-detail-description">${escapeHTML(p.shortDescription || p.description)}</p>
             ${p.personalisationMode && p.id !== 'personalised-desk-figurine' ? `<div class="product-option-group"><span class="product-option-label">Choose personalisation</span><div class="personalisation-choice-pills"><button type="button" data-personalisation-choice="text" class="${personalisationChoice==='text'?'is-selected':''}">Text Engraving</button><button type="button" data-personalisation-choice="photo" class="${personalisationChoice==='photo'?'is-selected':''}">Image Engraving</button></div></div>` : ''}
@@ -938,7 +942,15 @@
         </div>`;
 
       const updatePrice = () => {
-        host.querySelector('#detail-price').textContent = formatPrice(price());
+        const detailPrice = host.querySelector('#detail-price');
+        if (p.compareAtAUD && p.compareAtAUD > p.priceAUD) {
+          const comparePrice = price() + (p.compareAtAUD - p.priceAUD);
+          detailPrice.classList.add('sale-price-row');
+          detailPrice.innerHTML = `<span class="sale-original-price">${formatPrice(comparePrice)}</span><span class="sale-current-price">${formatPrice(price())}</span><span class="sale-badge">Sale</span>`;
+        } else {
+          detailPrice.classList.remove('sale-price-row');
+          detailPrice.textContent = formatPrice(price());
+        }
         host.querySelector('#detail-add').textContent = `Add to bag · ${formatPrice(price()*quantity)}`;
         host.querySelector('#detail-qty').textContent = quantity;
       };
@@ -2211,21 +2223,7 @@
   }
 
   document.getElementById('search-open-btn')?.addEventListener('click', openSearchModal);
-
-  document.getElementById('account-open-btn')?.addEventListener('click', () => {
-    openModal(`
-      <div class="max-w-md mx-auto space-y-4 py-2">
-        <span class="text-xs font-semibold uppercase tracking-widest text-oz-copper">Customer Portal</span>
-        <h3 class="font-serif text-3xl font-semibold text-oz-walnut">Sign in to OzKala Creations</h3>
-        <p class="text-sm text-oz-muted">Customer accounts and order tracking are not connected on this static website yet. For order updates, email our studio and include your order details.</p>
-        <a href="mailto:hello@ozkalacreations.com.au?subject=Order%20status%20enquiry" class="block text-center w-full py-3 rounded-xl bg-oz-walnut hover:bg-oz-copper text-oz-cream font-semibold text-sm transition">
-          Email the Studio
-        </a>
-      </div>
-    `);
-  });
-
-  document.getElementById('open-video-btn')?.addEventListener('click', () => {
+document.getElementById('open-video-btn')?.addEventListener('click', () => {
     openModal(`
       <div class="space-y-4">
         <span class="text-xs font-semibold uppercase tracking-widest text-oz-copper">Behind the Laser Beam</span>

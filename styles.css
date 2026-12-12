@@ -682,3 +682,222 @@ body.filters-open { overflow: hidden !important; touch-action: none; }
     display: none !important;
   }
 }
+
+
+/* Desktop dropdown controls: consistent inset chevrons with generous breathing room. */
+@media (min-width: 768px) {
+  select:not(#header-currency):not(#desktop-collection-sort):not(#collection-sort) {
+    -webkit-appearance: none;
+    appearance: none;
+    padding-right: 46px !important;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='m4 6.75 5 5 5-5' stroke='%234A321C' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 18px 18px;
+  }
+
+  #footer-currency {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='m4 6.75 5 5 5-5' stroke='%23FFFFFF' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-position: right 16px center;
+    padding-right: 46px !important;
+  }
+
+  #header-currency {
+    padding-right: 36px !important;
+  }
+}
+
+/* Clear sale-price hierarchy matching the requested reference. */
+.sale-price-row {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.sale-original-price {
+  color: #806D59;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.sale-current-price {
+  color: #4A321C;
+  font-weight: 600;
+}
+.sale-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 4px 13px;
+  border-radius: 9px;
+  background: #3F5A4D;
+  color: #FFFFFF;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .045em;
+  line-height: 1;
+}
+.product-card-price.sale-price-row {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: clamp(14px, 1.2vw, 18px);
+}
+.product-card-price .sale-original-price {
+  font-size: .88em;
+}
+.product-card-price .sale-current-price {
+  font-size: 1.08em;
+}
+.product-card-price .sale-badge {
+  min-height: 24px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+.product-detail-price.sale-price-row {
+  display: flex;
+  gap: 13px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.product-detail-price .sale-original-price {
+  font-size: .82em;
+}
+.product-detail-price .sale-current-price {
+  font-size: 1.08em;
+}
+.product-detail-price .sale-badge {
+  min-height: 28px;
+}
+
+/* Personalisation badge sits at the very top of the card, above its gallery. */
+.product-card-top-badge {
+  display: flex;
+  align-items: center;
+  min-height: 0;
+  padding: 10px 14px 0;
+  background: #F7F0E5;
+}
+.product-card-top-badge .product-personalise-badge {
+  margin: 0;
+}
+
+.product-card-top-badge:empty { display: none; }
+
+
+/* Final storefront typography: Plus Jakarta Sans is used consistently across all UI. */
+html, body, body *, button, input, select, textarea {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+}
+
+/* Compact mobile filter drawer typography, aligned with the rest of the storefront. */
+@media (max-width: 767px) {
+  .collection-filter-drawer,
+  .collection-filter-drawer button,
+  .collection-filter-drawer label,
+  .collection-filter-drawer input,
+  .collection-filter-drawer select,
+  .collection-filter-drawer p,
+  .collection-filter-drawer span {
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .collection-filter-drawer .collection-filter-header h2 {
+    font-size: 19px;
+    line-height: 1.25;
+  }
+  .collection-filter-drawer .collection-filter-header p {
+    font-size: 13px;
+  }
+  .collection-filter-drawer .collection-filter-accordion {
+    min-height: 62px;
+    font-size: 15px;
+    line-height: 1.35;
+  }
+  .collection-filter-drawer .collection-filter-chevron {
+    font-size: 20px;
+  }
+  .collection-filter-drawer .collection-filter-sort {
+    min-height: 64px;
+    font-size: 14px;
+  }
+}
+
+/* Product-card gallery badges sit over the image, matching the supplied references. */
+.product-card-gallery {
+  position: relative;
+}
+.product-card-personalise-overlay {
+  position: absolute;
+  z-index: 3;
+  top: 14px;
+  left: 14px;
+  margin: 0 !important;
+  padding: 7px 12px !important;
+  border-radius: 999px;
+  background: #F4EAD8;
+  color: #76502E;
+  font-size: 12px !important;
+  line-height: 1.25 !important;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+.product-card-sale-overlay {
+  position: absolute;
+  z-index: 3;
+  left: 14px;
+  bottom: 14px;
+  min-height: 34px;
+  padding: 5px 14px;
+  border-radius: 9px;
+  background: #3F5A4D;
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,.12);
+}
+.product-card-dots {
+  bottom: 13px !important;
+  gap: 7px !important;
+  z-index: 4;
+}
+.product-card-dots i {
+  display: block;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #B9B9B9 !important;
+  opacity: .78;
+  transition: background .18s ease, opacity .18s ease;
+}
+.product-card-dots i.is-active {
+  width: 8px !important;
+  height: 8px !important;
+  background: #FFFFFF !important;
+  opacity: 1;
+  box-shadow: 0 0 0 1px rgba(74,50,28,.10);
+}
+/* Card galleries use swipe + dots only; no arrow controls. */
+.product-card-gallery .product-gallery-arrow {
+  display: none !important;
+}
+.product-card-price.sale-price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 12px;
+}
+.product-card-price .sale-original-price {
+  color: #806D59;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.product-card-price .sale-current-price {
+  color: #4A321C;
+  font-weight: 600;
+}
