@@ -768,20 +768,18 @@
 
   function renderProductCardHTML(p) {
     const photos = getProductGallery(p);
-    const code = PRODUCT_CODES[p.id] || p.id;
     return `
       <article class="product-discovery-card group" data-open-product="${p.id}" role="link" tabindex="0" aria-label="View ${escapeHTML(p.title)}">
         <div class="product-card-image-wrap">
           <div class="product-card-gallery" data-product-gallery="${p.id}" data-gallery-index="0">
             <img class="product-card-image" src="${escapeHTML(photos[0] || '')}" alt="${escapeHTML(p.title)}" loading="lazy" />
             ${p.isPersonalised ? '<span class="product-personalise-badge product-card-personalise-overlay">Personalise Me</span>' : ''}
-            ${p.compareAtAUD && p.compareAtAUD > p.priceAUD ? '<span class="sale-badge product-card-sale-overlay">Sale</span>' : ''}
-            ${photos.length > 1 ? `<span class="product-card-dots">${photos.map((_,i)=>`<i class="${i===0?'is-active':''}"></i>`).join('')}</span>` : ''}
+            ${p.compareAtAUD && p.compareAtAUD > p.priceAUD ? '<span class="sale-badge product-card-sale-overlay">SALE</span>' : ''}
+            ${photos.length > 1 ? `<span class="product-card-dots">${photos.map((_,i)=>`<i class="${i===0?'is-active':''}"></i>`).join('')}</span><button type="button" data-gallery-prev class="product-gallery-arrow product-gallery-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button type="button" data-gallery-next class="product-gallery-arrow product-gallery-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>` : ''}
           </div>
         </div>
         <div class="product-card-copy">
           <span class="product-card-title">${p.title}</span>
-          <p class="product-card-code">Product code: ${code}</p>
           <p class="product-card-price ${p.compareAtAUD && p.compareAtAUD > p.priceAUD ? 'sale-price-row' : ''}">${p.compareAtAUD && p.compareAtAUD > p.priceAUD ? `<span class="sale-original-price">${formatPrice(p.compareAtAUD)}</span><span class="sale-current-price">${formatPrice(p.priceAUD)}</span>` : formatPrice(p.priceAUD)}</p>
 
         </div>
@@ -903,7 +901,7 @@
           <div class="product-detail-gallery">
             <div class="product-detail-main-image" id="product-detail-gallery">
               <img id="product-detail-main-img" src="${escapeHTML(gallery[photoIndex] || p.image)}" alt="${escapeHTML(p.title)} — photo ${photoIndex+1}" />
-              ${gallery.length>1?`<button id="detail-prev" class="product-detail-arrow product-detail-prev" aria-label="Previous photo">‹</button><button id="detail-next" class="product-detail-arrow product-detail-next" aria-label="Next photo">›</button><span class="product-detail-counter">${photoIndex+1} / ${gallery.length}</span>`:''}
+              ${gallery.length>1?`<button id="detail-prev" class="product-detail-arrow product-detail-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button id="detail-next" class="product-detail-arrow product-detail-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button><span class="product-detail-counter">${photoIndex+1} / ${gallery.length}</span>`:''}
             </div>
             ${gallery.length>1?`<div class="product-detail-thumbnails">${gallery.map((src,i)=>`<button data-detail-thumb="${i}" class="${i===photoIndex?'is-active':''}" aria-label="Show photo ${i+1}"><img src="${escapeHTML(src)}" alt="" /></button>`).join('')}</div>`:''}
             <p class="product-gallery-hint">${gallery.length>1?'Swipe to explore · Tap a thumbnail to view':'Additional gallery images can be added to this product listing'}</p>

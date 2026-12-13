@@ -901,3 +901,98 @@ html, body, body *, button, input, select, textarea {
   color: #4A321C;
   font-weight: 600;
 }
+
+
+/* Refined gallery arrows: vector chevrons are optically centred in their circles. */
+.product-gallery-arrow,
+.product-detail-arrow {
+  box-sizing: border-box !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  line-height: 0 !important;
+  text-align: center !important;
+}
+.product-gallery-arrow svg,
+.product-detail-arrow svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+  overflow: visible;
+}
+.product-detail-arrow svg {
+  width: 23px;
+  height: 23px;
+}
+.product-gallery-arrow svg path,
+.product-detail-arrow svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Product-card arrows appear only on desktop when the card is hovered/focused. */
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .product-card-gallery .product-gallery-arrow {
+    position: absolute;
+    top: 50%;
+    z-index: 5;
+    width: 42px;
+    height: 42px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-50%);
+    transition: opacity .18s ease, visibility .18s ease;
+    border: 1px solid rgba(90,64,42,.16);
+    border-radius: 50%;
+    color: #4A321C;
+    background: rgba(250,246,240,.94);
+    cursor: pointer;
+  }
+  .product-card-gallery .product-gallery-prev { left: 12px; }
+  .product-card-gallery .product-gallery-next { right: 12px; }
+  .product-card-gallery:hover .product-gallery-arrow,
+  .product-card-gallery:focus-within .product-gallery-arrow {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (max-width: 767px), (hover: none), (pointer: coarse) {
+  .product-card-gallery .product-gallery-arrow {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+  }
+}
+
+/* Smaller uppercase Sale marker on mobile product cards. */
+@media (max-width: 767px) {
+  .product-card-sale-overlay {
+    min-height: 27px;
+    padding: 3px 9px;
+    border-radius: 7px;
+    font-size: 11px;
+    line-height: 1.1;
+    letter-spacing: .035em;
+  }
+}
+
+/* Keep the product-detail Sale badge centred against both price figures. */
+.product-detail-price.sale-price-row {
+  align-items: center !important;
+}
+.product-detail-price .sale-badge {
+  align-self: center !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  vertical-align: middle;
+  transform: none !important;
+}
+.product-detail-price .sale-original-price,
+.product-detail-price .sale-current-price {
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.2;
+}
