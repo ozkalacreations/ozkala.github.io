@@ -908,10 +908,10 @@
           </div>
           <div class="product-detail-info">
             <button type="button" id="detail-share" class="product-share-icon-button" aria-label="Share this product" title="Share this product">
-              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+              <svg viewBox="0 0 100 120" aria-hidden="true" focusable="false">
                 <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M34 36H24C19.6 36 16 39.6 16 44V76C16 80.4 19.6 84 24 84H76C80.4 84 84 80.4 84 76V44C84 39.6 80.4 36 76 36H66" />
-                  <path d="M50 62V12M33 29L50 12L67 29" />
+                  <path d="M29 43H22C16.5 43 12 47.5 12 53V98C12 103.5 16.5 108 22 108H78C83.5 108 88 103.5 88 98V53C88 47.5 83.5 43 78 43H71" />
+                  <path d="M50 78V10M32 28L50 10L68 28" />
                 </g>
               </svg>
             </button>
