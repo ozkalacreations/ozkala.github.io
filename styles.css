@@ -1061,3 +1061,29 @@ html, body, body *, button, input, select, textarea {
     font-size: 13px;
   }
 }
+
+
+/* Align the Shop by Collection link to the right edge on narrow screens. */
+@media (max-width: 639px) {
+  .home-collections-heading-row {
+    align-items: flex-start;
+    row-gap: 12px;
+  }
+  .home-collections-view-all {
+    align-self: flex-end;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0;
+    padding: 2px 0;
+    text-align: right;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+  .home-collections-view-all span {
+    display: inline-block;
+    line-height: 1;
+    transform: translateY(-1px);
+  }
+}
