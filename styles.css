@@ -1063,21 +1063,21 @@ html, body, body *, button, input, select, textarea {
 }
 
 
-/* Align the Shop by Collection link to the right edge on narrow screens. */
+/* Match the left-aligned mobile link treatment used by Featured Products. */
 @media (max-width: 639px) {
   .home-collections-heading-row {
     align-items: flex-start;
     row-gap: 12px;
   }
   .home-collections-view-all {
-    align-self: flex-end;
+    align-self: flex-start;
     display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: flex-start;
     gap: 8px;
     margin: 0;
     padding: 2px 0;
-    text-align: right;
+    text-align: left;
     line-height: 1.25;
     white-space: nowrap;
   }
