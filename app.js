@@ -908,9 +908,10 @@
           </div>
           <div class="product-detail-info">
             <button type="button" id="detail-share" class="product-share-icon-button" aria-label="Share this product" title="Share this product">
-              <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-                <path d="M24 25V5M15 14l9-9 9 9" />
-                <path d="M17 19H12a5 5 0 0 0-5 5v13a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V24a5 5 0 0 0-5-5h-5" />
+              <svg viewBox="0 0 48 56" aria-hidden="true" focusable="false">
+                <path d="M17 20H12a5 5 0 0 0-5 5v18a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V25a5 5 0 0 0-5-5h-5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M21 14h6v21h-6z" fill="currentColor" />
+                <path d="M24 3 11 16l5 5 8-8 8 8 5-5z" fill="currentColor" />
               </svg>
             </button>
             <p class="product-detail-brand">OzKala Creations</p>
@@ -2271,19 +2272,27 @@ document.getElementById('open-video-btn')?.addEventListener('click', () => {
   const FAQS = [
     {
       q: 'What is the difference between Natural Engraving and Dark Deep-Burn (+$5)?',
-      a: 'Natural Engraving etches cleanly into our 3mm basswood plywood for a warm, subtle wood-tone finish. Dark Deep-Burn (+$5 AUD) uses a slower, deeper dual-pass laser setting to produce a rich, high-contrast dark burn.'
+      a: 'Natural Engraving creates a lighter, subtle mark that lets the natural timber grain remain visible. Dark Deep-Burn (+$5 AUD) uses a deeper engraving finish to create a darker, higher-contrast result.'
     },
     {
       q: 'Can you engrave Nepali (Devanagari) script as well as English?',
-      a: 'Yes! You can add English, Nepali (e.g., शुभ दशैं, शुभ यात्रा, family names), or dates when adding an item to your bag or inside Quick View.'
+      a: 'Yes. We can engrave English and Nepali (Devanagari) script on suitable products. Enter your preferred wording when personalising your item. If you have a specific font or layout request, please contact us before ordering.'
     },
     {
-      q: 'How do I send my photo for a Laser-Engraved Portrait?',
-      a: 'Order your preferred size (Small 15×20 cm, Medium 20×30 cm, or Large 30×40 cm) on 3mm basswood plywood and reply to your order confirmation email with your photo. We enhance contrast before engraving.'
+      q: 'Can I upload my own photo?',
+      a: 'Yes. Photo uploads are available on selected products displaying the “Personalise Me” badge. If you would like to use your own photo on another item, email us at ozkalacreations@gmail.com and we will be happy to discuss it.'
     },
     {
-      q: 'Do you offer Dashain, Bhaitika, Tihar, and Rakshya Bandhan gift cards?',
-      a: 'We can discuss suitable festival or milestone presentation options when you place your order.'
+      q: 'How long does production and delivery take?',
+      a: 'Production is completed on the same day your payment is received. After dispatch, delivery usually takes 2–7 business days, depending on your location and the delivery network.'
+    },
+    {
+      q: 'Do you deliver across Australia?',
+      a: 'Yes. We offer delivery across Australia to eligible Australian postcodes. Enter your delivery address during checkout to confirm whether your postcode is supported.'
+    },
+    {
+      q: 'Can I collect my order?',
+      a: 'Yes. Local collection is available from the OzKala Creations office. Once your order is ready, our team will contact you to arrange a suitable collection time.'
     }
   ];
 
@@ -2324,7 +2333,7 @@ document.getElementById('open-video-btn')?.addEventListener('click', () => {
       currentCurrency = e.target.value;
       document.querySelectorAll('.currency-select').forEach(o => o.value = currentCurrency);
       renderHero();
-      document.getElementById('home-products-grid').innerHTML = PRODUCTS.map(p => renderProductCardHTML(p)).join('');
+      document.getElementById('home-products-grid').innerHTML = PRODUCTS.slice(0, 2).map(p => renderProductCardHTML(p)).join('');
       wireHomeCardGalleries();
       if (Object.keys(COLLECTION_META).includes(currentRoute)) {
         applyCollectionFilters();
@@ -2447,7 +2456,7 @@ document.getElementById('open-video-btn')?.addEventListener('click', () => {
       document.getElementById('header-logo-slot').innerHTML = getOzKalaLogoSVG('dark');
       document.getElementById('footer-logo-slot').innerHTML = getOzKalaLogoSVG('light');
       renderHero();
-      document.getElementById('home-products-grid').innerHTML = PRODUCTS.map(p => renderProductCardHTML(p)).join('');
+      document.getElementById('home-products-grid').innerHTML = PRODUCTS.slice(0, 2).map(p => renderProductCardHTML(p)).join('');
       wireHomeCardGalleries();
       renderFAQs();
       restoreCheckoutFields();

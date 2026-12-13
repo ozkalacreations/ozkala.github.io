@@ -936,6 +936,8 @@ html, body, body *, button, input, select, textarea {
 /* Product-card arrows appear only on desktop when the card is hovered/focused. */
 @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
   .product-card-gallery .product-gallery-arrow {
+    display: grid !important;
+    place-items: center !important;
     position: absolute;
     top: 50%;
     z-index: 5;
@@ -943,6 +945,7 @@ html, body, body *, button, input, select, textarea {
     height: 42px;
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
     transform: translateY(-50%);
     transition: opacity .18s ease, visibility .18s ease;
     border: 1px solid rgba(90,64,42,.16);
@@ -957,6 +960,7 @@ html, body, body *, button, input, select, textarea {
   .product-card-gallery:focus-within .product-gallery-arrow {
     opacity: 1;
     visibility: visible;
+    pointer-events: auto;
   }
 }
 @media (max-width: 767px), (hover: none), (pointer: coarse) {
@@ -996,3 +1000,8 @@ html, body, body *, button, input, select, textarea {
   align-items: center;
   line-height: 1.2;
 }
+
+
+/* Homepage featured products: one per row on phones, two side-by-side on larger screens. */
+#home-products-grid { grid-template-columns: minmax(0, 1fr); max-width: 100%; margin-inline: auto; }
+@media (min-width: 640px) { #home-products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 900px; } }
