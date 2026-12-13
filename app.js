@@ -908,10 +908,11 @@
           </div>
           <div class="product-detail-info">
             <button type="button" id="detail-share" class="product-share-icon-button" aria-label="Share this product" title="Share this product">
-              <svg viewBox="0 0 48 56" aria-hidden="true" focusable="false">
-                <path d="M17 20H12a5 5 0 0 0-5 5v18a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5V25a5 5 0 0 0-5-5h-5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M21 14h6v21h-6z" fill="currentColor" />
-                <path d="M24 3 11 16l5 5 8-8 8 8 5-5z" fill="currentColor" />
+              <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+                <g fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M34 36H24C19.6 36 16 39.6 16 44V76C16 80.4 19.6 84 24 84H76C80.4 84 84 80.4 84 76V44C84 39.6 80.4 36 76 36H66" />
+                  <path d="M50 62V12M33 29L50 12L67 29" />
+                </g>
               </svg>
             </button>
             <p class="product-detail-brand">OzKala Creations</p>
