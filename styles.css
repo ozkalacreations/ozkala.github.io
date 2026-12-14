@@ -1087,3 +1087,172 @@ html, body, body *, button, input, select, textarea {
     transform: translateY(-1px);
   }
 }
+
+
+/* Featured Creations carousel: compact, full-width editorial card on mobile. */
+#featured-creations-carousel { touch-action: pan-y pinch-zoom; }
+#featured-creations-carousel > div { width: 100%; }
+#featured-creations-carousel .max-w-7xl > .relative {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+#hero-visual-stage > img,
+#hero-visual-stage > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 767px) {
+  #featured-creations-carousel .max-w-7xl { padding-top: 26px; padding-bottom: 26px; }
+  #featured-creations-carousel .max-w-7xl > .relative {
+    max-width: 680px;
+    padding: 18px;
+    border-radius: 26px;
+  }
+  #featured-creations-carousel .grid.grid-cols-1.lg\:grid-cols-12 {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    align-items: stretch;
+  }
+  #featured-creations-carousel .lg\:col-span-6 { width: 100%; }
+  #featured-creations-carousel .aspect-\[4\/3\] {
+    aspect-ratio: 4 / 3;
+    padding: 16px;
+    border-radius: 18px;
+  }
+  #featured-creations-carousel #hero-slide-badge {
+    top: 12px;
+    left: 12px;
+    padding: 7px 13px;
+    font-size: 11px;
+  }
+  #featured-creations-carousel .lg\:col-span-6.space-y-4 { gap: 13px; }
+  #featured-creations-carousel #hero-eyebrow {
+    max-width: calc(100% - 92px);
+    white-space: normal;
+    line-height: 1.35;
+    font-size: 10px;
+    padding: 8px 11px;
+  }
+  #featured-creations-carousel #hero-prev-btn,
+  #featured-creations-carousel #hero-next-btn {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+  #featured-creations-carousel #hero-title {
+    font-size: clamp(26px, 7vw, 34px);
+    line-height: 1.13;
+  }
+  #featured-creations-carousel #hero-subtitle { font-size: 14px; line-height: 1.55; }
+  #featured-creations-carousel #hero-primary-cta,
+  #featured-creations-carousel #hero-details-btn { min-height: 46px; }
+}
+
+/* Larger, more balanced desktop Featured Products cards, matching the supplied reference. */
+@media (min-width: 768px) {
+  #home-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    max-width: 1320px !important;
+    gap: 32px !important;
+  }
+  #home-products-grid > .product-discovery-card {
+    border-radius: 16px;
+  }
+  #home-products-grid .product-card-gallery {
+    aspect-ratio: 1.42 / 1;
+    background: #F1E7D8;
+    padding: 20px;
+  }
+  #home-products-grid .product-card-image {
+    object-fit: contain;
+    border-radius: 12px;
+  }
+  #home-products-grid .product-card-copy {
+    padding: 20px 22px 24px;
+  }
+  #home-products-grid .product-card-title {
+    font-size: clamp(18px, 1.45vw, 22px);
+    line-height: 1.35;
+  }
+  #home-products-grid .product-card-price {
+    font-size: clamp(20px, 1.6vw, 24px);
+    margin-top: 10px;
+  }
+}
+
+/* Keep the two homepage featured products stacked on narrow phones. */
+@media (max-width: 639px) {
+  #home-products-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    max-width: 100% !important;
+    row-gap: 22px !important;
+  }
+  #home-products-grid .product-card-gallery {
+    aspect-ratio: 1.38 / 1;
+  }
+}
+
+
+/* Featured Creations: swipe-first mobile presentation; desktop arrows remain available. */
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  #featured-creations-carousel #hero-prev-btn,
+  #featured-creations-carousel #hero-next-btn {
+    display: none !important;
+  }
+}
+
+/* Etsy-style product-detail video. No native controls or overlay UI. */
+.product-detail-main-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 720px;
+  object-fit: contain;
+  background: #17130f;
+  cursor: pointer;
+}
+.product-detail-media-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+.product-detail-media-dots button {
+  width: 11px;
+  height: 11px;
+  min-width: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #d8d3ca;
+  opacity: .9;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.product-detail-media-dots button.is-active {
+  background: #28221d;
+  transform: scale(1.12);
+  opacity: 1;
+}
+.product-detail-media-dots button.is-video-dot {
+  width: 12px;
+  height: 14px;
+  min-width: 12px;
+  border-radius: 0;
+  background: transparent;
+}
+.product-detail-media-dots button.is-video-dot svg {
+  display: block;
+  width: 12px;
+  height: 14px;
+  fill: #b9b8b4;
+}
+.product-detail-media-dots button.is-video-dot.is-active svg {
+  fill: #28221d;
+}

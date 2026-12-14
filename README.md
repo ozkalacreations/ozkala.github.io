@@ -174,3 +174,8 @@ The Geoapify key is used in the browser, so it is not a secret. Protect it with 
 - Personalised products with a choice of text or image engraving use rounded selection pills; photo uploads are attached to order submissions.
 - Bookmark and keychain image/text options are separate product pages with cross-links between the two choices.
 - Product gallery arrow controls are vertically centred within their image frames.
+
+
+### Product detail videos
+Product videos are supported only on product detail pages (never on collection/product cards).
+To enable a video for a product, add a `videoUrl: 'videos/your-product-video.mp4'` property to that product's object in `app.js` and place the MP4 at that path. The video is inserted as the second media item after the first product photo. It has no native controls; tapping/clicking the video toggles play and pause. The video navigation marker is a small triangular play icon.

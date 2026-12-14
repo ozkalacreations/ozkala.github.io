@@ -554,7 +554,6 @@
     document.getElementById('hero-slide-badge').textContent = slide.badge;
     document.getElementById('hero-title').textContent = slide.title;
     document.getElementById('hero-subtitle').textContent = slide.subtitle;
-    document.getElementById('hero-view-counter').textContent = `${heroSlideIdx + 1} / ${HERO_SLIDES.length}`;
     document.getElementById('hero-price').textContent = formatPrice(p.priceAUD);
 
     const cmpEl = document.getElementById('hero-compare-price');
@@ -588,6 +587,25 @@
 
   document.getElementById('hero-prev-btn')?.addEventListener('click', () => setHeroSlide(heroSlideIdx - 1));
   document.getElementById('hero-next-btn')?.addEventListener('click', () => setHeroSlide(heroSlideIdx + 1));
+
+  // Allow the complete Featured Creations panel to be swiped horizontally on touch devices.
+  // Vertical page scrolling remains native; only a deliberate horizontal gesture changes slides.
+  const featuredCarousel = document.getElementById('featured-creations-carousel');
+  let heroTouchStartX = 0;
+  let heroTouchStartY = 0;
+  featuredCarousel?.addEventListener('touchstart', (event) => {
+    if (!event.touches || event.touches.length !== 1) return;
+    heroTouchStartX = event.touches[0].clientX;
+    heroTouchStartY = event.touches[0].clientY;
+  }, { passive: true });
+  featuredCarousel?.addEventListener('touchend', (event) => {
+    if (!event.changedTouches || event.changedTouches.length !== 1) return;
+    const deltaX = event.changedTouches[0].clientX - heroTouchStartX;
+    const deltaY = event.changedTouches[0].clientY - heroTouchStartY;
+    if (Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) {
+      setHeroSlide(heroSlideIdx + (deltaX < 0 ? 1 : -1));
+    }
+  }, { passive: true });
 
   /* ------------------------------------------------------------------------
      Product Cards & Personalisation Modals
@@ -894,17 +912,22 @@
 
     function paint() {
       const gallery = photos();
-      photoIndex = Math.min(photoIndex, gallery.length-1);
+      const mediaItems = gallery.map((src) => ({ type: 'image', src }));
+      if (p.videoUrl) mediaItems.splice(Math.min(1, mediaItems.length), 0, { type: 'video', src: p.videoUrl });
+      photoIndex = Math.min(photoIndex, mediaItems.length-1);
+      const activeMedia = mediaItems[photoIndex] || { type: 'image', src: gallery[0] || p.image };
       const code = PRODUCT_CODES[p.id] || p.id;
       host.innerHTML = `
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-start">
           <div class="product-detail-gallery">
             <div class="product-detail-main-image" id="product-detail-gallery">
-              <img id="product-detail-main-img" src="${escapeHTML(gallery[photoIndex] || p.image)}" alt="${escapeHTML(p.title)} — photo ${photoIndex+1}" />
-              ${gallery.length>1?`<button id="detail-prev" class="product-detail-arrow product-detail-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button id="detail-next" class="product-detail-arrow product-detail-next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button><span class="product-detail-counter">${photoIndex+1} / ${gallery.length}</span>`:''}
+              ${activeMedia.type === 'video'
+                ? `<video id="product-detail-main-video" class="product-detail-main-video" src="${escapeHTML(activeMedia.src)}" playsinline preload="metadata" aria-label="${escapeHTML(p.title)} product video"></video>`
+                : `<img id="product-detail-main-img" src="${escapeHTML(activeMedia.src || p.image)}" alt="${escapeHTML(p.title)} — photo ${photoIndex+1}" />`}
+              ${mediaItems.length>1?`<button id="detail-prev" class="product-detail-arrow product-detail-prev" aria-label="Previous media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button id="detail-next" class="product-detail-arrow product-detail-next" aria-label="Next media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>`:''}
             </div>
-            ${gallery.length>1?`<div class="product-detail-thumbnails">${gallery.map((src,i)=>`<button data-detail-thumb="${i}" class="${i===photoIndex?'is-active':''}" aria-label="Show photo ${i+1}"><img src="${escapeHTML(src)}" alt="" /></button>`).join('')}</div>`:''}
-            <p class="product-gallery-hint">${gallery.length>1?'Swipe to explore · Tap a thumbnail to view':'Additional gallery images can be added to this product listing'}</p>
+            ${mediaItems.length>1?`<div class="product-detail-thumbnails product-detail-media-dots" role="group" aria-label="Product media navigation">${mediaItems.map((item,i)=>`<button type="button" data-detail-thumb="${i}" class="${i===photoIndex?'is-active':''} ${item.type==='video'?'is-video-dot':''}" aria-label="${item.type==='video'?'Play product video':'Show photo '+(i+1)}">${item.type==='video'?'<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2 11 7 1 12.8Z"/></svg>':''}</button>`).join('')}</div>`:''}
+            <p class="product-gallery-hint">${mediaItems.length>1?'Swipe to explore · Select a dot to view photos or video':'Additional gallery media can be added to this product listing'}</p>
           </div>
           <div class="product-detail-info">
             <button type="button" id="detail-share" class="product-share-icon-button" aria-label="Share this product" title="Share this product">
@@ -959,8 +982,8 @@
       host.querySelectorAll('[data-detail-finish]').forEach(b=>b.addEventListener('click',()=>{finish=b.dataset.detailFinish;state.finish=finish;paint();}));
       host.querySelectorAll('[data-detail-material]').forEach(b=>b.addEventListener('click',()=>{materialIndex=Number(b.dataset.detailMaterial)||0;paint();}));
       host.querySelectorAll('[data-detail-thumb]').forEach(b=>b.addEventListener('click',()=>{photoIndex=Number(b.dataset.detailThumb)||0;paint();}));
-      host.querySelector('#detail-prev')?.addEventListener('click',()=>{photoIndex=(photoIndex-1+gallery.length)%gallery.length;paint();});
-      host.querySelector('#detail-next')?.addEventListener('click',()=>{photoIndex=(photoIndex+1)%gallery.length;paint();});
+      host.querySelector('#detail-prev')?.addEventListener('click',()=>{photoIndex=(photoIndex-1+mediaItems.length)%mediaItems.length;paint();});
+      host.querySelector('#detail-next')?.addEventListener('click',()=>{photoIndex=(photoIndex+1)%mediaItems.length;paint();});
       host.querySelector('#detail-size')?.addEventListener('change',e=>{size=e.target.value;state.size=size;updatePrice();});
       host.querySelector('#detail-engraving')?.addEventListener('input',e=>{engraving=e.target.value.slice(0,FREE_TEXT_CHAR_LIMIT);state.text=engraving;});
       const customerPhotoInput = host.querySelector('#detail-customer-photo');
@@ -1012,10 +1035,20 @@
       galleryNode?.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;touchY=e.changedTouches[0].clientY;},{passive:true});
       galleryNode?.addEventListener('touchend',e=>{
         const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;
-        if(gallery.length>1&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){photoIndex=(photoIndex+(dx<0?1:-1)+gallery.length)%gallery.length;paint();}
+        if(mediaItems.length>1&&Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){photoIndex=(photoIndex+(dx<0?1:-1)+mediaItems.length)%mediaItems.length;paint();}
       },{passive:true});
+      const productVideo = host.querySelector('#product-detail-main-video');
+      productVideo?.addEventListener('click', async (event) => {
+        event.preventDefault();
+        try {
+          if (productVideo.paused) await productVideo.play();
+          else productVideo.pause();
+        } catch (error) {
+          console.warn('Product video could not be played:', error);
+        }
+      });
       host.querySelector('#product-detail-main-img')?.addEventListener('click',()=>{
-        const src=gallery[photoIndex];
+        const src=activeMedia.src;
         openModal(`<div class="product-image-lightbox"><img src="${escapeHTML(src)}" alt="${escapeHTML(p.title)}" /></div>`);
       });
     }
