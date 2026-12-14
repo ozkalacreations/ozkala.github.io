@@ -179,3 +179,6 @@ The Geoapify key is used in the browser, so it is not a secret. Protect it with 
 ### Product detail videos
 Product videos are supported only on product detail pages (never on collection/product cards).
 To enable a video for a product, add a `videoUrl: 'videos/your-product-video.mp4'` property to that product's object in `app.js` and place the MP4 at that path. The video is inserted as the second media item after the first product photo. It has no native controls; tapping/clicking the video toggles play and pause. The video navigation marker is a small triangular play icon.
+
+
+The supplied sample product video is assigned to Ankhi Jhyal Carved Key Hanger and stored at `videos/ankhi-jhyal-key-hanger-sample.mp4`. It appears as the second item in the product detail gallery only; product cards remain image-only.

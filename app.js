@@ -157,6 +157,7 @@
       id: 'ankhi-jhyal-key-hanger',
       title: 'Ankhi Jhyal Carved Key Hanger',
       image: 'images/wall-desk-decor/ankhi-jhyal-key-hanger-placeholder.svg',
+      videoUrl: 'videos/ankhi-jhyal-key-hanger-sample.mp4',
       darkImage: null,
       category: 'wall-desk-decor',
       productType: 'Key Hangers',
@@ -926,7 +927,7 @@
                 : `<img id="product-detail-main-img" src="${escapeHTML(activeMedia.src || p.image)}" alt="${escapeHTML(p.title)} — photo ${photoIndex+1}" />`}
               ${mediaItems.length>1?`<button id="detail-prev" class="product-detail-arrow product-detail-prev" aria-label="Previous media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><button id="detail-next" class="product-detail-arrow product-detail-next" aria-label="Next media"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>`:''}
             </div>
-            ${mediaItems.length>1?`<div class="product-detail-thumbnails product-detail-media-dots" role="group" aria-label="Product media navigation">${mediaItems.map((item,i)=>`<button type="button" data-detail-thumb="${i}" class="${i===photoIndex?'is-active':''} ${item.type==='video'?'is-video-dot':''}" aria-label="${item.type==='video'?'Play product video':'Show photo '+(i+1)}">${item.type==='video'?'<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2 11 7 1 12.8Z"/></svg>':''}</button>`).join('')}</div>`:''}
+            ${mediaItems.length>1?`<div class="product-detail-media-dots" role="group" aria-label="Product media navigation">${mediaItems.map((item,i)=>`<button type="button" data-detail-thumb="${i}" class="${i===photoIndex?'is-active':''} ${item.type==='video'?'is-video-dot':''}" aria-label="${item.type==='video'?'Play product video':'Show photo '+(i+1)}">${item.type==='video'?'<svg viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1.2 11 7 1 12.8Z"/></svg>':''}</button>`).join('')}</div>`:''}
             <p class="product-gallery-hint">${mediaItems.length>1?'Swipe to explore · Select a dot to view photos or video':'Additional gallery media can be added to this product listing'}</p>
           </div>
           <div class="product-detail-info">
