@@ -1411,3 +1411,71 @@ html, body, body *, button, input, select, textarea {
   #featured-creations-carousel .max-w-7xl > .relative { padding-bottom: 60px; }
   .featured-carousel-dots { bottom: 22px; }
 }
+
+
+/* Product-detail gallery arrows: hidden on touch devices; reveal on desktop hover/focus. */
+@media (max-width: 1024px), (hover: none), (pointer: coarse) {
+  .product-detail-main-image .product-detail-arrow {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+  }
+}
+@media (min-width: 1025px) and (hover: hover) and (pointer: fine) {
+  .product-detail-main-image .product-detail-arrow {
+    display: grid !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition: opacity .18s ease, visibility .18s ease;
+  }
+  .product-detail-main-image:hover .product-detail-arrow,
+  .product-detail-main-image:focus-within .product-detail-arrow {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Keep the About illustration's caption fully visible on narrow screens. */
+@media (max-width: 767px) {
+  #about .absolute.bottom-4.left-4.right-4,
+  .about-ozkala-visual .absolute.bottom-4.left-4.right-4 {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    width: auto !important;
+    margin: 12px 14px 14px !important;
+    padding: 10px 12px !important;
+    white-space: normal !important;
+    text-align: left !important;
+    line-height: 1.4 !important;
+  }
+  #about .absolute.bottom-4.left-4.right-4 > span,
+  .about-ozkala-visual .absolute.bottom-4.left-4.right-4 > span {
+    display: block !important;
+    max-width: 100% !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .absolute.bottom-4.left-4.right-4.flex.items-center.justify-between.text-xs {
+    position: relative !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    margin: 12px 14px 14px !important;
+    white-space: normal !important;
+  }
+}
