@@ -357,6 +357,12 @@
       <section id="featured-creations-carousel" aria-label="Featured Creations Carousel" class="relative bg-gradient-to-b from-oz-sand/65 via-oz-cream to-oz-cream border-b border-oz-border overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-11">
           <div class="relative bg-white/95 border border-oz-border rounded-3xl shadow-warm p-6 sm:p-8 lg:p-10">
+            <button type="button" id="hero-prev-btn" aria-label="Previous slide" class="featured-carousel-arrow featured-carousel-prev">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+            </button>
+            <button type="button" id="hero-next-btn" aria-label="Next slide" class="featured-carousel-arrow featured-carousel-next">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+            </button>
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
               <div class="lg:col-span-6">
@@ -374,14 +380,7 @@
                     Ozकला Creations · Sydney
                   </span>
 
-                  <div class="flex items-center gap-2">
-                    <button type="button" id="hero-prev-btn" aria-label="Previous slide" class="w-9 h-9 rounded-full border border-oz-border bg-oz-cream hover:bg-oz-sand text-oz-walnut flex items-center justify-center transition">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-                    </button>
-                    <button type="button" id="hero-next-btn" aria-label="Next slide" class="w-9 h-9 rounded-full border border-oz-border bg-oz-cream hover:bg-oz-sand text-oz-walnut flex items-center justify-center transition">
-                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-                    </button>
-                  </div>
+
                 </div>
 
                 <h2 id="hero-title" class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-semibold leading-[1.12] text-oz-walnut">
@@ -406,10 +405,11 @@
                   </button>
                 </div>
 
-                <div id="hero-dots" class="flex items-center gap-2 pt-2"></div>
+
               </div>
 
             </div>
+            <div id="hero-dots" class="featured-carousel-dots" aria-label="Featured creation slides"></div>
           </div>
         </div>
       </section>

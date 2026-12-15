@@ -1313,29 +1313,13 @@ html, body, body *, button, input, select, textarea {
   fill: #28221d !important;
 }
 
-/* Product detail arrows sit outside the media frame on desktop, vertically centred. */
-@media (min-width: 768px) {
-  .product-detail-gallery { position: relative; }
-  .product-detail-main-image { overflow: visible !important; }
-  .product-detail-main-image > img,
-  .product-detail-main-image > video {
-    border-radius: 9px;
-  }
-  .product-detail-main-image .product-detail-prev {
-    left: -56px !important;
-    right: auto !important;
-  }
-  .product-detail-main-image .product-detail-next {
-    right: -56px !important;
-    left: auto !important;
-  }
-}
-@media (max-width: 767px) {
-  .product-detail-media-dots { justify-content: center !important; }
-  .product-detail-main-image { overflow: hidden !important; }
-  .product-detail-main-image .product-detail-prev { left: 12px !important; right: auto !important; }
-  .product-detail-main-image .product-detail-next { right: 12px !important; left: auto !important; }
-}
+/* Product detail gallery: restore the original in-image arrow placement. */
+.product-detail-gallery { min-width: 0; }
+.product-detail-main-image { position: relative; overflow: hidden !important; }
+.product-detail-main-image .product-detail-prev { left: 12px !important; right: auto !important; }
+.product-detail-main-image .product-detail-next { right: 12px !important; left: auto !important; }
+.product-detail-media-dots { justify-content: center !important; width: 100%; margin-inline: auto !important; }
+
 .product-detail-main-video {
   display: block;
   width: 100%;
@@ -1345,4 +1329,85 @@ html, body, body *, button, input, select, textarea {
   background: #17130f;
   cursor: pointer;
   border-radius: 9px;
+}
+
+
+/* Featured Creations carousel navigation: arrows belong to the carousel card,
+   not the product-details gallery. Desktop arrows flank the card; dots sit centered below. */
+#featured-creations-carousel .max-w-7xl > .relative {
+  position: relative;
+  padding-bottom: 62px;
+}
+.featured-carousel-arrow {
+  position: absolute;
+  z-index: 30;
+  top: 50%;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(90,64,42,.18);
+  border-radius: 50%;
+  color: #4A321C;
+  background: rgba(250,246,240,.96);
+  box-shadow: 0 2px 8px rgba(55,39,24,.08);
+  transform: translateY(-50%);
+  transition: background .18s ease, box-shadow .18s ease;
+}
+.featured-carousel-arrow:hover {
+  background: #F1E7D8;
+  box-shadow: 0 4px 12px rgba(55,39,24,.12);
+}
+.featured-carousel-arrow svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.featured-carousel-prev { left: 12px; }
+.featured-carousel-next { right: 12px; }
+.featured-carousel-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 25px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  transform: translateX(-50%);
+}
+.featured-carousel-dots button {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  min-height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #D9D5CD;
+  box-shadow: none;
+}
+.featured-carousel-dots button.w-7 {
+  flex-basis: 26px;
+  width: 26px;
+  height: 9px;
+  border-radius: 99px;
+  background: #28221D;
+}
+@media (min-width: 768px) {
+  .featured-carousel-prev { left: -20px; }
+  .featured-carousel-next { right: -20px; }
+  #featured-creations-carousel .max-w-7xl > .relative { padding-bottom: 68px; }
+  .featured-carousel-dots { bottom: 27px; }
+}
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .featured-carousel-arrow { display: none !important; }
+  #featured-creations-carousel .max-w-7xl > .relative { padding-bottom: 60px; }
+  .featured-carousel-dots { bottom: 22px; }
 }
