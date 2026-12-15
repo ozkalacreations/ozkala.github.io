@@ -686,29 +686,45 @@ body.filters-open { overflow: hidden !important; touch-action: none; }
 }
 
 
-/* Desktop dropdown controls: consistent inset chevrons with generous breathing room. */
-@media (min-width: 768px) {
-  select:not(#header-currency):not(#desktop-collection-sort):not(#collection-sort) {
-    -webkit-appearance: none;
-    appearance: none;
-    padding-right: 46px !important;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='m4 6.75 5 5 5-5' stroke='%234A321C' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 16px center;
-    background-size: 18px 18px;
-  }
-
-  #footer-currency {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='m4 6.75 5 5 5-5' stroke='%23FFFFFF' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-    background-position: right 16px center;
-    padding-right: 46px !important;
-  }
-
-  #header-currency {
-    padding-right: 36px !important;
-  }
+/* Consistent roomy dropdowns on desktop, tablet and mobile.
+   Use one custom downward chevron instead of platform-specific double arrows. */
+select:not(#header-currency):not(#footer-currency):not(#desktop-collection-sort):not(#collection-sort) {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  min-height: 54px;
+  box-sizing: border-box;
+  padding: 13px 50px 13px 18px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='m4 6.75 5 5 5-5' stroke='%234A321C' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: right 18px center !important;
+  background-size: 18px 18px !important;
+  line-height: 1.4;
 }
 
+/* Checkout fulfilment and payment fields: generous tap target and matching desktop appearance. */
+#fulfilment-method,
+#payment-method,
+#mobile-currency,
+.product-detail-select {
+  min-height: 56px !important;
+  padding: 14px 52px 14px 18px !important;
+  border-radius: 16px !important;
+  font-size: clamp(15px, 1.8vw, 19px) !important;
+}
+
+/* Preserve the footer's light chevron against its dark background. */
+#footer-currency {
+  -webkit-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18' fill='none'%3E%3Cpath d='m4 6.75 5 5 5-5' stroke='%23FFFFFF' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 18px 18px;
+  padding-right: 46px !important;
+}
+#header-currency {
+  padding-right: 36px !important;
+}
 /* Clear sale-price hierarchy matching the requested reference. */
 .sale-price-row {
   display: inline-flex;
