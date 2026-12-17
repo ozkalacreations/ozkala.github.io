@@ -544,12 +544,11 @@
     });
   };
   PRODUCTS.forEach(product => {
-    product.isPersonalised = product.artType === 'portrait';
+    product.isPersonalised = product.isPersonalised === true || product.artType === 'portrait';
     product.collectionSubtype = product.productType;
   });
   addPersonalisedVariant('himalayan-car-charm', 'personalised-car-charm', 'Personalised Car Charm', 'Personalised Car Charms', { short: "A basswood car charm personalised with your chosen short engraving.", long: "A lightweight 3mm basswood plywood charm for a rear-view mirror or pendant. Add a name, date or short phrase of up to 25 characters to make it your own." });
   addPersonalisedVariant('heritage-bookmark', 'personalised-bookmark', 'Personalised Bookmark', 'Personalised Bookmarks', { short: "A basswood bookmark personalised with your chosen text or uploaded image.", long: "A slim 3mm basswood plywood bookmark with tassel. Choose Text Engraving for a name or short phrase of up to 25 characters, or Image Engraving to upload your own JPG, PNG or WebP image." });
-  addPersonalisedVariant('custom-photo-keychain', 'personalised-keychain', 'Personalised Keychain', 'Personalised Keychains', { short: "A basswood keychain personalised with your chosen text or uploaded image.", long: "A compact 3mm basswood plywood keepsake with a stainless split ring. Choose Text Engraving for up to 25 characters or Image Engraving to upload your own image." });
   addPersonalisedVariant('fridge-magnet-keepsake', 'personalised-fridge-magnet', 'Personalised Fridge Magnet', 'Personalised Fridge Magnets', { short: "A magnet-backed basswood keepsake with your custom engraving.", long: "A magnet-backed 3mm basswood plywood keepsake personalised with a name, date or short message of up to 25 characters." });
   addPersonalisedVariant('ankhi-jhyal-key-hanger', 'personalised-key-hanger', 'Personalised Key Hanger', 'Personalised Key Hangers', { short: "A Newari-inspired key hanger with your own short engraved message.", long: "A Newari-inspired 3mm basswood plywood key hanger with five brass hooks. Add a short personal engraving of up to 25 characters to make the piece your own." });
   addPersonalisedVariant('ganesha-desk-idol', 'personalised-desk-figurine', 'Personalised Desk & Dashboard Figurine', 'Personalised Desk & Dashboard Figurines', { short: "A layered desk or dashboard figurine with custom engraving.", long: "A freestanding layered 3mm basswood plywood figurine for desks, shelves or dashboards. Add a short custom engraving of up to 25 characters." });
