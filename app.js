@@ -271,7 +271,7 @@
       title: 'Kaal Bhairab Cutout Car Charm & Pendant',
       image: 'images/wearables-charms/kal-bhairab-cutout-charm-1.jpg',
       images: [
-        'images/wearables-charms/skal-bhairab-cutout-charm-1.jpg',
+        'images/wearables-charms/kal-bhairab-cutout-charm-1.jpg',
         'images/wearables-charms/kal-bhairab-cutout-charm-2.jpg'
       ],
       darkImage: null,
