@@ -243,7 +243,7 @@
       id: 'ganesha-desk-idol',
       title: 'Tiered Ganesha Desk & Dashboard Idol',
       image: 'images/wall-desk-decor/ganesha-framed-1.jpg',
-      gallery: [
+      images: [
         'images/wall-desk-decor/ganesha-framed-1.jpg',
         'images/wall-desk-decor/ganesha-framed-2.jpg',
         'images/wall-desk-decor/ganesha-framed-3.jpg',
@@ -431,9 +431,17 @@
     if (product.id === 'personalised-car-charm') product.collectionSubtype = 'Car Charms';
     if (product.id === 'personalised-fridge-magnet') product.collectionSubtype = 'Fridge Magnets';
     const slug = product.id;
+    // Accept both `gallery` (legacy field) and `images` (simpler product-data field).
+    // This keeps uploaded multi-photo galleries working on collection cards and product pages.
     if (!Array.isArray(product.gallery) || !product.gallery.length) {
-      product.gallery = [1, 2, 3].map(index => `images/products/${slug}/image-${index}.svg`);
+      const suppliedImages = Array.isArray(product.images)
+        ? product.images.filter(Boolean)
+        : [];
+      product.gallery = suppliedImages.length
+        ? suppliedImages
+        : [1, 2, 3].map(index => `images/products/${slug}/image-${index}.svg`);
     }
+    // Keep the primary image in sync with the first gallery photo for older components.
     product.image = product.gallery[0] || product.image;
     product.shortDescription = PRODUCT_SHORT_DESCRIPTIONS[slug] || product.description;
     product.longDescription = PRODUCT_LONG_DESCRIPTIONS[slug] || product.description;
