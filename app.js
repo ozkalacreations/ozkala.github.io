@@ -172,15 +172,112 @@
       description: 'Intricate Newari lattice key hanger crafted from 3mm basswood plywood with 5 brass hooks and a ready-made decorative nameplate.',
       shortDescription: "A Newari-inspired Ankhi Jhyal key hanger with five brass hooks.",
       longDescription: "Inspired by traditional Newari window latticework, this 3mm basswood plywood key hanger combines decorative carving with everyday function. It includes five brass hooks and a ready-made decorative nameplate. Choose the finish shown in the product options.",
-},
-    {
-      id: 'himalayan-car-charm',
-      title: 'Himalayan Car Charm & Pendant',
-      image: 'images/wearables-charms/himalayan-car-charm-placeholder.svg',
+},{
+      
+      id: 'ganesha-cutout-charm',
+      title: 'Ganesha Cutout Car Charm & Pendant',
+      image: 'images/wearables-charms/hanuman-cutout-charm-1.jpg',
+      images: [
+        'images/wearables-charms/ganesha-cutout-charm-1.jpg',
+        'images/wearables-charms/ganesha-cutout-charm-2.jpg'
+      ],
       darkImage: null,
       category: 'wearables-charms',
       productType: 'Car Charms',
-      priceAUD: 22.99,
+      priceAUD: 9.99,
+      compareAtAUD: null,
+      sale: false,
+      inStock: true,
+      defaultPreviewText: 'शुभ यात्रा',
+      occasions: ['Birthday', 'Graduation', 'Dashain'],
+      materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+      artType: 'charm',
+      description: 'Rear-view mirror 3mm basswood plywood car charm with woven cord and laser engraving.',
+      shortDescription: "A lightweight basswood charm for your rear-view mirror or as a pendant.",
+      longDescription: "This lightweight 3mm basswood plywood charm is designed to hang from a vehicle rear-view mirror or be worn as a pendant. It includes a woven cord and laser-engraved detailing.",
+},
+    {
+      
+      id: 'hanuman-cutout-charm',
+      title: 'Hanuman Cutout Car Charm & Pendant',
+      image: 'images/wearables-charms/hanuman-cutout-charm-1.jpg',
+      images: [
+        'images/wearables-charms/hanuman-cutout-charm-1.jpg',
+        'images/wearables-charms/hanuman-cutout-charm-2.jpg'
+      ],
+      darkImage: null,
+      category: 'wearables-charms',
+      productType: 'Car Charms',
+      priceAUD: 9.99,
+      compareAtAUD: null,
+      sale: false,
+      inStock: true,
+      defaultPreviewText: 'शुभ यात्रा',
+      occasions: ['Birthday', 'Graduation', 'Dashain'],
+      materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+      artType: 'charm',
+      description: 'Rear-view mirror 3mm basswood plywood car charm with woven cord and laser engraving.',
+      shortDescription: "A lightweight basswood charm for your rear-view mirror or as a pendant.",
+      longDescription: "This lightweight 3mm basswood plywood charm is designed to hang from a vehicle rear-view mirror or be worn as a pendant. It includes a woven cord and laser-engraved detailing.",
+},
+    {
+      id: 'om-namah-sivaya-cutout-charm-1',
+      title: 'Om Namah Sivaya Cutout Car Charm & Pendant 1',
+      image: 'images/wearables-charms/om-namah-sivaya-cutout-charm-1.jpg',
+      images: [
+        'images/wearables-charms/om-namah-sivaya-cutout-charm-1.jpg',
+        'images/wearables-charms/om-namah-sivaya-cutout-charm-2.jpg'
+      ],
+      darkImage: null,
+      category: 'wearables-charms',
+      productType: 'Car Charms',
+      priceAUD: 9.99,
+      compareAtAUD: null,
+      sale: false,
+      inStock: true,
+      defaultPreviewText: 'शुभ यात्रा',
+      occasions: ['Birthday', 'Graduation', 'Dashain'],
+      materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+      artType: 'charm',
+      description: 'Rear-view mirror 3mm basswood plywood car charm with woven cord and laser engraving.',
+      shortDescription: "A lightweight basswood charm for your rear-view mirror or as a pendant.",
+      longDescription: "This lightweight 3mm basswood plywood charm is designed to hang from a vehicle rear-view mirror or be worn as a pendant. It includes a woven cord and laser-engraved detailing.",
+},
+    {
+      id: 'om-namah-sivaya-cutout-charm-2',
+      title: 'Om Namah Sivaya Cutout Car Charm & Pendant 2',
+      image: 'images/wearables-charms/om-namah-sivaya-cutout-charm-3.jpg',
+      images: [
+        'images/wearables-charms/om-namah-sivaya-cutout-charm-3.jpg',
+        'images/wearables-charms/om-namah-sivaya-cutout-charm-4.jpg'
+      ],
+      darkImage: null,
+      category: 'wearables-charms',
+      productType: 'Car Charms',
+      priceAUD: 9.99,
+      compareAtAUD: null,
+      sale: false,
+      inStock: true,
+      defaultPreviewText: 'शुभ यात्रा',
+      occasions: ['Birthday', 'Graduation', 'Dashain'],
+      materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+      artType: 'charm',
+      description: 'Rear-view mirror 3mm basswood plywood car charm with woven cord and laser engraving.',
+      shortDescription: "A lightweight basswood charm for your rear-view mirror or as a pendant.",
+      longDescription: "This lightweight 3mm basswood plywood charm is designed to hang from a vehicle rear-view mirror or be worn as a pendant. It includes a woven cord and laser-engraved detailing.",
+},
+    {
+      id: 'kal-bhairab-cutout-charm',
+      title: 'Kaal Bhairab Cutout Car Charm & Pendant',
+      image: 'images/wearables-charms/kal-bhairab-cutout-charm-1.jpg',
+      images: [
+        'images/wearables-charms/skal-bhairab-cutout-charm-1.jpg',
+        'images/wearables-charms/kal-bhairab-cutout-charm-2.jpg'
+      ],
+      darkImage: null,
+      category: 'wearables-charms',
+      productType: 'Car Charms',
+      priceAUD: 9.99,
       compareAtAUD: null,
       sale: false,
       inStock: true,
@@ -197,8 +294,8 @@
       title: 'Leaf Earrings',
       image: 'images/wearables-charms/leaf-flower-earrings-1.jpg',
       images: [
-        'images/wall-desk-decor/leaf-flower-earrings-1.jpg',
-        'images/wall-desk-decor/leaf-flower-earrings-2.jpg'
+        'images/wearables-charms/leaf-flower-earrings-1.jpg',
+        'images/wearables-charms/leaf-flower-earrings-2.jpg'
       ],
       darkImage: null,
       category: 'wearables-charms',
@@ -219,8 +316,8 @@
       title: 'Turtle Earrings',
       image: 'images/wearables-charms/turtle-earrings-1.jpg',
       images: [
-        'images/wall-desk-decor/turtle-earrings-1.jpg',
-        'images/wall-desk-decor/turtle-earrings-2.jpg'
+        'images/wearables-charms/turtle-earrings-1.jpg',
+        'images/wearables-charms/turtle-earrings-2.jpg'
       ],
       darkImage: null,
       category: 'wearables-charms',
@@ -241,8 +338,8 @@
       title: 'Dolphin Earrings',
       image: 'images/wearables-charms/dolphin-earrings-1.jpg',
       images: [
-        'images/wall-desk-decor/dolphin-earrings-1.jpg',
-        'images/wall-desk-decor/dolphin-earrings-2.jpg'
+        'images/wearables-charms/dolphin-earrings-1.jpg',
+        'images/wearables-charms/dolphin-earrings-2.jpg'
       ],
       darkImage: null,
       category: 'wearables-charms',
