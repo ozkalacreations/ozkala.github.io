@@ -374,7 +374,6 @@
       sale: true,
       inStock: true,
       isPersonalised: true,
-      personalisationMode: true,
       defaultPreviewText: 'KATHMANDU',
       occasions: ["Father's Day", 'Anniversary', 'Rakshya Bandhan', 'Bhaitika'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
