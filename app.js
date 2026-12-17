@@ -243,7 +243,7 @@
       id: 'ganesha-desk-idol',
       title: 'Tiered Ganesha Desk & Dashboard Idol',
       image: 'images/wall-desk-decor/ganesha-framed-1.jpg',
-      images: [
+      gallery: [
         'images/wall-desk-decor/ganesha-framed-1.jpg',
         'images/wall-desk-decor/ganesha-framed-2.jpg',
         'images/wall-desk-decor/ganesha-framed-3.jpg',
