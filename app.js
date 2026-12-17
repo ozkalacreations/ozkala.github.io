@@ -259,6 +259,8 @@
       occasions: ['Dashain', 'Tihar', 'Graduation', 'Housewarming'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'idol',
+      shortDescription: 'A beautifully layered Ganesha idol, perfect for desks, shelves and car dashboards.',
+      longDescription: 'Freestanding layered 3mm basswood plywood figurine designed for desks, shelves, or car dashboards.',
       description: 'Freestanding layered 3mm basswood plywood figurine designed for desks, shelves, or car dashboards.'
     },
     {
@@ -303,13 +305,22 @@
   const productById = id => PRODUCTS.find(product => product.id === id);
   const addPersonalisedVariant = (sourceId, id, title, productType) => {
     const source = productById(sourceId);
+    // Keep the storefront alive if a source product is renamed or removed.
+    if (!source) {
+      console.error(`Unable to create personalised product "${id}": source product "${sourceId}" was not found.`);
+      return;
+    }
+    // Each personalised item has its own independent image folder. Do not inherit
+    // the ready-made product's image/images/gallery fields when creating the variant.
+    const variantImages = [1, 2, 3].map(index => `images/products/${id}/image-${index}.svg`);
     PRODUCTS.push({
       ...source,
       id,
       title,
       productType,
-      image: `images/products/${id}/image-1.svg`,
-      gallery: [1, 2, 3].map(index => `images/products/${id}/image-${index}.svg`),
+      image: variantImages[0],
+      images: variantImages,
+      gallery: variantImages,
       isPersonalised: true,
       defaultPreviewText: 'YOUR TEXT',
       description: `${source.description} Available with your own custom engraving (up to ${FREE_TEXT_CHAR_LIMIT} characters).`
@@ -386,7 +397,7 @@
     'botanical-wood-earrings': 'Lightweight laser-cut basswood earrings with surgical steel hooks.',
     'custom-photo-keychain': 'A compact engraved basswood keychain with a stainless split ring.',
     'fridge-magnet-keepsake': 'A decorative basswood keepsake with a magnet backing.',
-    'ganesha-desk-idol': 'A beautifully layered Ganesha idol, designed for desks, shelves and car dashboards.',
+    'pagoda-desk-figurine': 'A layered pagoda-inspired figurine for desks, shelves or dashboards.',
     'heritage-bookmark': 'A slim carved-pillar bookmark with a tassel.',
     'family-photo-portrait': 'A photo-engraved basswood portrait with a display stand and caption.',
     'personalised-car-charm': 'A basswood car charm personalised with your chosen short engraving.',
@@ -407,7 +418,7 @@
     'botanical-wood-earrings': 'These ultra-lightweight earrings are laser-cut from 3mm basswood plywood and finished with hypoallergenic surgical steel hooks. The detailed cut-out pattern gives each pair a distinctive handcrafted look.',
     'custom-photo-keychain': 'A pocket-sized keepsake made from 3mm basswood plywood, supplied with a stainless split ring. The product detail page lets you select the available finish and add your engraving text.',
     'fridge-magnet-keepsake': 'A 3mm basswood plywood keepsake with a magnet backing, designed for display on a fridge or other magnetic surface. Its laser-etched artwork makes it a practical small gift.',
-    'ganesha-desk-idol': 'This tiered Ganesha desk and dashboard idol is crafted from 3mm basswood plywood. Its layered design creates depth and detail, making it a thoughtful decorative piece for your home, office or vehicle.',
+    'pagoda-desk-figurine': 'A freestanding, layered 3mm basswood plywood figurine inspired by pagoda architecture. Display it on a desk, shelf or dashboard as a decorative keepsake.',
     'heritage-bookmark': 'A slim 3mm basswood plywood bookmark featuring a carved-pillar-inspired design and tassel. Its lightweight profile makes it suitable for everyday reading and gifting.',
     'family-photo-portrait': 'Your supplied photograph is converted into a high-detail laser engraving on 3mm basswood plywood. The portrait includes a stand and custom caption, with Small, Medium and Large size options.',
     'personalised-car-charm': 'A lightweight 3mm basswood plywood charm for a rear-view mirror or pendant. Add a name, date or short phrase of up to 25 characters to make it your own.',
@@ -431,20 +442,19 @@
     if (product.id === 'personalised-car-charm') product.collectionSubtype = 'Car Charms';
     if (product.id === 'personalised-fridge-magnet') product.collectionSubtype = 'Fridge Magnets';
     const slug = product.id;
-    // Accept both `gallery` (legacy field) and `images` (simpler product-data field).
-    // This keeps uploaded multi-photo galleries working on collection cards and product pages.
-    if (!Array.isArray(product.gallery) || !product.gallery.length) {
-      const suppliedImages = Array.isArray(product.images)
-        ? product.images.filter(Boolean)
-        : [];
-      product.gallery = suppliedImages.length
-        ? suppliedImages
-        : [1, 2, 3].map(index => `images/products/${slug}/image-${index}.svg`);
-    }
-    // Keep the primary image in sync with the first gallery photo for older components.
+    // Product data can be maintained directly with `images` and `longDescription` /
+    // `shortDescription`. Prefer the inline images array, then the legacy gallery field.
+    const suppliedImages = Array.isArray(product.images) ? product.images.filter(Boolean) : [];
+    const suppliedGallery = Array.isArray(product.gallery) ? product.gallery.filter(Boolean) : [];
+    product.gallery = suppliedImages.length
+      ? suppliedImages
+      : (suppliedGallery.length ? suppliedGallery : [1, 2, 3].map(index => `images/products/${slug}/image-${index}.svg`));
+    // Keep both image fields in sync for older and newer gallery components.
+    product.images = [...product.gallery];
     product.image = product.gallery[0] || product.image;
-    product.shortDescription = PRODUCT_SHORT_DESCRIPTIONS[slug] || product.description;
-    product.longDescription = PRODUCT_LONG_DESCRIPTIONS[slug] || product.description;
+    // Inline descriptions on the product object take priority; maps remain fallbacks.
+    product.shortDescription = product.shortDescription || PRODUCT_SHORT_DESCRIPTIONS[slug] || product.description;
+    product.longDescription = product.longDescription || PRODUCT_LONG_DESCRIPTIONS[slug] || product.description;
     if (!product.collectionSubtype) product.collectionSubtype = product.productType;
   });
 

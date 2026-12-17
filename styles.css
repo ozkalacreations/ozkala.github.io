@@ -1509,3 +1509,49 @@ select.product-detail-select {
   display: none !important;
 }
 
+
+
+/* Square product imagery across desktop and mobile.
+   The card copy remains content-led; all product photo frames are 1:1. */
+.product-card-gallery,
+#home-products-grid .product-card-gallery,
+.product-detail-main-image {
+  aspect-ratio: 1 / 1 !important;
+}
+
+.product-card-gallery {
+  width: 100%;
+}
+
+.product-card-image,
+.product-detail-main-image > img,
+.product-detail-main-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-detail-main-image {
+  min-height: 0;
+}
+
+.product-detail-thumbnails button {
+  aspect-ratio: 1 / 1;
+}
+
+/* Featured Creations carousel: keep the media panel square on every viewport.
+   The surrounding editorial card can remain taller to accommodate its text. */
+.featured-square-media,
+#featured-creations-carousel .featured-square-media {
+  aspect-ratio: 1 / 1 !important;
+  width: 100%;
+}
+
+@media (max-width: 767px) {
+  .product-card-gallery,
+  #home-products-grid .product-card-gallery,
+  .product-detail-main-image,
+  #featured-creations-carousel .featured-square-media {
+    aspect-ratio: 1 / 1 !important;
+  }
+}
