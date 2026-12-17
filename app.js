@@ -290,7 +290,7 @@
       longDescription: "This lightweight 3mm basswood plywood charm is designed to hang from a vehicle rear-view mirror or be worn as a pendant. It includes a woven cord and laser-engraved detailing.",
 },
     {
-      id: 'botanical-wood-earrings',
+      id: 'leaf-earrings',
       title: 'Leaf Earrings',
       image: 'images/wearables-charms/leaf-flower-earrings-1.jpg',
       images: [
@@ -312,7 +312,7 @@
       longDescription: "These ultra-lightweight earrings are laser-cut from 3mm basswood plywood and finished with hypoallergenic surgical steel hooks. The detailed cut-out pattern gives each pair a distinctive handcrafted look.",
 },
     {
-      id: 'botanical-wood-earrings',
+      id: 'turtle-earrings',
       title: 'Turtle Earrings',
       image: 'images/wearables-charms/turtle-earrings-1.jpg',
       images: [
@@ -334,7 +334,7 @@
       longDescription: "These ultra-lightweight earrings are laser-cut from 3mm basswood plywood and finished with hypoallergenic surgical steel hooks. The detailed cut-out pattern gives each pair a distinctive handcrafted look.",
 },
 {
-      id: 'botanical-wood-earrings',
+      id: 'dolphin-earrings',
       title: 'Dolphin Earrings',
       image: 'images/wearables-charms/dolphin-earrings-1.jpg',
       images: [
