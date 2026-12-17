@@ -243,6 +243,12 @@
       id: 'ganesha-desk-idol',
       title: 'Tiered Ganesha Desk & Dashboard Idol',
       image: 'images/wall-desk-decor/ganesha-framed-1.jpg',
+      images: [
+        'images/wall-desk-decor/ganesha-framed-1.jpg',
+        'images/wall-desk-decor/ganesha-framed-2.jpg',
+        'images/wall-desk-decor/ganesha-framed-3.jpg',
+        'images/wall-desk-decor/ganesha-framed-4.jpg'
+      ],
       darkImage: null,
       category: 'wall-desk-decor',
       productType: 'Desk & Dashboard Figurines',
