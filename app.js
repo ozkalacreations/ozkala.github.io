@@ -424,8 +424,7 @@
       images: [
         'images/wall-desk-decor/hanuman-framed-1.jpg',
         'images/wall-desk-decor/hanuman-framed-2.jpg',
-        'images/wall-desk-decor/hanuman-framed-3.jpg',
-        'images/wall-desk-decor/hanuman-framed-4.jpg'
+        'images/wall-desk-decor/hanuman-framed-3.jpg'
       ],
       darkImage: null,
       category: 'wall-desk-decor',
