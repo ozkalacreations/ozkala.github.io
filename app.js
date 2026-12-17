@@ -240,9 +240,15 @@
       description: 'Strong magnet-backed 3mm basswood plywood keepsake featuring crisp laser-etched artwork.'
     },
     {
-      id: 'pagoda-desk-figurine',
-      title: 'Tiered Pagoda Desk & Dashboard Figurine',
-      image: 'images/wall-desk-decor/pagoda-desk-figurine-placeholder.svg',
+      id: 'ganesha-desk-figurine',
+      title: 'Ganesha Desk & Dashboard Figurine',
+      image: 'images/wall-desk-decor/ganesha-framed-1.jpg',
+      images: [
+        'images/wall-desk-decor/ganesha-framed-1.jpg',
+        'images/wall-desk-decor/ganesha-framed-2.jpg',
+        'images/wall-desk-decor/ganesha-framed-3.jpg',
+        'images/wall-desk-decor/ganesha-framed-4.jpg'
+      ],
       darkImage: null,
       category: 'wall-desk-decor',
       productType: 'Desk & Dashboard Figurines',
