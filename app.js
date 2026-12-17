@@ -324,7 +324,7 @@
   addPersonalisedVariant('custom-photo-keychain', 'personalised-keychain', 'Personalised Keychain', 'Personalised Keychains');
   addPersonalisedVariant('fridge-magnet-keepsake', 'personalised-fridge-magnet', 'Personalised Fridge Magnet', 'Personalised Fridge Magnets');
   addPersonalisedVariant('ankhi-jhyal-key-hanger', 'personalised-key-hanger', 'Personalised Key Hanger', 'Personalised Key Hangers');
-  addPersonalisedVariant('pagoda-desk-figurine', 'personalised-desk-figurine', 'Personalised Desk & Dashboard Figurine', 'Personalised Desk & Dashboard Figurines');
+  addPersonalisedVariant('ganesha-desk-idol', 'personalised-desk-figurine', 'Personalised Desk & Dashboard Figurine', 'Personalised Desk & Dashboard Figurines');
   ['personalised-car-charm','personalised-fridge-magnet','personalised-key-hanger','personalised-desk-figurine'].forEach(id => {
     const p = productById(id); if (p) { p.personalisationMode = true; p.photoUpload = false; p.textPersonalisation = false; }
   });
