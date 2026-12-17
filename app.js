@@ -170,7 +170,7 @@
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'key-hanger',
       description: 'Intricate Newari lattice key hanger crafted from 3mm basswood plywood with 5 brass hooks and a ready-made decorative nameplate.',
-          shortDescription: "A Newari-inspired Ankhi Jhyal key hanger with five brass hooks.",
+      shortDescription: "A Newari-inspired Ankhi Jhyal key hanger with five brass hooks.",
       longDescription: "Inspired by traditional Newari window latticework, this 3mm basswood plywood key hanger combines decorative carving with everyday function. It includes five brass hooks and a ready-made decorative nameplate. Choose the finish shown in the product options.",
 },
     {
@@ -189,7 +189,7 @@
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'charm',
       description: 'Rear-view mirror 3mm basswood plywood car charm with woven cord and laser engraving.',
-          shortDescription: "A lightweight basswood charm for your rear-view mirror or as a pendant.",
+      shortDescription: "A lightweight basswood charm for your rear-view mirror or as a pendant.",
       longDescription: "This lightweight 3mm basswood plywood charm is designed to hang from a vehicle rear-view mirror or be worn as a pendant. It includes a woven cord and laser-engraved detailing.",
 },
     {
@@ -257,7 +257,10 @@
         'images/wall-desk-decor/ganesha-framed-1.jpg',
         'images/wall-desk-decor/ganesha-framed-2.jpg',
         'images/wall-desk-decor/ganesha-framed-3.jpg',
-        'images/wall-desk-decor/ganesha-framed-4.jpg'
+        'images/wall-desk-decor/ganesha-framed-4.jpg',
+        'images/wall-desk-decor/ganesha-framed-5.jpg',
+        'images/wall-desk-decor/ganesha-framed-6.jpg',
+        'images/wall-desk-decor/ganesha-framed-7.jpg'
       ],
       darkImage: null,
       category: 'wall-desk-decor',
@@ -289,7 +292,7 @@
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'bookmark',
       description: 'Slim 3mm basswood plywood bookmark with tassel and ready-made decorative engraving.',
-          shortDescription: "A slim carved-pillar bookmark with a tassel.",
+      shortDescription: "A slim carved-pillar bookmark with a tassel.",
       longDescription: "A slim 3mm basswood plywood bookmark featuring a carved-pillar-inspired design and tassel. Its lightweight profile makes it suitable for everyday reading and gifting.",
 },
     {
@@ -309,7 +312,7 @@
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'portrait',
       description: 'Photo-grade 0.05mm laser-engraved 3mm basswood plywood portrait with stand and custom caption.',
-          shortDescription: "A photo-engraved basswood portrait with a display stand and caption.",
+      shortDescription: "A photo-engraved basswood portrait with a display stand and caption.",
       longDescription: "Your supplied photograph is converted into a high-detail laser engraving on 3mm basswood plywood. The portrait includes a stand and custom caption, with Small, Medium and Large size options.",
 }
   ];
@@ -376,8 +379,8 @@
     materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
     artType: 'coaster',
     description: 'Decorative 3mm basswood plywood coasters featuring ready-made designs.',
-        shortDescription: "Ready-made decorative designs on 3mm basswood plywood coasters.",
-      longDescription: "These decorative coasters are made from 3mm basswood plywood and feature ready-made engraved designs. This is the ready-made coaster option; choose one of the separate personalised coaster products to supply your own image or text.",
+    shortDescription: "Ready-made decorative designs on 3mm basswood plywood coasters.",
+    longDescription: "These decorative coasters are made from 3mm basswood plywood and feature ready-made engraved designs. This is the ready-made coaster option; choose one of the separate personalised coaster products to supply your own image or text.",
 });
   PRODUCTS.push({
     id: 'personalised-coasters',
