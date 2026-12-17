@@ -169,8 +169,10 @@
       occasions: ['Housewarming', 'Dashain', 'Tihar'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'key-hanger',
-      description: 'Intricate Newari lattice key hanger crafted from 3mm basswood plywood with 5 brass hooks and a ready-made decorative nameplate.'
-    },
+      description: 'Intricate Newari lattice key hanger crafted from 3mm basswood plywood with 5 brass hooks and a ready-made decorative nameplate.',
+          shortDescription: "A Newari-inspired Ankhi Jhyal key hanger with five brass hooks.",
+      longDescription: "Inspired by traditional Newari window latticework, this 3mm basswood plywood key hanger combines decorative carving with everyday function. It includes five brass hooks and a ready-made decorative nameplate. Choose the finish shown in the product options.",
+},
     {
       id: 'himalayan-car-charm',
       title: 'Himalayan Car Charm & Pendant',
@@ -186,8 +188,10 @@
       occasions: ['Birthday', 'Graduation', 'Dashain'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'charm',
-      description: 'Rear-view mirror 3mm basswood plywood car charm with woven cord and laser engraving.'
-    },
+      description: 'Rear-view mirror 3mm basswood plywood car charm with woven cord and laser engraving.',
+          shortDescription: "A lightweight basswood charm for your rear-view mirror or as a pendant.",
+      longDescription: "This lightweight 3mm basswood plywood charm is designed to hang from a vehicle rear-view mirror or be worn as a pendant. It includes a woven cord and laser-engraved detailing.",
+},
     {
       id: 'botanical-wood-earrings',
       title: 'Mandala 3mm Basswood Earrings',
@@ -203,8 +207,10 @@
       occasions: ["Mother's Day", 'Birthday', 'Tihar', 'Bhaitika'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'earrings',
-      description: 'Ultra-lightweight laser-cut 3mm basswood plywood earrings finished with hypoallergenic surgical steel hooks.'
-    },
+      description: 'Ultra-lightweight laser-cut 3mm basswood plywood earrings finished with hypoallergenic surgical steel hooks.',
+          shortDescription: "Lightweight laser-cut basswood earrings with surgical steel hooks.",
+      longDescription: "These ultra-lightweight earrings are laser-cut from 3mm basswood plywood and finished with hypoallergenic surgical steel hooks. The detailed cut-out pattern gives each pair a distinctive handcrafted look.",
+},
     {
       id: 'custom-photo-keychain',
       title: 'Custom Engraved Photo Keychain',
@@ -220,8 +226,10 @@
       occasions: ["Father's Day", 'Anniversary', 'Rakshya Bandhan', 'Bhaitika'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'keychain',
-      description: 'Pocket-sized 3mm basswood plywood keepsake keychain with stainless split ring and ready-made decorative engraving.'
-    },
+      description: 'Pocket-sized 3mm basswood plywood keepsake keychain with stainless split ring and ready-made decorative engraving.',
+          shortDescription: "A compact engraved basswood keychain with a stainless split ring.",
+      longDescription: "A pocket-sized keepsake made from 3mm basswood plywood, supplied with a stainless split ring. The product detail page lets you select the available finish and add your engraving text.",
+},
     {
       id: 'fridge-magnet-keepsake',
       title: 'Engraved Basswood Fridge Magnet',
@@ -237,8 +245,10 @@
       occasions: ['Housewarming', "Mother's Day", 'Tihar'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'magnet',
-      description: 'Strong magnet-backed 3mm basswood plywood keepsake featuring crisp laser-etched artwork.'
-    },
+      description: 'Strong magnet-backed 3mm basswood plywood keepsake featuring crisp laser-etched artwork.',
+          shortDescription: "A decorative basswood keepsake with a magnet backing.",
+      longDescription: "A 3mm basswood plywood keepsake with a magnet backing, designed for display on a fridge or other magnetic surface. Its laser-etched artwork makes it a practical small gift.",
+},
     {
       id: 'ganesha-desk-idol',
       title: 'Tiered Ganesha Desk & Dashboard Idol',
@@ -278,8 +288,10 @@
       occasions: ['Graduation', 'Birthday', 'Bhaitika', 'Rakshya Bandhan'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'bookmark',
-      description: 'Slim 3mm basswood plywood bookmark with tassel and ready-made decorative engraving.'
-    },
+      description: 'Slim 3mm basswood plywood bookmark with tassel and ready-made decorative engraving.',
+          shortDescription: "A slim carved-pillar bookmark with a tassel.",
+      longDescription: "A slim 3mm basswood plywood bookmark featuring a carved-pillar-inspired design and tassel. Its lightweight profile makes it suitable for everyday reading and gifting.",
+},
     {
       id: 'family-photo-portrait',
       title: 'Laser-Engraved Family Photo Portrait',
@@ -296,14 +308,16 @@
       occasions: ['Anniversary', "Mother's Day", "Father's Day", 'Dashain'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'portrait',
-      description: 'Photo-grade 0.05mm laser-engraved 3mm basswood plywood portrait with stand and custom caption.'
-    }
+      description: 'Photo-grade 0.05mm laser-engraved 3mm basswood plywood portrait with stand and custom caption.',
+          shortDescription: "A photo-engraved basswood portrait with a display stand and caption.",
+      longDescription: "Your supplied photograph is converted into a high-detail laser engraving on 3mm basswood plywood. The portrait includes a stand and custom caption, with Small, Medium and Large size options.",
+}
   ];
 
   // Separate standard designs from customer-personalised versions.
   // New personalised variants initially inherit the matching standard product price.
   const productById = id => PRODUCTS.find(product => product.id === id);
-  const addPersonalisedVariant = (sourceId, id, title, productType) => {
+  const addPersonalisedVariant = (sourceId, id, title, productType, descriptions = {}) => {
     const source = productById(sourceId);
     // Keep the storefront alive if a source product is renamed or removed.
     if (!source) {
@@ -323,19 +337,21 @@
       gallery: variantImages,
       isPersonalised: true,
       defaultPreviewText: 'YOUR TEXT',
-      description: `${source.description} Available with your own custom engraving (up to ${FREE_TEXT_CHAR_LIMIT} characters).`
+      description: `${source.description} Available with your own custom engraving (up to ${FREE_TEXT_CHAR_LIMIT} characters).`,
+      shortDescription: descriptions.short || `${title} with your own personal touch.`,
+      longDescription: descriptions.long || `${source.longDescription || source.description} Personalise this item with your chosen engraving (up to ${FREE_TEXT_CHAR_LIMIT} characters).`
     });
   };
   PRODUCTS.forEach(product => {
     product.isPersonalised = product.artType === 'portrait';
     product.collectionSubtype = product.productType;
   });
-  addPersonalisedVariant('himalayan-car-charm', 'personalised-car-charm', 'Personalised Car Charm', 'Personalised Car Charms');
-  addPersonalisedVariant('heritage-bookmark', 'personalised-bookmark', 'Personalised Bookmark', 'Personalised Bookmarks');
-  addPersonalisedVariant('custom-photo-keychain', 'personalised-keychain', 'Personalised Keychain', 'Personalised Keychains');
-  addPersonalisedVariant('fridge-magnet-keepsake', 'personalised-fridge-magnet', 'Personalised Fridge Magnet', 'Personalised Fridge Magnets');
-  addPersonalisedVariant('ankhi-jhyal-key-hanger', 'personalised-key-hanger', 'Personalised Key Hanger', 'Personalised Key Hangers');
-  addPersonalisedVariant('ganesha-desk-idol', 'personalised-desk-figurine', 'Personalised Desk & Dashboard Figurine', 'Personalised Desk & Dashboard Figurines');
+  addPersonalisedVariant('himalayan-car-charm', 'personalised-car-charm', 'Personalised Car Charm', 'Personalised Car Charms', { short: "A basswood car charm personalised with your chosen short engraving.", long: "A lightweight 3mm basswood plywood charm for a rear-view mirror or pendant. Add a name, date or short phrase of up to 25 characters to make it your own." });
+  addPersonalisedVariant('heritage-bookmark', 'personalised-bookmark', 'Personalised Bookmark', 'Personalised Bookmarks', { short: "A basswood bookmark personalised with your chosen text or uploaded image.", long: "A slim 3mm basswood plywood bookmark with tassel. Choose Text Engraving for a name or short phrase of up to 25 characters, or Image Engraving to upload your own JPG, PNG or WebP image." });
+  addPersonalisedVariant('custom-photo-keychain', 'personalised-keychain', 'Personalised Keychain', 'Personalised Keychains', { short: "A basswood keychain personalised with your chosen text or uploaded image.", long: "A compact 3mm basswood plywood keepsake with a stainless split ring. Choose Text Engraving for up to 25 characters or Image Engraving to upload your own image." });
+  addPersonalisedVariant('fridge-magnet-keepsake', 'personalised-fridge-magnet', 'Personalised Fridge Magnet', 'Personalised Fridge Magnets', { short: "A magnet-backed basswood keepsake with your custom engraving.", long: "A magnet-backed 3mm basswood plywood keepsake personalised with a name, date or short message of up to 25 characters." });
+  addPersonalisedVariant('ankhi-jhyal-key-hanger', 'personalised-key-hanger', 'Personalised Key Hanger', 'Personalised Key Hangers', { short: "A Newari-inspired key hanger with your own short engraved message.", long: "A Newari-inspired 3mm basswood plywood key hanger with five brass hooks. Add a short personal engraving of up to 25 characters to make the piece your own." });
+  addPersonalisedVariant('ganesha-desk-idol', 'personalised-desk-figurine', 'Personalised Desk & Dashboard Figurine', 'Personalised Desk & Dashboard Figurines', { short: "A layered desk or dashboard figurine with custom engraving.", long: "A freestanding layered 3mm basswood plywood figurine for desks, shelves or dashboards. Add a short custom engraving of up to 25 characters." });
   ['personalised-car-charm','personalised-fridge-magnet','personalised-key-hanger','personalised-desk-figurine'].forEach(id => {
     const p = productById(id); if (p) { p.personalisationMode = true; p.photoUpload = false; p.textPersonalisation = false; }
   });
@@ -359,8 +375,10 @@
     occasions: ['Housewarming', "Mother's Day", "Father's Day", 'Birthday'],
     materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
     artType: 'coaster',
-    description: 'Decorative 3mm basswood plywood coasters featuring ready-made designs.'
-  });
+    description: 'Decorative 3mm basswood plywood coasters featuring ready-made designs.',
+        shortDescription: "Ready-made decorative designs on 3mm basswood plywood coasters.",
+      longDescription: "These decorative coasters are made from 3mm basswood plywood and feature ready-made engraved designs. This is the ready-made coaster option; choose one of the separate personalised coaster products to supply your own image or text.",
+});
   PRODUCTS.push({
     id: 'personalised-coasters',
     title: 'Personalised Coasters',
@@ -386,53 +404,13 @@
     occasions: ['Housewarming', "Mother's Day", "Father's Day", 'Birthday', 'Anniversary'],
     materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
     artType: 'coaster',
-    description: 'Personalised 3mm basswood plywood coasters, engraved with your uploaded image or custom text.'
-  });
+    description: 'Personalised 3mm basswood plywood coasters, engraved with your uploaded image or custom text.',
+        shortDescription: "Basswood coasters personalised with your chosen text or uploaded image.",
+      longDescription: "Choose Text Engraving for a name, date or short message of up to 25 characters, or Image Engraving to upload a JPG, PNG or WebP image. Uploaded images are attached to your order request and stored privately in the order-specific Google Drive folder.",
+});
 
-  // Every product has its own three replaceable gallery slots. The first image is
-  // the collection-card image; the remaining two appear in the product detail gallery.
-  const PRODUCT_SHORT_DESCRIPTIONS = {
-    'ankhi-jhyal-key-hanger': 'A Newari-inspired Ankhi Jhyal key hanger with five brass hooks.',
-    'himalayan-car-charm': 'A lightweight basswood charm for your rear-view mirror or as a pendant.',
-    'botanical-wood-earrings': 'Lightweight laser-cut basswood earrings with surgical steel hooks.',
-    'custom-photo-keychain': 'A compact engraved basswood keychain with a stainless split ring.',
-    'fridge-magnet-keepsake': 'A decorative basswood keepsake with a magnet backing.',
-    'pagoda-desk-figurine': 'A layered pagoda-inspired figurine for desks, shelves or dashboards.',
-    'heritage-bookmark': 'A slim carved-pillar bookmark with a tassel.',
-    'family-photo-portrait': 'A photo-engraved basswood portrait with a display stand and caption.',
-    'personalised-car-charm': 'A basswood car charm personalised with your chosen short engraving.',
-    'personalised-bookmark': 'A basswood bookmark personalised with your chosen text or uploaded image.',
-    
-    'personalised-keychain': 'A basswood keychain personalised with your chosen text or uploaded image.',
-    
-    'personalised-fridge-magnet': 'A magnet-backed basswood keepsake with your custom engraving.',
-    'personalised-key-hanger': 'A Newari-inspired key hanger with your own short engraved message.',
-    'personalised-desk-figurine': 'A layered desk or dashboard figurine with custom engraving.',
-    'coasters': 'Ready-made decorative designs on 3mm basswood plywood coasters.',
-    'personalised-coasters': 'Basswood coasters personalised with your chosen text or uploaded image.',
-    
-  };
-  const PRODUCT_LONG_DESCRIPTIONS = {
-    'ankhi-jhyal-key-hanger': 'Inspired by traditional Newari window latticework, this 3mm basswood plywood key hanger combines decorative carving with everyday function. It includes five brass hooks and a ready-made decorative nameplate. Choose the finish shown in the product options.',
-    'himalayan-car-charm': 'This lightweight 3mm basswood plywood charm is designed to hang from a vehicle rear-view mirror or be worn as a pendant. It includes a woven cord and laser-engraved detailing.',
-    'botanical-wood-earrings': 'These ultra-lightweight earrings are laser-cut from 3mm basswood plywood and finished with hypoallergenic surgical steel hooks. The detailed cut-out pattern gives each pair a distinctive handcrafted look.',
-    'custom-photo-keychain': 'A pocket-sized keepsake made from 3mm basswood plywood, supplied with a stainless split ring. The product detail page lets you select the available finish and add your engraving text.',
-    'fridge-magnet-keepsake': 'A 3mm basswood plywood keepsake with a magnet backing, designed for display on a fridge or other magnetic surface. Its laser-etched artwork makes it a practical small gift.',
-    'pagoda-desk-figurine': 'A freestanding, layered 3mm basswood plywood figurine inspired by pagoda architecture. Display it on a desk, shelf or dashboard as a decorative keepsake.',
-    'heritage-bookmark': 'A slim 3mm basswood plywood bookmark featuring a carved-pillar-inspired design and tassel. Its lightweight profile makes it suitable for everyday reading and gifting.',
-    'family-photo-portrait': 'Your supplied photograph is converted into a high-detail laser engraving on 3mm basswood plywood. The portrait includes a stand and custom caption, with Small, Medium and Large size options.',
-    'personalised-car-charm': 'A lightweight 3mm basswood plywood charm for a rear-view mirror or pendant. Add a name, date or short phrase of up to 25 characters to make it your own.',
-    'personalised-bookmark': 'A slim 3mm basswood plywood bookmark with tassel. Choose Text Engraving for a name or short phrase of up to 25 characters, or Image Engraving to upload your own JPG, PNG or WebP image.',
-    
-    'personalised-keychain': 'A compact 3mm basswood plywood keepsake with a stainless split ring. Choose Text Engraving for up to 25 characters or Image Engraving to upload your own image.',
-    
-    'personalised-fridge-magnet': 'A magnet-backed 3mm basswood plywood keepsake personalised with a name, date or short message of up to 25 characters.',
-    'personalised-key-hanger': 'A Newari-inspired 3mm basswood plywood key hanger with five brass hooks. Add a short personal engraving of up to 25 characters to make the piece your own.',
-    'personalised-desk-figurine': 'A freestanding layered 3mm basswood plywood figurine for desks, shelves or dashboards. Add a short custom engraving of up to 25 characters.',
-    'coasters': 'These decorative coasters are made from 3mm basswood plywood and feature ready-made engraved designs. This is the ready-made coaster option; choose one of the separate personalised coaster products to supply your own image or text.',
-    'personalised-coasters': 'Choose Text Engraving for a name, date or short message of up to 25 characters, or Image Engraving to upload a JPG, PNG or WebP image. Uploaded images are attached to your order request and stored privately in the order-specific Google Drive folder.',
-    
-  };
+  // Product descriptions now live with each product definition (or variant configuration).
+
   PRODUCTS.forEach(product => {
     if (product.id.includes('bookmark')) product.collectionSubtype = 'Bookmarks';
     if (product.id.includes('keychain')) product.collectionSubtype = 'Keychains';
@@ -452,9 +430,9 @@
     // Keep both image fields in sync for older and newer gallery components.
     product.images = [...product.gallery];
     product.image = product.gallery[0] || product.image;
-    // Inline descriptions on the product object take priority; maps remain fallbacks.
-    product.shortDescription = product.shortDescription || PRODUCT_SHORT_DESCRIPTIONS[slug] || product.description;
-    product.longDescription = product.longDescription || PRODUCT_LONG_DESCRIPTIONS[slug] || product.description;
+    // Descriptions are maintained directly on each product definition.
+    product.shortDescription = product.shortDescription || product.description || '';
+    product.longDescription = product.longDescription || product.description || '';
     if (!product.collectionSubtype) product.collectionSubtype = product.productType;
   });
 
