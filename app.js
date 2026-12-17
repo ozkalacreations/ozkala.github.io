@@ -257,10 +257,7 @@
         'images/wall-desk-decor/ganesha-framed-1.jpg',
         'images/wall-desk-decor/ganesha-framed-2.jpg',
         'images/wall-desk-decor/ganesha-framed-3.jpg',
-        'images/wall-desk-decor/ganesha-framed-4.jpg',
-        'images/wall-desk-decor/ganesha-framed-5.jpg',
-        'images/wall-desk-decor/ganesha-framed-6.jpg',
-        'images/wall-desk-decor/ganesha-framed-7.jpg'
+        'images/wall-desk-decor/ganesha-framed-4.jpg'
       ],
       darkImage: null,
       category: 'wall-desk-decor',
@@ -272,8 +269,8 @@
       occasions: ['Dashain', 'Tihar', 'Graduation', 'Housewarming'],
       materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
       artType: 'idol',
-      shortDescription: 'A beautifully layered Ganesha idol, perfect for desks, shelves and car dashboards.',
-      longDescription: 'Freestanding layered 3mm basswood plywood figurine designed for desks, shelves, or car dashboards.',
+      shortDescription: 'A beautifully layered Ganesha idol, designed for desks, shelves and car dashboards.',
+      longDescription: 'This tiered Ganesha desk and dashboard idol is crafted from 3mm basswood plywood. Its layered design creates depth and detail, making it a thoughtful decorative piece for your home, office or vehicle.',
       description: 'Freestanding layered 3mm basswood plywood figurine designed for desks, shelves, or car dashboards.'
     },
     {
