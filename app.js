@@ -498,9 +498,9 @@
       title: 'Laser-Engraved Photo Portrait',
       image: 'images/portraits-keepsakes/laser-engraved-portrait-1.jpg',
       images: [
-        'images/wall-desk-decor/laser-engraved-portrait-1.jpg',
-        'images/wall-desk-decor/laser-engraved-portrait-2.jpg',
-        'images/wall-desk-decor/laser-engraved-portrait-3.jpg'
+        'images/portraits-keepsakes/laser-engraved-portrait-1.jpg',
+        'images/portraits-keepsakes/laser-engraved-portrait-2.jpg',
+        'images/portraits-keepsakes/laser-engraved-portrait-3.jpg'
       ],
       videoUrl: 'videos/laser-engraved-portrait.MP4',
       darkImage: null,
