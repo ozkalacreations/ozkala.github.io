@@ -30,7 +30,11 @@
     'personalised-key-hanger': 'OZ-WD-003',
     'personalised-desk-figurine': 'OZ-WD-004',
     'coasters': 'OZ-WD-005',
-    'personalised-coasters': 'OZ-WD-006'
+    'personalised-coasters': 'OZ-WD-006',
+    'personalised-birthday-cake-topper': 'OZ-CE-001',
+    'personalised-wedding-cake-topper': 'OZ-CE-002',
+    'personalised-anniversary-cake-topper': 'OZ-CE-003',
+    'special-celebration-cake-topper': 'OZ-CE-004'
   };
 
   /**
@@ -530,6 +534,111 @@
       longDescription: "Your supplied photograph is converted into a high-detail laser engraving on 3mm basswood plywood. The portrait includes a stand and custom caption, with Small, Medium and Large size options.",
 }
   ];
+
+  // Personalised cake toppers: text engraving only, with no finish surcharge.
+  const CAKE_TOPPER_PLACEHOLDER = 'images/celebration-events/celebration-events-placeholder.svg';
+  PRODUCTS.push(
+    {
+      id: 'personalised-birthday-cake-topper',
+      title: 'Personalised Birthday Cake Topper',
+      image: CAKE_TOPPER_PLACEHOLDER,
+      images: [CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER],
+      category: 'celebration-events',
+      productType: 'Cake Toppers',
+      collectionSubtype: 'Cake Toppers',
+      priceAUD: 9.99,
+      compareAtAUD: null,
+      sale: false,
+      inStock: true,
+      isPersonalised: true,
+      textPersonalisation: true,
+      textOnlyEngraving: true,
+      photoUpload: false,
+      personalisationMode: false,
+      defaultPreviewText: 'HAPPY BIRTHDAY',
+      occasions: ['Birthday'],
+      materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+      artType: 'cake-topper',
+      description: 'A personalised birthday cake topper with your chosen text engraved on a laser-cut wooden design.',
+      shortDescription: 'Celebrate their special day with a cake topper personalised with your own wording.',
+      longDescription: 'A laser-cut 3mm basswood plywood birthday cake topper, personalised with your chosen name or short message. Text engraving only; up to 25 characters. Dark Deep-Burn and image engraving are not available for this product.'
+    },
+    {
+      id: 'personalised-wedding-cake-topper',
+      title: 'Personalised Wedding Cake Topper',
+      image: CAKE_TOPPER_PLACEHOLDER,
+      images: [CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER],
+      category: 'celebration-events',
+      productType: 'Cake Toppers',
+      collectionSubtype: 'Cake Toppers',
+      priceAUD: 9.99,
+      compareAtAUD: null,
+      sale: false,
+      inStock: true,
+      isPersonalised: true,
+      textPersonalisation: true,
+      textOnlyEngraving: true,
+      photoUpload: false,
+      personalisationMode: false,
+      defaultPreviewText: 'JUST MARRIED',
+      occasions: ['Wedding', 'Anniversary'],
+      materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+      artType: 'cake-topper',
+      description: 'A personalised wedding cake topper with your chosen names or wording.',
+      shortDescription: 'Add a personal touch to your wedding cake with custom text.',
+      longDescription: 'A laser-cut 3mm basswood plywood wedding cake topper, personalised with your chosen names or short message. Text engraving only; up to 25 characters. Dark Deep-Burn and image engraving are not available for this product.'
+    },
+    {
+      id: 'personalised-anniversary-cake-topper',
+      title: 'Personalised Anniversary Cake Topper',
+      image: CAKE_TOPPER_PLACEHOLDER,
+      images: [CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER],
+      category: 'celebration-events',
+      productType: 'Cake Toppers',
+      collectionSubtype: 'Cake Toppers',
+      priceAUD: 9.99,
+      compareAtAUD: null,
+      sale: false,
+      inStock: true,
+      isPersonalised: true,
+      textPersonalisation: true,
+      textOnlyEngraving: true,
+      photoUpload: false,
+      personalisationMode: false,
+      defaultPreviewText: 'HAPPY ANNIVERSARY',
+      occasions: ['Anniversary'],
+      materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+      artType: 'cake-topper',
+      description: 'A personalised anniversary cake topper for a memorable celebration.',
+      shortDescription: 'Mark a special milestone with a cake topper personalised with your wording.',
+      longDescription: 'A laser-cut 3mm basswood plywood anniversary cake topper, personalised with your chosen names, date or short message. Text engraving only; up to 25 characters. Dark Deep-Burn and image engraving are not available for this product.'
+    },
+    {
+      id: 'special-celebration-cake-topper',
+      title: 'Special Celebration Cake Topper',
+      image: CAKE_TOPPER_PLACEHOLDER,
+      images: [CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER],
+      category: 'celebration-events',
+      productType: 'Cake Toppers',
+      collectionSubtype: 'Cake Toppers',
+      priceAUD: 9.99,
+      compareAtAUD: null,
+      sale: false,
+      inStock: true,
+      isPersonalised: true,
+      textPersonalisation: true,
+      textOnlyEngraving: true,
+      photoUpload: false,
+      personalisationMode: false,
+      defaultPreviewText: 'CELEBRATE',
+      occasions: ['Birthday', 'Anniversary', 'Graduation', 'Housewarming'],
+      materials: [{ name: '3mm Basswood Plywood', hex: '#D2A674' }],
+      artType: 'cake-topper',
+      description: 'A custom-text cake topper for birthdays, milestones and other special occasions.',
+      shortDescription: 'Make any occasion extra special with your own engraved wording.',
+      longDescription: 'A laser-cut 3mm basswood plywood cake topper for special celebrations, personalised with your chosen short message. Text engraving only; up to 25 characters. Dark Deep-Burn and image engraving are not available for this product.'
+    }
+  );
 
   // Separate standard designs from customer-personalised versions.
   // New personalised variants initially inherit the matching standard product price.
@@ -1174,7 +1283,7 @@ PRODUCTS.push({
   function renderProductDetailPage(p) {
     const host = document.getElementById('product-detail-content');
     const state = getCardState(p.id);
-    let finish = state.finish || 'natural', size = state.size || 'small';
+    let finish = p.textOnlyEngraving ? 'natural' : (state.finish || 'natural'), size = state.size || 'small';
     let engraving = (state.text || '').slice(0, FREE_TEXT_CHAR_LIMIT);
     let occasion = '', quantity = 1, materialIndex = 0, photoIndex = 0;
     let selectedPortraitPhoto = null, personalisationChoice = p.id === 'personalised-desk-figurine' ? 'photo' : 'text';
@@ -1219,7 +1328,7 @@ PRODUCTS.push({
             <p class="product-detail-stock">${p.inStock?'Available to order':'Currently unavailable'}</p>
             <p class="product-detail-description">${escapeHTML(p.shortDescription || p.description)}</p>
             ${p.personalisationMode && p.id !== 'personalised-desk-figurine' ? `<div class="product-option-group"><span class="product-option-label">Choose personalisation</span><div class="personalisation-choice-pills"><button type="button" data-personalisation-choice="text" class="${personalisationChoice==='text'?'is-selected':''}">Text Engraving</button><button type="button" data-personalisation-choice="photo" class="${personalisationChoice==='photo'?'is-selected':''}">Image Engraving</button></div></div>` : ''}
-            ${p.isPersonalised ? `<div class="product-option-group">
+            ${p.isPersonalised && !p.textOnlyEngraving ? `<div class="product-option-group">
               <span class="product-option-label">Engraving finish</span>
               <div class="product-option-buttons">${ENGRAVING_FINISHES.map(f=>`<button type="button" data-detail-finish="${f.id}" class="${finish===f.id?'is-selected':''}">${f.label} <small>${f.badge}</small></button>`).join('')}</div>
             </div>` : ''}
