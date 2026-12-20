@@ -541,8 +541,11 @@
     {
       id: 'personalised-birthday-cake-topper',
       title: 'Personalised Birthday Cake Topper',
-      image: CAKE_TOPPER_PLACEHOLDER,
-      images: [CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER],
+      image: 'images/celebration-events/personalised-nepali-birthday-cake-topper-1.jpg',
+      images: [
+        'images/celebration-events/personalised-nepali-birthday-cake-topper-1.jpg',
+        'images/celebration-events/personalised-nepali-birthday-cake-topper-2.jpg'
+      ],
       category: 'celebration-events',
       productType: 'Cake Toppers',
       collectionSubtype: 'Cake Toppers',
@@ -566,8 +569,11 @@
     {
       id: 'personalised-wedding-cake-topper',
       title: 'Personalised Wedding Cake Topper',
-      image: CAKE_TOPPER_PLACEHOLDER,
-      images: [CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER],
+      image: 'images/celebration-events/personalised-wedding-cake-topper-1.jpg',
+      images: [
+        'images/celebration-events/personalised-wedding-cake-topper-1.jpg',
+        'images/celebration-events/personalised-wedding-cake-topper-2.jpg'
+      ],
       category: 'celebration-events',
       productType: 'Cake Toppers',
       collectionSubtype: 'Cake Toppers',
@@ -591,8 +597,11 @@
     {
       id: 'personalised-anniversary-cake-topper',
       title: 'Personalised Anniversary Cake Topper',
-      image: CAKE_TOPPER_PLACEHOLDER,
-      images: [CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER],
+      image: 'images/celebration-events/personalised-anniversary-cake-topper-1.jpg',
+      images: [
+        'images/celebration-events/personalised-anniversary-cake-topper-1.jpg',
+        'images/celebration-events/personalised-anniversary-cake-topper-2.jpg'
+      ],
       category: 'celebration-events',
       productType: 'Cake Toppers',
       collectionSubtype: 'Cake Toppers',
@@ -616,8 +625,11 @@
     {
       id: 'special-celebration-cake-topper',
       title: 'Special Celebration Cake Topper',
-      image: CAKE_TOPPER_PLACEHOLDER,
-      images: [CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER, CAKE_TOPPER_PLACEHOLDER],
+      image: 'images/celebration-events/personalised-celebration-cake-topper-1.jpg',
+      images: [
+        'images/celebration-events/personalised-celebration-cake-topper-1.jpg',
+        'images/celebration-events/personalised-celebration-cake-topper-2.jpg'
+      ],
       category: 'celebration-events',
       productType: 'Cake Toppers',
       collectionSubtype: 'Cake Toppers',
