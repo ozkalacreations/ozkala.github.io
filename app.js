@@ -123,6 +123,11 @@
       desc: 'High-detail laser-engraved 3mm basswood plywood photo portraits available in Small, Medium, and Large sizes.',
       subtypes: ['Portraits']
     },
+    'celebration-events': {
+      title: 'Celebration & Events',
+      desc: 'Thoughtful laser-cut and personalised details for birthdays, weddings, anniversaries, and special celebrations.',
+      subtypes: ['Cake Toppers']
+    },
     'catalog': {
       title: 'Catalog',
       desc: 'All OzKala Creations 3mm basswood plywood pieces in one place. Filter by occasion, product type, availability, or price.',
@@ -136,7 +141,8 @@
         'Bookmarks',
         'Keychains',
         'Fridge Magnets',
-        'Portraits'
+        'Portraits',
+        'Cake Toppers'
       ]
     },
     'personalised-gifts': {
@@ -1352,6 +1358,10 @@ PRODUCTS.push({
       title: 'Laser-Engraved Photo Portraits — Small, Medium & Large | OzKala Creations',
       desc: '0.05mm precision laser-engraved 3mm basswood plywood family & pet photo portraits in Small, Medium, and Large sizes.'
     },
+    'celebration-events': {
+      title: 'Celebration & Events — Custom Cake Toppers | OzKala Creations',
+      desc: 'Discover laser-cut and personalised cake toppers for birthdays, weddings, anniversaries, and special celebrations, handcrafted in Sydney, Australia.'
+    },
     catalog: {
       title: 'Full Catalog — Custom Laser-Engraved 3mm Basswood Gifts | OzKala Creations',
       desc: 'Browse all OzKala Creations laser-engraved 3mm basswood plywood gifts and filter by occasion, product type, availability, or price.'
@@ -1367,6 +1377,7 @@ PRODUCTS.push({
     'wearables-charms': 'wearables-&-charms',
     'keychains-magnets': 'keychains-&-magnets',
     'portraits-keepsakes': 'portraits-&-keepsakes',
+    'celebration-events': 'celebration-&-events',
     'personalised-gifts': 'personalised-gifts',
     'catalog': 'catalog'
   };
