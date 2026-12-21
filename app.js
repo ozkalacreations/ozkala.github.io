@@ -152,7 +152,7 @@
     'personalised-gifts': {
       title: 'Personalised Gifts',
       desc: 'Thoughtful keepsakes made uniquely yours with custom text engraving or a personalised portrait photo.',
-      subtypes: ['Personalised Car Charms', 'Personalised Bookmarks', 'Personalised Keychains', 'Personalised Fridge Magnets', 'Personalised Key Hangers', 'Personalised Desk & Dashboard Figurines', 'Personalised Coasters', 'Portraits']
+      subtypes: ['Personalised Car Charms', 'Personalised Bookmarks', 'Personalised Keychains', 'Personalised Fridge Magnets', 'Personalised Key Hangers', 'Personalised Desk & Dashboard Figurines', 'Personalised Coasters', 'Portraits', 'Personalised Cake Toppers']
     }
   };
 
@@ -900,13 +900,13 @@ PRODUCTS.push({
      ------------------------------------------------------------------------ */
   const HERO_SLIDES = [
     {
-      eyebrow: '0.05mm Basswood Photo Etching',
-      badge: 'Personalised Portraits',
-      title: 'Personalised Laser-Engraved Photo Portraits',
-      subtitle: 'Turn a favourite photograph into a keepsake, precision-engraved on 3mm basswood plywood in Small, Medium, or Large sizes.',
-      productId: 'photo-portrait',
-      targetRoute: 'portraits-keepsakes',
-      ctaLabel: 'Shop Portraits & Keepsakes'
+      eyebrow: 'Personalised Keepsakes',
+      badge: 'Custom Engraving',
+      title: 'Custom Engraved Keychain',
+      subtitle: 'A compact, personalised basswood keychain with your own wording, thoughtfully engraved in Sydney.',
+      productId: 'personalised-keychain',
+      targetRoute: 'keychains-magnets',
+      ctaLabel: 'Shop Keychains & Magnets'
     },
     {
       eyebrow: 'Layered Nepali-Inspired Craft',
@@ -918,13 +918,13 @@ PRODUCTS.push({
       ctaLabel: 'Shop Wall & Desk Decor'
     },
     {
-      eyebrow: 'Thoughtful Everyday Home Gifts',
+      eyebrow: 'Coffee-Time Home Details',
       badge: 'Coaster Collection',
-      title: 'Decorative & Personalised Coasters',
-      subtitle: 'Explore ready-made coaster designs and personalised options made for your home or a thoughtful gift.',
-      productId: 'personalised-coasters',
+      title: 'Coffee Cup Heart Coasters',
+      subtitle: 'A charming set of coffee cup and heart-shaped coasters, designed to bring a little warmth to your coffee moments.',
+      productId: 'coffee-cup-heart-coasters',
       targetRoute: 'wall-desk-decor',
-      ctaLabel: 'Shop Coasters'
+      ctaLabel: 'Shop Wall & Desk Decor'
     }
   ];
 
@@ -1832,7 +1832,7 @@ PRODUCTS.push({
     let filtered = baseList.filter(p => {
       if (filterState.occasions.size > 0 && (!Array.isArray(p.occasions) || !p.occasions.some(o => filterState.occasions.has(o)))) return false;
       const subtypeForFilter = currentRoute === 'personalised-gifts'
-        ? p.productType
+        ? (p.productType === 'Cake Toppers' ? 'Personalised Cake Toppers' : p.productType)
         : (p.collectionSubtype || p.productType);
       if (filterState.types.size > 0 && !filterState.types.has(subtypeForFilter)) return false;
       if (inStockOnly && !outStockOnly && !p.inStock) return false;
