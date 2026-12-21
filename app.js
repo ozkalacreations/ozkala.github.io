@@ -900,31 +900,31 @@ PRODUCTS.push({
      ------------------------------------------------------------------------ */
   const HERO_SLIDES = [
     {
-      eyebrow: 'Ozकला Creations · Sydney Laser Studio',
+      eyebrow: '0.05mm Basswood Photo Etching',
+      badge: 'Personalised Portraits',
+      title: 'Personalised Laser-Engraved Photo Portraits',
+      subtitle: 'Turn a favourite photograph into a keepsake, precision-engraved on 3mm basswood plywood in Small, Medium, or Large sizes.',
+      productId: 'photo-portrait',
+      targetRoute: 'portraits-keepsakes',
+      ctaLabel: 'Shop Portraits & Keepsakes'
+    },
+    {
+      eyebrow: 'Layered Nepali-Inspired Craft',
       badge: 'Featured Creation',
-      title: 'Heritage Ankhi Jhyal Key Hanger',
-      subtitle: 'Newari carved window lattice crafted from 3mm basswood plywood. Available in Natural Engraving or Dark Deep-Burn (+$5 AUD).',
-      productId: 'ankhi-jhyal-key-hanger',
+      title: 'Tiered Ganesha Desk & Dashboard Idol',
+      subtitle: 'A beautifully layered Ganesha design, crafted from 3mm basswood plywood for your desk, shelf, or dashboard.',
+      productId: 'ganesha-desk-idol',
       targetRoute: 'wall-desk-decor',
       ctaLabel: 'Shop Wall & Desk Decor'
     },
     {
-      eyebrow: '0.05mm Basswood Photo Etching',
-      badge: 'Custom Portraits',
-      title: 'Laser-Engraved Family Photo Portraits',
-      subtitle: 'Custom photo engraving on 3mm basswood plywood in Small, Medium, and Large sizes.',
-      productId: 'family-photo-portrait',
-      targetRoute: 'portraits-keepsakes',
-      ctaLabel: 'Shop Portraits & Sizes'
-    },
-    {
-      eyebrow: 'Everyday Pocket & Car Keepsakes',
-      badge: 'Popular Gifts',
-      title: 'Charms, Earrings, Bookmarks & Keychains',
-      subtitle: 'Lightweight 3mm basswood plywood gifts personalised with names, dates, or Nepali script for festivals and milestones.',
-      productId: 'himalayan-car-charm',
-      targetRoute: 'catalog',
-      ctaLabel: 'Browse All Products'
+      eyebrow: 'Thoughtful Everyday Home Gifts',
+      badge: 'Coaster Collection',
+      title: 'Decorative & Personalised Coasters',
+      subtitle: 'Explore ready-made coaster designs and personalised options made for your home or a thoughtful gift.',
+      productId: 'personalised-coasters',
+      targetRoute: 'wall-desk-decor',
+      ctaLabel: 'Shop Coasters'
     }
   ];
 
@@ -2766,7 +2766,7 @@ document.getElementById('open-video-btn')?.addEventListener('click', () => {
       currentCurrency = e.target.value;
       document.querySelectorAll('.currency-select').forEach(o => o.value = currentCurrency);
       renderHero();
-      document.getElementById('home-products-grid').innerHTML = PRODUCTS.slice(0, 2).map(p => renderProductCardHTML(p)).join('');
+      document.getElementById('home-products-grid').innerHTML = ['photo-portrait', 'ganesha-cutout-charm'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean).map(p => renderProductCardHTML(p)).join('');
       wireHomeCardGalleries();
       if (Object.keys(COLLECTION_META).includes(currentRoute)) {
         applyCollectionFilters();
@@ -2889,7 +2889,7 @@ document.getElementById('open-video-btn')?.addEventListener('click', () => {
       document.getElementById('header-logo-slot').innerHTML = getOzKalaLogoSVG('dark');
       document.getElementById('footer-logo-slot').innerHTML = getOzKalaLogoSVG('light');
       renderHero();
-      document.getElementById('home-products-grid').innerHTML = PRODUCTS.slice(0, 2).map(p => renderProductCardHTML(p)).join('');
+      document.getElementById('home-products-grid').innerHTML = ['photo-portrait', 'ganesha-cutout-charm'].map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean).map(p => renderProductCardHTML(p)).join('');
       wireHomeCardGalleries();
       renderFAQs();
       restoreCheckoutFields();
